@@ -1,0 +1,290 @@
+<?php
+/**
+ * SMCstylus_Rma – Admin request page: data, products, status form, internal note, history.
+ * Every value that came from a customer is escaped; the statement is shown read-only.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ *
+ * @var \SMCstylus\Rma\Block\Adminhtml\Request\View $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$r = $block->getRma();
+$edit = $block->canEdit();
+$fmt = static fn ($d) => $d ? $block->formatDate($d, \IntlDateFormatter::MEDIUM, true) : '';
+$status = $r->getStatus();
+?>
+<div class="smc-rma-page">
+    <?php foreach ($block->failedMails() as $mail): ?>
+        <div class="message message-warning"><?= $escaper->escapeHtml(__('The email "%1" could not be sent. Check the email settings and the module log, and contact the customer another way.', $mail)) ?></div>
+    <?php endforeach; ?>
+    <section class="admin__page-section smc-rma-box">
+        <h3>
+            <?= $escaper->escapeHtml($r->getIncrement()) ?>
+            <span class="smc-rma-badge" style="<?= $escaper->escapeHtmlAttr($block->statusStyle($status)) ?>"><?= $escaper->escapeHtml($block->statusLabel($status)) ?></span>
+        </h3>
+        <dl class="smc-rma-meta">
+            <dt><?= $escaper->escapeHtml(__('Type')) ?></dt>
+            <dd><?= $escaper->escapeHtml($r->getType() === 'withdrawal' ? __('Withdrawal') : __('Return')) ?></dd>
+            <dt><?= $escaper->escapeHtml(__('Order')) ?></dt>
+            <dd><?php if ($block->orderUrl()): ?><a href="<?= $escaper->escapeUrl($block->orderUrl()) ?>"><?= $escaper->escapeHtml((string)$r->getData('order_increment')) ?></a>
+                <?php else: ?><?= $escaper->escapeHtml((string)$r->getData('order_increment')) ?> (<?= $escaper->escapeHtml(__('order deleted')) ?>)<?php endif; ?></dd>
+            <dt><?= $escaper->escapeHtml(__('Customer')) ?></dt>
+            <dd><?= $escaper->escapeHtml((string)$r->getData('customer_name')) ?> &lt;<?= $escaper->escapeHtml((string)$r->getData('customer_email')) ?>&gt;</dd>
+            <?php if ($r->getData('manager_id') && !$edit): ?>
+                <dt><?= $escaper->escapeHtml(__('Request manager')) ?></dt>
+                <dd><?= $escaper->escapeHtml((string)($block->managers()[(int)$r->getData('manager_id')] ?? '')) ?></dd>
+            <?php endif; ?>
+            <dt><?= $escaper->escapeHtml(__('Created')) ?></dt>
+            <dd><?= $escaper->escapeHtml($fmt($r->getData('created_at'))) ?></dd>
+            <dt><?= $escaper->escapeHtml(__('Delivered')) ?></dt>
+            <dd><?= $escaper->escapeHtml($fmt($r->getData('delivered_at'))) ?></dd>
+            <?php if ($r->getData('confirmed_at')): ?>
+                <dt><?= $escaper->escapeHtml(__('Confirmed by the customer')) ?></dt>
+                <dd><?= $escaper->escapeHtml($fmt($r->getData('confirmed_at'))) ?></dd>
+            <?php endif; ?>
+        </dl>
+        <?php if ($block->creditMemoUrl()): ?>
+            <a class="action-default" id="smc-rma-credit-memo" href="<?= $escaper->escapeUrl($block->creditMemoUrl()) ?>"><span><?= $escaper->escapeHtml(__('Create credit memo')) ?></span></a>
+        <?php endif; ?>
+    </section>
+
+    <?php if ($r->getData('customer_comment')): ?>
+        <section class="admin__page-section smc-rma-box">
+            <h3><?= $escaper->escapeHtml(__('Customer comment')) ?></h3>
+            <p><?= nl2br($escaper->escapeHtml((string)$r->getData('customer_comment'))) ?></p>
+        </section>
+    <?php endif; ?>
+    <?php if ($r->getData('statement_text')): ?>
+        <section class="admin__page-section smc-rma-box">
+            <h3><?= $escaper->escapeHtml(__('Withdrawal statement (as the customer saw it)')) ?></h3>
+            <pre class="smc-rma-statement"><?= $escaper->escapeHtml((string)$r->getData('statement_text')) ?></pre>
+        </section>
+    <?php endif; ?>
+
+    <form method="post" action="<?= $escaper->escapeUrl($block->saveUrl()) ?>" id="smc-rma-form">
+        <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+        <section class="admin__page-section smc-rma-box">
+            <h3><?= $escaper->escapeHtml(__('Products')) ?></h3>
+            <div class="admin__table-wrapper">
+                <table class="data-table admin__table-primary smc-rma-table">
+                    <thead><tr>
+                        <th><?= $escaper->escapeHtml(__('Product')) ?></th>
+                        <th><?= $escaper->escapeHtml(__('Requested')) ?></th>
+                        <th><?= $escaper->escapeHtml(__('Approved')) ?></th>
+                        <th><?= $escaper->escapeHtml(__('Received')) ?></th>
+                        <th><?= $escaper->escapeHtml(__('Status')) ?></th>
+                        <th><?= $escaper->escapeHtml(__('Reason')) ?></th>
+                    </tr></thead>
+                    <tbody>
+                    <?php foreach ($r->getItems() as $item): ?>
+                        <?php $iid = (int)$item->getId(); ?>
+                        <tr>
+                            <td><?= $escaper->escapeHtml((string)$item->getData('name')) ?><br><small><?= $escaper->escapeHtml((string)$item->getData('sku')) ?></small></td>
+                            <td><?= $escaper->escapeHtml((string)(float)$item->getData('qty_requested')) ?></td>
+                            <?php if ($edit): ?>
+                                <td><input type="number" class="admin__control-text qty" step="any" min="0" max="<?= $escaper->escapeHtmlAttr((string)(float)$item->getData('qty_requested')) ?>" name="items[<?= $iid ?>][qty_approved]" value="<?= $escaper->escapeHtmlAttr((string)(float)$item->getData('qty_approved')) ?>"></td>
+                                <td><input type="number" class="admin__control-text qty" step="any" min="0" name="items[<?= $iid ?>][qty_received]" value="<?= $escaper->escapeHtmlAttr((string)(float)$item->getData('qty_received')) ?>"></td>
+                                <td><select class="admin__control-select" name="items[<?= $iid ?>][status]">
+                                    <?php foreach ($block->itemStatusCodes() as $code): ?>
+                                        <option value="<?= $escaper->escapeHtmlAttr($code) ?>"<?= $item->getStatus() === $code ? ' selected' : '' ?>><?= $escaper->escapeHtml($block->statusLabel($code)) ?></option>
+                                    <?php endforeach; ?>
+                                </select></td>
+                            <?php else: ?>
+                                <td><?= $escaper->escapeHtml((string)(float)$item->getData('qty_approved')) ?></td>
+                                <td><?= $escaper->escapeHtml((string)(float)$item->getData('qty_received')) ?></td>
+                                <td><span class="smc-rma-badge" style="<?= $escaper->escapeHtmlAttr($block->statusStyle($item->getStatus())) ?>"><?= $escaper->escapeHtml($block->statusLabel($item->getStatus())) ?></span></td>
+                            <?php endif; ?>
+                            <td><?= $escaper->escapeHtml($block->listLabel('reasons', $item->getData('reason'))) ?>
+                                <?php foreach (['conditions' => 'item_condition', 'resolutions' => 'resolution'] as $kind => $col): ?>
+                                    <?php if ($item->getData($col)): ?><br><small><?= $escaper->escapeHtml($block->listLabel($kind, $item->getData($col))) ?></small><?php endif; ?>
+                                <?php endforeach; ?>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <?php if ($edit): ?>
+            <section class="admin__page-section smc-rma-box">
+                <h3><?= $escaper->escapeHtml(__('Status and messages')) ?></h3>
+                <div class="admin__field">
+                    <label class="admin__field-label" for="smc-rma-status"><span><?= $escaper->escapeHtml(__('Request status')) ?></span></label>
+                    <div class="admin__field-control">
+                        <select id="smc-rma-status" name="status" class="admin__control-select">
+                            <?php foreach ($block->statusOptions() as $code => $label): ?>
+                                <option value="<?= $escaper->escapeHtmlAttr($code) ?>"<?= $status === $code ? ' selected' : '' ?>><?= $escaper->escapeHtml($label) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                </div>
+                <div class="admin__field">
+                    <label class="admin__field-label" for="smc-rma-manager"><span><?= $escaper->escapeHtml(__('Request manager')) ?></span></label>
+                    <div class="admin__field-control">
+                        <select id="smc-rma-manager" name="manager_id" class="admin__control-select">
+                            <option value=""><?= $escaper->escapeHtml(__('— Nobody —')) ?></option>
+                            <?php foreach ($block->managers() as $uid => $uname): ?>
+                                <option value="<?= (int)$uid ?>"<?= (int)$r->getData('manager_id') === $uid ? ' selected' : '' ?>><?= $escaper->escapeHtml($uname) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                </div>
+                <div class="admin__field">
+                    <label class="admin__field-label" for="smc-rma-comment"><span><?= $escaper->escapeHtml(__('Comment for the customer (shown on the request page)')) ?></span></label>
+                    <div class="admin__field-control"><textarea id="smc-rma-comment" name="comment" class="admin__control-textarea" maxlength="2000"></textarea>
+                        <label><input type="checkbox" name="notify" value="1"> <?= $escaper->escapeHtml(__('Notify the customer by email')) ?></label></div>
+                </div>
+                <div class="admin__field">
+                    <label class="admin__field-label" for="smc-rma-note"><span><?= $escaper->escapeHtml(__('Internal note (never shown to the customer)')) ?></span></label>
+                    <div class="admin__field-control"><textarea id="smc-rma-note" name="admin_note" class="admin__control-textarea" maxlength="2000"><?= $escaper->escapeHtml((string)$r->getData('admin_note')) ?></textarea></div>
+                </div>
+                <button type="submit" class="action-default primary"><span><?= $escaper->escapeHtml(__('Save')) ?></span></button>
+            </section>
+        <?php elseif ($r->getData('admin_note')): ?>
+            <section class="admin__page-section smc-rma-box">
+                <h3><?= $escaper->escapeHtml(__('Internal note')) ?></h3>
+                <p><?= nl2br($escaper->escapeHtml((string)$r->getData('admin_note'))) ?></p>
+            </section>
+        <?php endif; ?>
+    </form>
+
+    <section class="admin__page-section smc-rma-box" id="smc-rma-shipping">
+        <h3><?= $escaper->escapeHtml(__('Return shipping')) ?></h3>
+        <?php if ($block->trackingRows()): ?>
+            <ul>
+            <?php foreach ($block->trackingRows() as $t): ?>
+                <li><?= $escaper->escapeHtml($block->carrierLabel($t['carrier_code'])) ?>: <strong><?= $escaper->escapeHtml($t['number']) ?></strong>
+                    <small>(<?= $escaper->escapeHtml($t['added_by']) ?>, <?= $escaper->escapeHtml($fmt($t['created_at'])) ?>)</small>
+                    <?php if ($edit): ?>
+                        <form method="post" action="<?= $escaper->escapeUrl($block->trackingUrl('remove')) ?>" class="smc-rma-inline">
+                            <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+                            <input type="hidden" name="tracking" value="<?= (int)$t['tracking_id'] ?>">
+                            <button type="submit" class="action-default"><span><?= $escaper->escapeHtml(__('Remove tracking number')) ?></span></button>
+                        </form>
+                    <?php endif; ?></li>
+            <?php endforeach; ?>
+            </ul>
+        <?php else: ?>
+            <p><?= $escaper->escapeHtml(__('No tracking number yet.')) ?></p>
+        <?php endif; ?>
+        <?php if ($edit): ?>
+            <form method="post" action="<?= $escaper->escapeUrl($block->trackingUrl('add')) ?>">
+                <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+                <select name="carrier" class="admin__control-select" aria-label="<?= $escaper->escapeHtmlAttr(__('Return carrier')) ?>">
+                    <?php foreach ($block->carriers() as $code => $label): ?>
+                        <option value="<?= $escaper->escapeHtmlAttr($code) ?>"><?= $escaper->escapeHtml($label) ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <input type="text" name="number" class="admin__control-text" maxlength="<?= (int)\SMCstylus\Rma\Model\Shipping::MAX_NUMBER ?>" required aria-label="<?= $escaper->escapeHtmlAttr(__('Tracking number')) ?>">
+                <button type="submit" class="action-default"><span><?= $escaper->escapeHtml(__('Add tracking number')) ?></span></button>
+            </form>
+        <?php endif; ?>
+        <h4><?= $escaper->escapeHtml(__('Return label')) ?></h4>
+        <?php if ($block->hasLabel()): ?>
+            <p><a href="<?= $escaper->escapeUrl($block->labelUrl()) ?>"><?= $escaper->escapeHtml($block->labelName()) ?></a></p>
+        <?php endif; ?>
+        <?php if ($edit): ?>
+            <form method="post" enctype="multipart/form-data" action="<?= $escaper->escapeUrl($block->labelUploadUrl()) ?>">
+                <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+                <input type="file" name="label" accept=".pdf,application/pdf" required aria-label="<?= $escaper->escapeHtmlAttr(__('Return label')) ?>">
+                <button type="submit" class="action-default"><span><?= $escaper->escapeHtml($block->hasLabel() ? __('Replace the return label') : __('Upload the return label')) ?></span></button>
+                <p class="admin__field-note"><?= $escaper->escapeHtml(__('One PDF file; the customer can download it from the request page.')) ?></p>
+            </form>
+            <?php if ($block->hasLabel()): ?>
+                <form method="post" action="<?= $escaper->escapeUrl($block->labelDeleteUrl()) ?>">
+                    <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+                    <button type="submit" class="action-default"><span><?= $escaper->escapeHtml(__('Delete the return label')) ?></span></button>
+                </form>
+            <?php endif; ?>
+        <?php endif; ?>
+    </section>
+
+    <?php if ($r->getData('rating') !== null): ?>
+        <section class="admin__page-section smc-rma-box">
+            <h3><?= $escaper->escapeHtml(__('Customer feedback')) ?></h3>
+            <p><strong><?= (int)$r->getData('rating') ?> / 5</strong> <small>(<?= $escaper->escapeHtml($fmt($r->getData('rated_at'))) ?>)</small>
+                <?php if ($r->getData('rating_comment')): ?><br><?= nl2br($escaper->escapeHtml((string)$r->getData('rating_comment'))) ?><?php endif; ?></p>
+        </section>
+    <?php endif; ?>
+
+    <?php if ($block->canMessage()): ?>
+        <section class="admin__page-section smc-rma-box" id="smc-rma-messages">
+            <h3><?= $escaper->escapeHtml(__('Request messages')) ?></h3>
+            <?php foreach ($block->thread() as $m): ?>
+                <div class="smc-rma-message<?= $m['is_internal'] ? ' smc-rma-message-internal' : ($m['author_type'] === 'admin' ? ' smc-rma-message-shop' : '') ?>">
+                    <p class="smc-rma-message-meta"><strong><?= $escaper->escapeHtml($m['author_name']) ?></strong>
+                        (<?= $escaper->escapeHtml($m['author_type']) ?>) — <?= $escaper->escapeHtml($fmt($m['created_at'])) ?>
+                        <?php if ($m['is_internal']): ?><span class="smc-rma-hidden">(<?= $escaper->escapeHtml(__('internal, never shown to the customer')) ?>)</span><?php endif; ?></p>
+                    <?php if ($m['body'] !== ''): ?><p><?= nl2br($escaper->escapeHtml($m['body'])) ?></p><?php endif; ?>
+                    <?php foreach ($m['files'] as $f): ?>
+                        <a href="<?= $escaper->escapeUrl($block->downloadUrl($f['file_id'])) ?>" target="_blank" rel="noopener noreferrer"><?= $escaper->escapeHtml($f['original_name']) ?></a>
+                        <small>(<?= $escaper->escapeHtml(max(1, (int)ceil($f['size'] / 1024)) . ' KB') ?>)</small><br>
+                    <?php endforeach; ?>
+                </div>
+            <?php endforeach; ?>
+            <form method="post" enctype="multipart/form-data" action="<?= $escaper->escapeUrl($block->messageUrl()) ?>" id="smc-rma-message-form">
+                <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+                <?php if ($replies = $block->quickReplies()): ?>
+                    <div class="admin__field">
+                        <label class="admin__field-label" for="smc-rma-quick-reply"><span><?= $escaper->escapeHtml(__('Quick reply')) ?></span></label>
+                        <div class="admin__field-control">
+                            <select id="smc-rma-quick-reply" class="admin__control-select">
+                                <option value=""><?= $escaper->escapeHtml(__('-- Choose a quick reply --')) ?></option>
+                                <?php foreach ($replies as $code => $text): ?>
+                                    <option value="<?= $escaper->escapeHtmlAttr($text) ?>"><?= $escaper->escapeHtml($code) ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                    </div>
+                    <?php /* Plain string, not a heredoc: production HTML minification joins template lines and breaks heredocs. */ ?>
+                    <?= /* @noEscape */ $secureRenderer->renderTag('script', [], "document.getElementById('smc-rma-quick-reply').addEventListener('change', function () {"
+                        . " var box = document.getElementById('smc-rma-message-body');"
+                        . " if (this.value !== '') { box.value = box.value.trim() === '' ? this.value : box.value.replace(/\\s+\$/, '') + '\\n\\n' + this.value; box.focus(); }"
+                        . " this.value = ''; });", false) ?>
+                <?php endif; ?>
+                <div class="admin__field">
+                    <label class="admin__field-label" for="smc-rma-message-body"><span><?= $escaper->escapeHtml(__('Message text')) ?></span></label>
+                    <div class="admin__field-control"><textarea id="smc-rma-message-body" name="body" class="admin__control-textarea" maxlength="<?= (int)\SMCstylus\Rma\Model\Messages::MAX_BODY ?>"></textarea></div>
+                </div>
+                <div class="admin__field">
+                    <label class="admin__field-label" for="smc-rma-message-files"><span><?= $escaper->escapeHtml(__('Message attachments')) ?></span></label>
+                    <div class="admin__field-control">
+                        <input type="file" id="smc-rma-message-files" name="files[]" multiple accept="<?= $escaper->escapeHtmlAttr($block->acceptTypes()) ?>">
+                        <div class="admin__field-note"><?= $escaper->escapeHtml(__('JPG, PNG or PDF; at most %1 files of %2 MB each.', $block->maxFiles(), $block->maxFileMb())) ?></div>
+                        <label><input type="checkbox" name="is_internal" value="1"> <?= $escaper->escapeHtml(__('Internal note (never shown to the customer, no email)')) ?></label>
+                    </div>
+                </div>
+                <button type="submit" class="action-default primary"><span><?= $escaper->escapeHtml(__('Send message')) ?></span></button>
+                <p class="admin__field-note"><?= $escaper->escapeHtml(__('A message that is not internal is emailed to the customer.')) ?></p>
+            </form>
+        </section>
+    <?php endif; ?>
+
+    <section class="admin__page-section smc-rma-box">
+        <h3><?= $escaper->escapeHtml(__('History')) ?></h3>
+        <div class="admin__table-wrapper">
+            <table class="data-table admin__table-primary smc-rma-table">
+                <thead><tr>
+                    <th><?= $escaper->escapeHtml(__('When')) ?></th>
+                    <th><?= $escaper->escapeHtml(__('Who')) ?></th>
+                    <th><?= $escaper->escapeHtml(__('What')) ?></th>
+                </tr></thead>
+                <tbody>
+                <?php foreach ($block->history() as $h): ?>
+                    <tr>
+                        <td><?= $escaper->escapeHtml($fmt($h['created_at'])) ?></td>
+                        <td><?= $escaper->escapeHtml($h['who']) ?></td>
+                        <td><?= $escaper->escapeHtml($h['what']) ?>
+                            <?php if (!$h['visible']): ?><span class="smc-rma-hidden">(<?= $escaper->escapeHtml(__('internal')) ?>)</span><?php endif; ?>
+                            <?php if ($h['comment'] !== ''): ?><br><?= nl2br($escaper->escapeHtml($h['comment'])) ?><?php endif; ?></td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>

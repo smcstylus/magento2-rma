@@ -1,0 +1,39 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [1.1.3] - 2026-11-02
+
+### Fixed
+
+- Admin request page: the quick-reply script no longer breaks when the shop minifies HTML (production mode), which stopped the page from loading.
+
+## [1.1.2] - 2026-11-02
+
+### Added
+
+- Settings > General > "Add the return links to the footer automatically" (store view, default Yes). Turn it off when the links sit in a footer menu (CMS block); the header and account links stay.
+
+### Changed
+
+- Help, layout comments and translations are theme-neutral; Help shows the HTML for both footer links in a CMS footer menu.
+
+## [1.1.1] - 2026-11-01
+
+First public release, under the MIT licence. Needs SMCstylus Main Core 1.20.1 or later.
+
+### Added
+
+- The EU online withdrawal function (Directive (EU) 2023/2673): a "Withdraw from contract here" link in the footer of every store view, a summary step and "Confirm withdrawal", for customers and guests. The statement follows the EU model withdrawal form, is stored as shown with the UTC time, and the acknowledgement email is always sent and built from the stored text.
+- Return and complaint requests from the customer account or as a guest: products and quantities, reason, item condition, wanted resolution, comment and return policy consent.
+- Guest access by order number, email and billing postcode or last name, with attempt limits, one generic error, a 30-minute order session and a private 180-day link in the emails.
+- Eligibility by order status, delivery date, withdrawal and return periods in the store timezone, available quantity, and a product attribute for made-to-measure goods.
+- Admin: Return Requests grid with quick filters and CSV export, a request page with quantities, item statuses, comments for the customer, internal notes and the full history, a manager per request, a Returns button and "Create Return" on the order page, and a link to Magento's credit memo form.
+- Messages with attachments (JPG, JPEG, PNG, PDF; checked on content, images re-encoded) between the customer and the shop, internal notes and quick replies.
+- Return Rules: periods per website and customer group, and days per wanted resolution.
+- Tracking numbers with a configurable carrier list, a PDF return label uploaded (and deleted) by the admin, and a 1 to 5 rating after a request is resolved.
+- Emails: withdrawal acknowledgement, return created, new request for the team, status changed, new message, and error alerts for the site administrator.
+- Event `smcstylus_rma_guest_lookup_before` for captchas; works with SMCstylus Google Captcha custom URLs.
+- Daily cron cleanup, Help and About pages in the admin, translations en, ro, fr, de, it.

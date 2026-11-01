@@ -1,0 +1,32 @@
+<!--
+/**
+ * SMCstylus_Rma – Request status changed or a comment for the customer.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+-->
+<!--@subject {{trans "Request %increment: %status" increment=$increment status=$status_label}} @-->
+<!--@vars {
+"var increment":"Request number",
+"var order_increment":"Order number",
+"var status_label":"New status",
+"var comment":"Comment for the customer"
+} @-->
+{{template config_path="design/email/header_template"}}
+
+<table>
+    <tr class="email-intro">
+        <td>
+            <p class="greeting">{{trans "Hello,"}}</p>
+            <p>{{trans "Your request %increment for order #%order is now: %status." increment=$increment order=$order_increment status=$status_label}}</p>
+            {{depend comment}}
+            <p>{{var comment|escape|nl2br}}</p>
+            {{/depend}}
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}}

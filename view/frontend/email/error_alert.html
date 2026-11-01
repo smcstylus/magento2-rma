@@ -1,0 +1,35 @@
+<!--
+/**
+ * SMCstylus_Rma – Technical error alert, to the configured error recipients (no customer personal data).
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+-->
+<!--@subject {{trans "[RMA] %kind on %store" kind=$kind store=$store}} @-->
+<!--@vars {
+"var kind":"Error kind",
+"var message":"What failed",
+"var request":"Request number",
+"var order":"Order number",
+"var store":"Store name",
+"var time":"UTC time"
+} @-->
+{{template config_path="design/email/header_template"}}
+
+<table>
+    <tr>
+        <td>
+            <p>{{trans "A technical problem in the returns module needs your attention."}}</p>
+            <p><strong>{{trans "Kind:"}}</strong> {{var kind|escape}}</p>
+            <p><strong>{{trans "Message:"}}</strong> {{var message|escape|nl2br}}</p>
+            {{depend request}}<p><strong>{{trans "Request:"}}</strong> {{var request|escape}}</p>{{/depend}}
+            {{depend order}}<p><strong>{{trans "Order:"}}</strong> {{var order|escape}}</p>{{/depend}}
+            <p><strong>{{trans "Time (UTC):"}}</strong> {{var time|escape}}</p>
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}}

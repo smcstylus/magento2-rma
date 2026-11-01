@@ -1,0 +1,44 @@
+<!--
+/**
+ * SMCstylus_Rma – Return request created, to the customer.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+-->
+<!--@subject {{trans "Return request %increment received, order #%order" increment=$increment order=$order_increment}} @-->
+<!--@vars {
+"var increment":"Request number",
+"var order_increment":"Order number",
+"var items":"Products, one per line",
+"var comment":"Customer comment",
+"var view_url":"Link to the request page",
+"var store.frontend_name":"Store name"
+} @-->
+{{template config_path="design/email/header_template"}}
+
+<table>
+    <tr class="email-intro">
+        <td>
+            <p class="greeting">{{trans "Hello,"}}</p>
+            <p>{{trans "We have received your return request %increment for order #%order. We will let you know when it has been reviewed." increment=$increment order=$order_increment}}</p>
+            {{depend view_url}}
+            <p><a href="{{var view_url}}">{{trans "View your request"}}</a></p>
+            {{/depend}}
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <p><strong>{{trans "Products:"}}</strong></p>
+            <p>{{var items|escape|nl2br}}</p>
+            {{depend comment}}
+            <p><strong>{{trans "Your comment:"}}</strong></p>
+            <p>{{var comment|escape|nl2br}}</p>
+            {{/depend}}
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}}

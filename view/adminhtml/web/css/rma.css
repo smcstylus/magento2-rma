@@ -1,0 +1,27 @@
+/**
+ * SMCstylus_Rma – admin styles.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+.smc-rma-badge{display:inline-block;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:600;line-height:1.5;background:#e0e0e0;color:#333}
+.smc-rma-box{margin-bottom:24px}
+.smc-rma-box h3{margin:0 0 10px;font-size:1.6rem}
+.smc-rma-meta{display:grid;grid-template-columns:max-content 1fr;gap:4px 18px;margin:0}
+.smc-rma-meta dt{font-weight:600}
+.smc-rma-meta dd{margin:0}
+.smc-rma-statement{white-space:pre-wrap;border:1px solid #ccc;background:#f8f8f8;padding:12px;font-family:monospace;margin:0}
+.smc-rma-box textarea{width:100%;max-width:640px;min-height:80px}
+.smc-rma-box input.qty{width:80px}
+.smc-rma-table td,.smc-rma-table th{vertical-align:top}
+.smc-rma-hidden{color:#888;font-style:italic}
+.smc-rma-quick{display:flex;gap:8px;margin:0 0 12px}
+.smc-rma-quick a{padding:5px 14px;border:1px solid #adadad;border-radius:3px;color:#333;text-decoration:none;background:#fff}
+.smc-rma-quick a.active{background:#514943;border-color:#514943;color:#fff}
+.smc-rma-message{border:1px solid #e3e3e3;padding:10px 14px;margin-bottom:10px;max-width:900px;background:#fff}
+.smc-rma-message-shop{border-left:3px solid #1979c3;background:#f5f9fc}
+.smc-rma-message-internal{border-left:3px solid #eb5202;background:#fffbf0}
+.smc-rma-message-meta{margin:0 0 6px;color:#555}
+.smc-rma-inline{display:inline}

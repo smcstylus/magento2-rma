@@ -1,0 +1,61 @@
+<?php
+/**
+ * SMCstylus_Rma – Customer: list of requests and a new request for an order.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+
+/** @var \SMCstylus\Rma\Block\Storefront $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php $requests = $block->customerRequests(); $orders = $block->customerOrders(); ?>
+<?php if ($orders): ?>
+    <form class="form smc-rma-new" method="get" action="<?= $escaper->escapeUrl($block->getUrl('smcrma/account/create')) ?>">
+        <fieldset class="fieldset">
+            <legend class="legend"><span><?= $escaper->escapeHtml(__('New return or withdrawal')) ?></span></legend>
+            <div class="field">
+                <label class="label" for="smc-rma-order"><span><?= $escaper->escapeHtml(__('Order')) ?></span></label>
+                <div class="control">
+                    <select id="smc-rma-order" name="order_id">
+                        <?php foreach ($orders as $o): ?>
+                            <option value="<?= (int)$o->getEntityId() ?>">#<?= $escaper->escapeHtml($o->getIncrementId()) ?> — <?= $escaper->escapeHtml($block->formatDate($o->getCreatedAt())) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+            </div>
+        </fieldset>
+        <div class="actions-toolbar"><div class="primary"><button type="submit" class="action primary"><span><?= $escaper->escapeHtml(__('Create Return')) ?></span></button></div></div>
+    </form>
+<?php endif; ?>
+<?php if ($requests): ?>
+    <div class="table-wrapper smc-rma-list">
+        <table class="data table" id="smc-rma-requests">
+            <caption class="table-caption"><?= $escaper->escapeHtml(__('My Returns')) ?></caption>
+            <thead><tr>
+                <th scope="col"><?= $escaper->escapeHtml(__('Request')) ?></th>
+                <th scope="col"><?= $escaper->escapeHtml(__('Type')) ?></th>
+                <th scope="col"><?= $escaper->escapeHtml(__('Order #')) ?></th>
+                <th scope="col"><?= $escaper->escapeHtml(__('Date')) ?></th>
+                <th scope="col"><?= $escaper->escapeHtml(__('Status')) ?></th>
+                <th scope="col"><?= $escaper->escapeHtml(__('Action')) ?></th>
+            </tr></thead>
+            <tbody>
+            <?php foreach ($requests as $r): ?>
+                <tr>
+                    <td data-th="<?= $escaper->escapeHtmlAttr(__('Request')) ?>"><?= $escaper->escapeHtml($r->getIncrement()) ?></td>
+                    <td data-th="<?= $escaper->escapeHtmlAttr(__('Type')) ?>"><?= $escaper->escapeHtml($block->typeLabel($r->getType())) ?></td>
+                    <td data-th="<?= $escaper->escapeHtmlAttr(__('Order #')) ?>"><?= $escaper->escapeHtml((string)$r->getData('order_increment')) ?></td>
+                    <td data-th="<?= $escaper->escapeHtmlAttr(__('Date')) ?>"><?= $escaper->escapeHtml($block->formatDate((string)$r->getData('created_at'))) ?></td>
+                    <td data-th="<?= $escaper->escapeHtmlAttr(__('Status')) ?>"><?= $escaper->escapeHtml($block->statusLabel($r->getStatus())) ?></td>
+                    <td data-th="<?= $escaper->escapeHtmlAttr(__('Action')) ?>"><a href="<?= $escaper->escapeUrl($block->requestUrl($r)) ?>"><?= $escaper->escapeHtml(__('View')) ?></a></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+<?php else: ?>
+    <div class="message info empty"><span><?= $escaper->escapeHtml(__('You have no return requests.')) ?></span></div>
+<?php endif; ?>

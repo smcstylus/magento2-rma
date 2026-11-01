@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Rma – "Create Return" on the customer order page.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="sales.order.info.buttons">
+            <block class="SMCstylus\Rma\Block\Order\Link" name="smcrma.order.button" template="SMCstylus_Rma::order/button.phtml"
+                   cacheable="false" ifconfig="smc_rma/general/enabled"/>
+        </referenceContainer>
+    </body>
+</page>

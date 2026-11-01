@@ -1,0 +1,16 @@
+<?php
+/**
+ * SMCstylus_Rma – "Create Return" button on the customer's order page.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+
+/** @var \SMCstylus\Rma\Block\Order\Link $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php if ($url = $block->createUrl()): ?>
+    <a class="action smc-rma-create" href="<?= $escaper->escapeUrl($url) ?>"><span><?= $escaper->escapeHtml(__('Create Return')) ?></span></a>
+<?php endif; ?>

@@ -1,0 +1,74 @@
+<?php
+/**
+ * SMCstylus_Rma – Withdrawal: screen 1 (products to withdraw, name, email) and screen 2 (the statement, "Confirm withdrawal").
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+
+/** @var \SMCstylus\Rma\Block\Storefront $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php
+$order = $block->getOrder();
+$lines = $block->openRows('withdrawal');
+$orderParam = $block->orderParam();
+?>
+<div class="smc-rma-withdrawal-confirm">
+<?php if (!$lines): ?>
+    <div class="message info"><span><?= $escaper->escapeHtml(__('No product of this order can be withdrawn.')) ?></span></div>
+<?php elseif ($block->getStep() === 'details'): ?>
+    <p><?= $escaper->escapeHtml(__('Order #%1', $order->getIncrementId())) ?></p>
+    <form class="form" method="post" action="<?= $escaper->escapeUrl($block->getUrl('smcrma/withdrawal/confirm')) ?>" data-mage-init='{"validation":{}}'>
+        <?= $block->getBlockHtml('formkey') ?>
+        <input type="hidden" name="order_id" value="<?= $escaper->escapeHtmlAttr($orderParam) ?>">
+        <fieldset class="fieldset smc-rma-lines">
+            <legend class="legend"><span><?= $escaper->escapeHtml(__('You are withdrawing from the contract for these products:')) ?></span></legend>
+            <?php foreach ($lines as $row): $cid = 'smc-rma-line-' . (int)$row->orderItemId; ?>
+                <div class="field choice">
+                    <input type="checkbox" class="checkbox" id="<?= $escaper->escapeHtmlAttr($cid) ?>" name="lines[]" value="<?= (int)$row->orderItemId ?>"<?= $block->isSelected($row) ? ' checked' : '' ?> data-validate='{"validate-one-required-by-name":true}'>
+                    <label class="label" for="<?= $escaper->escapeHtmlAttr($cid) ?>"><span><?= $escaper->escapeHtml($row->name) ?> (<?= $escaper->escapeHtml($row->sku) ?>) × <?= $escaper->escapeHtml($block->qty($row->qtyAvailable)) ?></span></label>
+                </div>
+            <?php endforeach; ?>
+        </fieldset>
+        <fieldset class="fieldset">
+            <div class="field required">
+                <label class="label" for="smc-rma-name"><span><?= $escaper->escapeHtml(__('Your name')) ?></span></label>
+                <div class="control"><input type="text" id="smc-rma-name" name="name" class="input-text" maxlength="255" value="<?= $escaper->escapeHtmlAttr($block->defaultName()) ?>" data-validate='{"required":true}'></div>
+            </div>
+            <div class="field required">
+                <label class="label" for="smc-rma-email"><span><?= $escaper->escapeHtml(__('Email for the acknowledgement')) ?></span></label>
+                <div class="control"><input type="email" id="smc-rma-email" name="email" class="input-text" maxlength="255" value="<?= $escaper->escapeHtmlAttr($block->defaultEmail()) ?>" data-validate='{"required":true,"validate-email":true}'></div>
+            </div>
+        </fieldset>
+        <div class="actions-toolbar"><div class="primary">
+            <button type="submit" class="action primary"><span><?= $escaper->escapeHtml(__('Continue')) ?></span></button>
+        </div></div>
+    </form>
+<?php else: $text = $block->statementText(); ?>
+    <p><?= $escaper->escapeHtml(__('Please check your statement. It is sent when you press "Confirm withdrawal", and you receive a copy by email.')) ?></p>
+    <div class="smc-rma-statement"><?= $escaper->escapeHtml($text) ?></div>
+    <form class="form" method="post" action="<?= $escaper->escapeUrl($block->getUrl('smcrma/withdrawal/submit')) ?>">
+        <?= $block->getBlockHtml('formkey') ?>
+        <input type="hidden" name="order_id" value="<?= $escaper->escapeHtmlAttr($orderParam) ?>">
+        <input type="hidden" name="name" value="<?= $escaper->escapeHtmlAttr($block->defaultName()) ?>">
+        <input type="hidden" name="email" value="<?= $escaper->escapeHtmlAttr($block->defaultEmail()) ?>">
+        <input type="hidden" name="key" value="<?= $escaper->escapeHtmlAttr($block->newKey()) ?>">
+        <input type="hidden" name="statement_hash" value="<?= $escaper->escapeHtmlAttr(hash('sha256', $text)) ?>">
+        <?php foreach ($block->selectedLines() as $row): ?>
+            <input type="hidden" name="lines[]" value="<?= (int)$row->orderItemId ?>">
+        <?php endforeach; ?>
+        <div class="actions-toolbar">
+            <div class="primary">
+                <button type="submit" class="action primary smc-rma-confirm"><span><?= $escaper->escapeHtml(__('Confirm withdrawal')) ?></span></button>
+            </div>
+            <div class="secondary">
+                <?php /* posts the same fields back to the first screen, so the name, email and selection stay */ ?>
+                <button type="submit" class="action secondary smc-rma-back" name="back" value="1" formnovalidate formaction="<?= $escaper->escapeUrl($block->getUrl('smcrma/withdrawal/confirm')) ?>"><span><?= $escaper->escapeHtml(__('Back')) ?></span></button>
+            </div>
+        </div>
+    </form>
+<?php endif; ?>
+</div>

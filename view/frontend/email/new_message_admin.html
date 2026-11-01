@@ -1,0 +1,38 @@
+<!--
+/**
+ * SMCstylus_Rma – New message from the customer on a request, to the configured recipients (at most one per 10 minutes per request).
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+-->
+<!--@subject {{trans "New customer message on request %increment, order #%order" increment=$increment order=$order_increment}} @-->
+<!--@vars {
+"var increment":"Request number",
+"var order_increment":"Order number",
+"var customer_name":"Customer name",
+"var message":"Message text",
+"var files":"Number of attachments, as text",
+"var admin_url":"Link to the request in the admin"
+} @-->
+{{template config_path="design/email/header_template"}}
+
+<table>
+    <tr>
+        <td>
+            <p>{{trans "%name wrote a new message on request %increment (order #%order)." name=$customer_name increment=$increment order=$order_increment}}</p>
+            {{depend message}}
+            <p>{{var message|escape|nl2br}}</p>
+            {{/depend}}
+            {{depend files}}
+            <p>{{var files|escape}}</p>
+            {{/depend}}
+            <p>{{trans "Further messages on this request in the next 10 minutes are not emailed; see the request page."}}</p>
+            <p><a href="{{var admin_url|escape}}">{{trans "Open the request"}}</a></p>
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}}

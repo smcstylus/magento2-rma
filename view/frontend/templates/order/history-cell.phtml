@@ -1,0 +1,14 @@
+<?php
+/**
+ * SMCstylus_Rma – Return link in one row of My Orders (always one cell, empty when nothing can be requested).
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+
+/** @var \SMCstylus\Rma\Block\Order\Link $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<td data-th="<?= $escaper->escapeHtmlAttr(__('Returns')) ?>" class="col smc-rma"><?php if ($url = $block->createUrl()): ?><a href="<?= $escaper->escapeUrl($url) ?>"><?= $escaper->escapeHtml(__('Return')) ?></a><?php endif; ?></td>

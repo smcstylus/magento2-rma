@@ -1,0 +1,86 @@
+<?php
+/**
+ * SMCstylus_Rma – Admin: create a return request from an order.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ *
+ * @var \SMCstylus\Rma\Block\Adminhtml\Request\Create $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$order = $block->getOrder();
+$rows = $block->rows();
+$open = array_filter($rows, static fn ($r) => $r->blockedReason === null && $r->qtyAvailable > 0);
+$lists = ['reason' => ['reasons', __('Reason')], 'condition' => ['conditions', __('Item condition')], 'resolution' => ['resolutions', __('Resolution')]];
+$ended = $block->endedOn();
+$listCols = count(array_filter($lists, static fn ($l) => (bool)$block->options($l[0])));
+?>
+<div class="smc-rma-page">
+    <section class="admin__page-section smc-rma-box">
+        <h3><?= $escaper->escapeHtml(__('Create Return')) ?> — <?= $escaper->escapeHtml(__('Order #%1', $order->getIncrementId())) ?></h3>
+        <p><?= $escaper->escapeHtml($order->getCustomerFirstname() . ' ' . $order->getCustomerLastname()) ?> &lt;<?= $escaper->escapeHtml((string)$order->getCustomerEmail()) ?>&gt;</p>
+        <?php if ($ended): ?>
+            <div class="message message-warning"><?= $escaper->escapeHtml(__('The customer\'s return period ended on %1. You can still create the return; it is noted in the history as an administrator override.', $block->formatEnd($ended))) ?></div>
+        <?php endif; ?>
+        <?php if (!$open): ?>
+            <p><?= $escaper->escapeHtml(__('No product of this order can be returned.')) ?></p>
+        <?php endif; ?>
+    </section>
+    <?php if ($open): ?>
+    <form method="post" action="<?= $escaper->escapeUrl($block->postUrl()) ?>" id="smc-rma-create-form">
+        <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+        <input type="hidden" name="key" value="<?= $escaper->escapeHtmlAttr($block->newKey()) ?>">
+        <section class="admin__page-section smc-rma-box">
+            <h3><?= $escaper->escapeHtml(__('Products')) ?></h3>
+            <p><?= $escaper->escapeHtml(__('Enter a quantity for each product to return; leave it empty for the others.')) ?></p>
+            <div class="admin__table-wrapper">
+                <table class="data-table admin__table-primary smc-rma-table">
+                    <thead><tr>
+                        <th><?= $escaper->escapeHtml(__('Product')) ?></th>
+                        <th><?= $escaper->escapeHtml(__('Qty to return')) ?></th>
+                        <?php foreach ($lists as [$kind, $label]): ?>
+                            <?php if ($block->options($kind)): ?><th><?= $escaper->escapeHtml($label) ?></th><?php endif; ?>
+                        <?php endforeach; ?>
+                    </tr></thead>
+                    <tbody>
+                    <?php foreach ($rows as $row): $id = $row->orderItemId; $can = $row->blockedReason === null && $row->qtyAvailable > 0; ?>
+                        <tr>
+                            <td><?= $escaper->escapeHtml($row->parentName ?: $row->name) ?><br><small><?= $escaper->escapeHtml($row->sku) ?><?= $can ? '' : ' — ' . $escaper->escapeHtml($block->blockedLabel($row->blockedReason)) ?></small></td>
+                            <?php if ($can): ?>
+                                <td><input type="number" class="admin__control-text qty" name="items[<?= (int)$id ?>][qty]" value="" min="0" max="<?= $escaper->escapeHtmlAttr($block->qty($row->qtyAvailable)) ?>" step="any"
+                                           aria-label="<?= $escaper->escapeHtmlAttr(__('Qty to return')) ?>"> / <?= $escaper->escapeHtml($block->qty($row->qtyAvailable)) ?></td>
+                                <?php foreach ($lists as $field => [$kind, $label]): $opts = $block->options($kind); ?>
+                                    <?php if ($opts): ?>
+                                        <td><select class="admin__control-select" name="items[<?= (int)$id ?>][<?= $escaper->escapeHtmlAttr($field) ?>]" aria-label="<?= $escaper->escapeHtmlAttr($label) ?>">
+                                            <option value=""><?= $escaper->escapeHtml(__('Please select')) ?></option>
+                                            <?php foreach ($opts as $code => $text): ?>
+                                                <option value="<?= $escaper->escapeHtmlAttr((string)$code) ?>"><?= $escaper->escapeHtml($text) ?></option>
+                                            <?php endforeach; ?>
+                                        </select></td>
+                                    <?php endif; ?>
+                                <?php endforeach; ?>
+                            <?php else: ?>
+                                <td colspan="<?= 1 + $listCols ?>">—</td>
+                            <?php endif; ?>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section class="admin__page-section smc-rma-box">
+            <div class="admin__field">
+                <label class="admin__field-label" for="smc-rma-new-comment"><span><?= $escaper->escapeHtml(__('Comment')) ?></span></label>
+                <div class="admin__field-control"><textarea id="smc-rma-new-comment" name="comment" class="admin__control-textarea" maxlength="2000"></textarea></div>
+            </div>
+            <p><?= $escaper->escapeHtml(__('The customer receives the return confirmation email if it is enabled in the settings.')) ?></p>
+            <button type="submit" class="action-default primary"><span><?= $escaper->escapeHtml(__('Create Return')) ?></span></button>
+            <a class="action-default" href="<?= $escaper->escapeUrl($block->orderUrl()) ?>"><span><?= $escaper->escapeHtml(__('Back to the order')) ?></span></a>
+        </section>
+    </form>
+    <?php else: ?>
+        <a class="action-default" href="<?= $escaper->escapeUrl($block->orderUrl()) ?>"><span><?= $escaper->escapeHtml(__('Back to the order')) ?></span></a>
+    <?php endif; ?>
+</div>

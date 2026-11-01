@@ -1,0 +1,83 @@
+<?php
+/**
+ * SMCstylus_Rma – Admin: return rule form.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+
+
+/** @var \SMCstylus\Rma\Block\Adminhtml\Rule\Edit $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer */
+?>
+<?php
+$rule = $block->rule();
+$days = $block->days();
+?>
+<form method="post" action="<?= $escaper->escapeUrl($block->saveUrl()) ?>" id="smc-rma-rule-form">
+    <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+    <input type="hidden" name="rule_id" value="<?= (int)$rule->getId() ?>">
+    <div class="smc-rma-box admin__fieldset-wrapper">
+        <p><?= $escaper->escapeHtml(__('A rule changes only the commercial return period and the resolutions offered. The legal right of withdrawal is never affected. The first active rule (lowest priority number first) that matches the order\'s website and customer group applies; without a match the general settings apply. An empty selection matches all.')) ?></p>
+        <table class="admin__table-secondary">
+            <tr>
+                <th><label for="smc-rule-name"><?= $escaper->escapeHtml(__('Rule name')) ?></label></th>
+                <td><input type="text" id="smc-rule-name" name="name" class="admin__control-text" maxlength="255" required value="<?= $escaper->escapeHtmlAttr((string)$rule->getData('name')) ?>"></td>
+            </tr>
+            <tr>
+                <th><label for="smc-rule-active"><?= $escaper->escapeHtml(__('Rule active')) ?></label></th>
+                <td><input type="checkbox" id="smc-rule-active" name="is_active" value="1"<?= $rule->getData('is_active') ? ' checked' : '' ?>></td>
+            </tr>
+            <tr>
+                <th><label for="smc-rule-priority"><?= $escaper->escapeHtml(__('Rule priority')) ?></label></th>
+                <td><input type="number" id="smc-rule-priority" name="priority" class="admin__control-text" step="1" value="<?= (int)$rule->getData('priority') ?>"> <small><?= $escaper->escapeHtml(__('Lowest number is checked first')) ?></small></td>
+            </tr>
+            <tr>
+                <th><label for="smc-rule-websites"><?= $escaper->escapeHtml(__('Rule websites')) ?></label></th>
+                <td><select id="smc-rule-websites" name="website_ids[]" multiple size="4" class="admin__control-multiselect">
+                    <?php foreach ($block->websites() as $id => $name): ?>
+                        <option value="<?= $escaper->escapeHtmlAttr($id) ?>"<?= in_array($id, $block->selected('website_ids'), true) ? ' selected' : '' ?>><?= $escaper->escapeHtml($name) ?></option>
+                    <?php endforeach; ?>
+                </select></td>
+            </tr>
+            <tr>
+                <th><label for="smc-rule-groups"><?= $escaper->escapeHtml(__('Rule customer groups')) ?></label></th>
+                <td><select id="smc-rule-groups" name="group_ids[]" multiple size="6" class="admin__control-multiselect">
+                    <?php foreach ($block->groups() as $id => $name): ?>
+                        <option value="<?= $escaper->escapeHtmlAttr($id) ?>"<?= in_array($id, $block->selected('group_ids'), true) ? ' selected' : '' ?>><?= $escaper->escapeHtml($name) ?></option>
+                    <?php endforeach; ?>
+                </select></td>
+            </tr>
+            <tr>
+                <th><label for="smc-rule-default"><?= $escaper->escapeHtml(__('Default return days')) ?></label></th>
+                <td><input type="number" id="smc-rule-default" name="default_days" class="admin__control-text" min="0" step="1" value="<?= $escaper->escapeHtmlAttr((string)$rule->getData('default_days')) ?>">
+                    <small><?= $escaper->escapeHtml(__('For resolutions below left empty. Empty here = the general setting; 0 = no time limit.')) ?></small></td>
+            </tr>
+        </table>
+        <h3><?= $escaper->escapeHtml(__('Return days per resolution')) ?></h3>
+        <table class="admin__table-secondary">
+            <?php foreach ($block->resolutions() as $code => $label): ?>
+                <tr>
+                    <th><label for="smc-rule-days-<?= $escaper->escapeHtmlAttr((string)$code) ?>"><?= $escaper->escapeHtml($label) ?></label></th>
+                    <td><input type="number" id="smc-rule-days-<?= $escaper->escapeHtmlAttr((string)$code) ?>" name="days[<?= $escaper->escapeHtmlAttr((string)$code) ?>]" class="admin__control-text" min="0" step="1"
+                               value="<?= $escaper->escapeHtmlAttr(isset($days[$code]) ? (string)(int)$days[$code] : '') ?>">
+                        <small><?= $escaper->escapeHtml(__('0 = this resolution is not offered; empty = default')) ?></small></td>
+                </tr>
+            <?php endforeach; ?>
+        </table>
+        <p>
+            <button type="submit" class="action-default scalable primary"><span><?= $escaper->escapeHtml(__('Save Return Rule')) ?></span></button>
+            <a class="action-default" href="<?= $escaper->escapeUrl($block->backUrl()) ?>"><?= $escaper->escapeHtml(__('Back to return rules')) ?></a>
+        </p>
+    </div>
+</form>
+<?php if ($rule->getId()): ?>
+    <form method="post" action="<?= $escaper->escapeUrl($block->deleteUrl()) ?>" id="smc-rma-rule-delete" data-confirm="<?= $escaper->escapeHtmlAttr(__('Delete this rule?')) ?>">
+        <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+        <button type="submit" class="action-default scalable delete"><span><?= $escaper->escapeHtml(__('Delete Return Rule')) ?></span></button>
+    </form>
+    <?= /* @noEscape */ $secureRenderer->renderEventListenerAsTag('onsubmit', 'return confirm(document.getElementById("smc-rma-rule-delete").dataset.confirm);', '#smc-rma-rule-delete') ?>
+<?php endif; ?>

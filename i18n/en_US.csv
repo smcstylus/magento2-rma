@@ -1,0 +1,532 @@
+SMCstylus RMA - Help,SMCstylus RMA - Help
+SMCstylus RMA - About,SMCstylus RMA - About
+Wrong product description,Wrong product description
+Wrong product delivered,Wrong product delivered
+Wrong product ordered,Wrong product ordered
+Product did not meet my expectations,Product did not meet my expectations
+No longer needed or wanted,No longer needed or wanted
+Defective or does not work properly,Defective or does not work properly
+Damaged during shipping,Damaged during shipping
+Late delivery of items,Late delivery of items
+Unopened,Unopened
+Opened,Opened
+Damaged,Damaged
+Exchange,Exchange
+Return,Return
+Repair,Repair
+SMCstylus Modules,SMCstylus Modules
+Return Requests,Return Requests
+View Return Requests,View Return Requests
+Process Return Requests,Process Return Requests
+Configuration,Configuration
+About Page,About Page
+Settings,Settings
+Help,Help
+About,About
+General,General
+Enable Return Requests,Enable Return Requests
+Off hides the withdrawal and return buttons and refuses new requests. Existing requests stay in the admin.,Off hides the withdrawal and return buttons and refuses new requests. Existing requests stay in the admin.
+Add the return links to the footer automatically,Add the return links to the footer automatically
+Turn off when you place the links yourself in a footer menu (CMS block). Both links can be added with the HTML shown in Help.,Turn off when you place the links yourself in a footer menu (CMS block). Both links can be added with the HTML shown in Help.
+Eligible Order Statuses,Eligible Order Statuses
+Only orders in one of these statuses can be withdrawn or returned.,Only orders in one of these statuses can be withdrawn or returned.
+Withdrawal Period (days),Withdrawal Period (days)
+"Counted from delivery. The law requires at least 14 days, so a lower value is raised to 14.","Counted from delivery. The law requires at least 14 days, so a lower value is raised to 14."
+Return Period (days),Return Period (days)
+Counted from delivery. 0 means no limit.,Counted from delivery. 0 means no limit.
+Delivery Fallback (days after shipment),Delivery Fallback (days after shipment)
+Used when the order has no delivery date: the delivery is assumed this many days after the last shipment.,Used when the order has no delivery date: the delivery is assumed this many days after the last shipment.
+Show Return Information on Product Page,Show Return Information on Product Page
+Show Return Information in Cart,Show Return Information in Cart
+Return Policy Page,Return Policy Page
+"The CMS page linked from the return forms and emails, chosen for each store view.","The CMS page linked from the return forms and emails, chosen for each store view."
+"Reasons, Conditions and Resolutions","Reasons, Conditions and Resolutions"
+The code is stored in each request and never changes; the label is what the customer sees. Labels are translated when they match a shipped phrase.,The code is stored in each request and never changes; the label is what the customer sees. Labels are translated when they match a shipped phrase.
+Return Reasons,Return Reasons
+Item Conditions,Item Conditions
+Resolutions,Resolutions
+Emails,Emails
+Email Sender,Email Sender
+Notification recipients (team that handles orders),Notification recipients (team that handles orders)
+Comma-separated email addresses that receive every new return or withdrawal request (e.g. the orders team mailbox). Empty = no notification.,Comma-separated email addresses that receive every new return or withdrawal request (e.g. the orders team mailbox). Empty = no notification.
+Guest Access,Guest Access
+Order Lookups per IP,Order Lookups per IP
+Failed or successful lookups allowed from one address in the window below.,Failed or successful lookups allowed from one address in the window below.
+Lookup Window (minutes),Lookup Window (minutes)
+Lookups per Order per Day,Lookups per Order per Day
+View Link Validity (days),View Link Validity (days)
+How long the private link in the confirmation email keeps working.,How long the private link in the confirmation email keeps working.
+Each row needs a code and a label.,Each row needs a code and a label.
+"Each row needs a code (a-z, 0-9, underscore) and a label.","Each row needs a code (a-z, 0-9, underscore) and a label."
+A code can appear only once in a list.,A code can appear only once in a list.
+Pending,Pending
+Approved,Approved
+Received,Received
+Resolved,Resolved
+Rejected,Rejected
+Canceled,Canceled
+1. Overview,1. Overview
+"Return Requests lets a customer, or a guest with the order details, withdraw from a purchase or ask for a return. Under Settings you choose which order statuses are eligible, the withdrawal and return periods, and the lists of reasons, conditions and resolutions.","Return Requests lets a customer, or a guest with the order details, withdraw from a purchase or ask for a return. Under Settings you choose which order statuses are eligible, the withdrawal and return periods, and the lists of reasons, conditions and resolutions."
+What it does,What it does
+Withdrawal and returns,Withdrawal and returns
+"Customers and guests can withdraw from a purchase or ask for a return from the order, with the legal withdrawal period and a return period you set.","Customers and guests can withdraw from a purchase or ask for a return from the order, with the legal withdrawal period and a return period you set."
+Safe guest access,Safe guest access
+"A guest proves the order with its number, email and postcode or last name, with limited attempts and a private link that expires.","A guest proves the order with its number, email and postcode or last name, with limited attempts and a private link that expires."
+Statuses and history,Statuses and history
+Each request follows fixed statuses and keeps a history of what happened and who did it.,Each request follows fixed statuses and keeps a history of what happened and who did it.
+Code,Code
+Label,Label
+Add row,Add row
+Withdraw from contract here,Withdraw from contract here
+Confirm withdrawal,Confirm withdrawal
+Withdraw from contract,Withdraw from contract
+My Returns,My Returns
+Create Return,Create Return
+Returns,Returns
+Submit return request,Submit return request
+Cancel request,Cancel request
+View your request,View your request
+Please enter your order details.,Please enter your order details.
+Please enter your name.,Please enter your name.
+Please enter a valid email address.,Please enter a valid email address.
+Withdrawal from the contract,Withdrawal from the contract
+Your session has expired. Please enter your order details again.,Your session has expired. Please enter your order details again.
+Your withdrawal %1 has been received. We have sent you the acknowledgement by email.,Your withdrawal %1 has been received. We have sent you the acknowledgement by email.
+Your return request %1 has been received.,Your return request %1 has been received.
+Request %1,Request %1
+"We could not find an order with these details. Please check them, or try again later.","We could not find an order with these details. Please check them, or try again later."
+Returns and withdrawal,Returns and withdrawal
+Return or withdrawal for order #%1,Return or withdrawal for order #%1
+Only a pending request can be canceled.,Only a pending request can be canceled.
+Your request %1 has been canceled.,Your request %1 has been canceled.
+Request %1 saved.,Request %1 saved.
+This return request no longer exists.,This return request no longer exists.
+"Return request %increment received, order #%order","Return request %increment received, order #%order"
+"Hello,","Hello,"
+We have received your return request %increment for order #%order. We will let you know when it has been reviewed.,We have received your return request %increment for order #%order. We will let you know when it has been reviewed.
+Products:,Products:
+Your comment:,Your comment:
+"New %type request %increment, order #%order","New %type request %increment, order #%order"
+A new %type request %increment was created for order #%order.,A new %type request %increment was created for order #%order.
+Customer:,Customer:
+Comment:,Comment:
+Statement:,Statement:
+Open the request,Open the request
+"Withdrawal received: %increment, order #%order","Withdrawal received: %increment, order #%order"
+We have received your withdrawal from the contract for order #%order. This email is the acknowledgement of receipt.,We have received your withdrawal from the contract for order #%order. This email is the acknowledgement of receipt.
+Request number:,Request number:
+Received on:,Received on:
+Your statement:,Your statement:
+Please send the products back within 14 days. We will refund you within 14 days of receiving your withdrawal; we may wait until the products are back or you have shown that you sent them.,Please send the products back within 14 days. We will refund you within 14 days of receiving your withdrawal; we may wait until the products are back or you have shown that you sent them.
+Request %increment: %status,Request %increment: %status
+Your request %increment for order #%order is now: %status.,Your request %increment for order #%order is now: %status.
+No product of this order can be withdrawn.,No product of this order can be withdrawn.
+Order #%1,Order #%1
+You are withdrawing from the contract for these products:,You are withdrawing from the contract for these products:
+Your name,Your name
+Email for the acknowledgement,Email for the acknowledgement
+Continue,Continue
+"Please check your statement. It is sent when you press ""Confirm withdrawal"", and you receive a copy by email.","Please check your statement. It is sent when you press ""Confirm withdrawal"", and you receive a copy by email."
+Back,Back
+New return or withdrawal,New return or withdrawal
+Order,Order
+Request,Request
+Type,Type
+Order #,Order #
+Date,Date
+Status,Status
+Action,Action
+View,View
+You have no return requests.,You have no return requests.
+Find your order,Find your order
+"To return products or withdraw from the contract, enter the details of your order. You do not need an account.","To return products or withdraw from the contract, enter the details of your order. You do not need an account."
+Order number,Order number
+Email used for the order,Email used for the order
+Billing postcode or billing last name,Billing postcode or billing last name
+Product,Product
+Qty,Qty
+Reason,Reason
+Item condition,Item condition
+Resolution,Resolution
+Your comment,Your comment
+Your statement,Your statement
+History,History
+You can withdraw from the contract without giving a reason. The withdrawal covers these products:,You can withdraw from the contract without giving a reason. The withdrawal covers these products:
+Return or complaint,Return or complaint
+Please select,Please select
+Comment,Comment
+I have read the,I have read the
+return policy,return policy
+I have read the return policy,I have read the return policy
+No product of this order can be returned.,No product of this order can be returned.
+Requests for this order,Requests for this order
+Withdrawal,Withdrawal
+Customer,Customer
+Email,Email
+Store View,Store View
+Created,Created
+Updated,Updated
+order deleted,order deleted
+Delivered,Delivered
+Confirmed by the customer,Confirmed by the customer
+Customer comment,Customer comment
+Withdrawal statement (as the customer saw it),Withdrawal statement (as the customer saw it)
+Products,Products
+Requested,Requested
+Status and messages,Status and messages
+Request status,Request status
+Comment for the customer (shown on the request page),Comment for the customer (shown on the request page)
+Notify the customer by email,Notify the customer by email
+Internal note (never shown to the customer),Internal note (never shown to the customer)
+Save,Save
+Internal note,Internal note
+When,When
+Who,Who
+What,What
+internal,internal
+Quick filters,Quick filters
+No return requests for this order.,No return requests for this order.
+Statuses,Statuses
+"The status codes are fixed. Set the label shown to customers (per store view; empty uses the translated default), the badge colour and whether the customer is emailed when a request moves to the status.","The status codes are fixed. Set the label shown to customers (per store view; empty uses the translated default), the badge colour and whether the customer is emailed when a request moves to the status."
+"Status Labels, Colours and Emails","Status Labels, Colours and Emails"
+Email the Customer When a Return Is Created,Email the Customer When a Return Is Created
+The withdrawal acknowledgement is always sent: the law requires it.,The withdrawal acknowledgement is always sent: the law requires it.
+Withdrawal Acknowledgement Template,Withdrawal Acknowledgement Template
+Return Created Template,Return Created Template
+New Request (Admin) Template,New Request (Admin) Template
+Status Changed Template,Status Changed Template
+Invalid status settings.,Invalid status settings.
+A status label can have at most %1 characters.,A status label can have at most %1 characters.
+A status colour must look like #aabbcc.,A status colour must look like #aabbcc.
+-- None --,-- None --
+Unknown request status.,Unknown request status.
+A comment can have at most %1 characters.,A comment can have at most %1 characters.
+The customer canceled this request; it cannot be reopened.,The customer canceled this request; it cannot be reopened.
+The request is approved but no product is approved.,The request is approved but no product is approved.
+The request is %1 but no product is marked received.,The request is %1 but no product is marked received.
+received,received
+resolved,resolved
+The request is rejected but some products are approved or received.,The request is rejected but some products are approved or received.
+A product does not belong to this request.,A product does not belong to this request.
+Unknown product status.,Unknown product status.
+"Approved quantity for ""%1"" is higher than the requested one.","Approved quantity for ""%1"" is higher than the requested one."
+"Received quantity for ""%1"" is higher than the approved one.","Received quantity for ""%1"" is higher than the approved one."
+"Quantities must be numbers, zero or more.","Quantities must be numbers, zero or more."
+Return request not found.,Return request not found.
+This request already exists.,This request already exists.
+"Could not allocate a request number, try again.","Could not allocate a request number, try again."
+Made to order — no right of withdrawal · Return within %1 days,Made to order — no right of withdrawal · Return within %1 days
+Made to order — no right of withdrawal · Return without time limit,Made to order — no right of withdrawal · Return without time limit
+Withdrawal within %1 days of delivery · Return within %2 days,Withdrawal within %1 days of delivery · Return within %2 days
+Withdrawal within %1 days of delivery · Return without time limit,Withdrawal within %1 days of delivery · Return without time limit
+This order cannot be found.,This order cannot be found.
+The form has expired. Please reload the page and try again.,The form has expired. Please reload the page and try again.
+This product is not part of the order.,This product is not part of the order.
+Returns are not available for this order.,Returns are not available for this order.
+Some of the selected products can no longer be withdrawn. Please reload the page.,Some of the selected products can no longer be withdrawn. Please reload the page.
+The order data changed. Please review and confirm again.,The order data changed. Please review and confirm again.
+Please confirm that you have read the return policy.,Please confirm that you have read the return policy.
+Some of the selected products can no longer be returned. Please reload the page.,Some of the selected products can no longer be returned. Please reload the page.
+"You can return at most %1 of ""%2"".","You can return at most %1 of ""%2""."
+The comment contains invalid characters.,The comment contains invalid characters.
+Please choose a valid reason.,Please choose a valid reason.
+Please choose a valid item condition.,Please choose a valid item condition.
+Please choose a valid resolution.,Please choose a valid resolution.
+Please enter a valid quantity.,Please enter a valid quantity.
+Please enter a whole quantity.,Please enter a whole quantity.
+Please select at least one product.,Please select at least one product.
+To: %1,To: %1
+I hereby give notice that I withdraw from my contract of sale of the following goods:,I hereby give notice that I withdraw from my contract of sale of the following goods:
+"%1 (SKU: %2), quantity: %3","%1 (SKU: %2), quantity: %3"
+Order number: %1,Order number: %1
+Ordered on: %1,Ordered on: %1
+Received on: %1,Received on: %1
+Consumer name: %1,Consumer name: %1
+Consumer email: %1,Consumer email: %1
+Request created,Request created
+Canceled by the customer,Canceled by the customer
+Status: %1 → %2,Status: %1 → %2
+Comment for the customer,Comment for the customer
+Products updated: %1,Products updated: %1
+Internal note changed,Internal note changed
+Open,Open
+Archived,Archived
+All,All
+Label (empty = default),Label (empty = default)
+Colour,Colour
+Email the customer,Email the customer
+Not shipped yet,Not shipped yet
+Already refunded,Already refunded
+Already in a request,Already in a request
+The period has ended,The period has ended
+Made to order — no right of withdrawal,Made to order — no right of withdrawal
+Not a physical product,Not a physical product
+Status: %1,Status: %1
+Meaning,Meaning
+"There are two kinds of request. A withdrawal is the legal right to cancel a distance purchase within 14 days of delivery: no reason, no photos, no account. A return is a return or a complaint (defect, wrong product, damage) with a reason, the item condition and the wanted resolution. Both are processed in the same grid.","There are two kinds of request. A withdrawal is the legal right to cancel a distance purchase within 14 days of delivery: no reason, no photos, no account. A return is a return or a complaint (defect, wrong product, damage) with a reason, the item condition and the wanted resolution. Both are processed in the same grid."
+"The menu is SMCstylus > Return Requests: Return Requests (the grid), Settings, Help and About. A ""Returns"" button on the admin order page lists the requests of that order.","The menu is SMCstylus > Return Requests: Return Requests (the grid), Settings, Help and About. A ""Returns"" button on the admin order page lists the requests of that order."
+2. Which orders and products can be requested,2. Which orders and products can be requested
+"A return needs one of the Eligible Order Statuses (Settings > General). A withdrawal is possible in every order status except canceled and closed, from the order on, before shipping too: the law counts the right from the contract. The periods are counted from the delivery date, in the timezone of the order's store: the return period ends at the end of its last day, the withdrawal period 3 hours later (the stores run on Europe/Bucharest, customers in France or Germany are 1 or 2 hours behind). While nothing is shipped or delivered the withdrawal has no deadline yet.","A return needs one of the Eligible Order Statuses (Settings > General). A withdrawal is possible in every order status except canceled and closed, from the order on, before shipping too: the law counts the right from the contract. The periods are counted from the delivery date, in the timezone of the order's store: the return period ends at the end of its last day, the withdrawal period 3 hours later (the stores run on Europe/Bucharest, customers in France or Germany are 1 or 2 hours behind). While nothing is shipped or delivered the withdrawal has no deadline yet."
+The delivery date,The delivery date
+"The moment the order got the status ""delivered"" in its status history.","The moment the order got the status ""delivered"" in its status history."
+"Otherwise the date of the first shipment plus Delivery Fallback (days after shipment), 3 by default.","Otherwise the date of the first shipment plus Delivery Fallback (days after shipment), 3 by default."
+Otherwise the order date.,Otherwise the order date.
+"The ""delivered"" status is set when the order is marked delivered, usually later than the real delivery. The window is then a little longer than the law requires, never shorter.","The ""delivered"" status is set when the order is marked delivered, usually later than the real delivery. The window is then a little longer than the law requires, never shorter."
+The quantity of each product,The quantity of each product
+"Return: available = shipped (at most ordered minus canceled), minus refunded, minus what is already in a request that is not rejected, canceled or resolved; products not shipped yet cannot be returned. Withdrawal: the same without the shipped limit (ordered minus canceled, minus refunded, minus requested). Simple products of configurables are listed with the parent name. Virtual and downloadable products are shown with the reason and cannot be selected.","Return: available = shipped (at most ordered minus canceled), minus refunded, minus what is already in a request that is not rejected, canceled or resolved; products not shipped yet cannot be returned. Withdrawal: the same without the shipped limit (ordered minus canceled, minus refunded, minus requested). Simple products of configurables are listed with the parent name. Virtual and downloadable products are shown with the reason and cannot be selected."
+"A product with ""No right of withdrawal (made to measure or personalised)"" = Yes (product attribute, default No) is left out of the withdrawal with the text ""Made to order — no right of withdrawal"". A return for a defect stays possible.","A product with ""No right of withdrawal (made to measure or personalised)"" = Yes (product attribute, default No) is left out of the withdrawal with the text ""Made to order — no right of withdrawal"". A return for a defect stays possible."
+3. Withdrawal: what the law asks and what the module does,3. Withdrawal: what the law asks and what the module does
+"Since 19 June 2026 a shop that sells online must offer a withdrawal function (Directive (EU) 2023/2673, new article 11a of Directive 2011/83/EU, transposed in each country). The module provides it:","Since 19 June 2026 a shop that sells online must offer a withdrawal function (Directive (EU) 2023/2673, new article 11a of Directive 2011/83/EU, transposed in each country). The module provides it:"
+"A link ""Withdraw from contract here"" in the footer of every store view, translated: RO ""Retrage-te din contract aici"", FR ""Renoncer au contrat ici"", DE ""Vertrag widerrufen"", IT ""Recedi dal contratto qui"". It opens the order lookup, which works without an account because guests can order too.","A link ""Withdraw from contract here"" in the footer of every store view, translated: RO ""Retrage-te din contract aici"", FR ""Renoncer au contrat ici"", DE ""Vertrag widerrufen"", IT ""Recedi dal contratto qui"". It opens the order lookup, which works without an account because guests can order too."
+"Step 1 shows the order, the products that can be withdrawn (all selected; the customer may untick some, at least one stays), the name and the email for the acknowledgement. No consent box is pre-ticked and nothing else is asked. ""Back"" on step 2 keeps what was typed and selected.","Step 1 shows the order, the products that can be withdrawn (all selected; the customer may untick some, at least one stays), the name and the email for the acknowledgement. No consent box is pre-ticked and nothing else is asked. ""Back"" on step 2 keeps what was typed and selected."
+"Step 2 shows the statement exactly as it will be stored and the button ""Confirm withdrawal"" (RO ""Confirmă retragerea"", FR ""Confirmer la rétractation"", DE ""Widerruf bestätigen"", IT ""Conferma recesso"").","Step 2 shows the statement exactly as it will be stored and the button ""Confirm withdrawal"" (RO ""Confirmă retragerea"", FR ""Confirmer la rétractation"", DE ""Widerruf bestätigen"", IT ""Conferma recesso"")."
+"On confirmation the statement text, the UTC time and a hash of the IP address are stored and cannot be changed. The acknowledgement email leaves at once, built from the stored text with the date and time of receipt. It cannot be turned off.","On confirmation the statement text, the UTC time and a hash of the IP address are stored and cannot be changed. The acknowledgement email leaves at once, built from the stored text with the date and time of receipt. It cannot be turned off."
+"The statement follows the model withdrawal form of Directive 2011/83/EU, Annex I(B), in the language of the order's store: trader, the products, order number, order date, the date received (only when the order has a real ""delivered"" status entry), the consumer name and email.","The statement follows the model withdrawal form of Directive 2011/83/EU, Annex I(B), in the language of the order's store: trader, the products, order number, order date, the date received (only when the order has a real ""delivered"" status entry), the consumer name and email."
+Withdrawal requests cannot be deleted in the admin: they are legal evidence. Close them through the status.,Withdrawal requests cannot be deleted in the admin: they are legal evidence. Close them through the status.
+Outside the module: checklist,Outside the module: checklist
+Terms and conditions and the policy pages of each store view must mention the withdrawal function. Without that the withdrawal period is extended to 12 months and 14 days.,Terms and conditions and the policy pages of each store view must mention the withdrawal function. Without that the withdrawal period is extended to 12 months and 14 days.
+"Goods that cannot normally be returned by post (pallets, heavy goods): the pre-contract information must give the return cost or an estimate of it (article 6(1)(i)).","Goods that cannot normally be returned by post (pallets, heavy goods): the pre-contract information must give the return cost or an estimate of it (article 6(1)(i))."
+"The button texts per country follow the national laws as published in the press and by law firms. Check them in the official journals before going live; for Romania, OUG 18/2026 in Monitorul Oficial.","The button texts per country follow the national laws as published in the press and by law firms. Check them in the official journals before going live; for Romania, OUG 18/2026 in Monitorul Oficial."
+"Store information (Stores > Configuration > General > Store Information: name, address, country) is printed as the trader in the statement. Fill it for each store view.","Store information (Stores > Configuration > General > Store Information: name, address, country) is printed as the trader in the statement. Fill it for each store view."
+4. Returns and the storefront,4. Returns and the storefront
+"A return asks for products and quantities, a reason, the item condition and the wanted resolution per product, an optional comment (text only, at most 2,000 characters) and ""I have read the return policy"", which links to the Return Policy Page of the store view.","A return asks for products and quantities, a reason, the item condition and the wanted resolution per product, an optional comment (text only, at most 2,000 characters) and ""I have read the return policy"", which links to the Return Policy Page of the store view."
+"Header: ""My Returns"" (some themes show it in the account dropdown, for logged-in customers).","Header: ""My Returns"" (some themes show it in the account dropdown, for logged-in customers)."
+"Footer: ""Return Requests"" (My Returns for a customer, the order lookup for a guest) and the legal withdrawal link.","Footer: ""Return Requests"" (My Returns for a customer, the order lookup for a guest) and the legal withdrawal link."
+"Customer account: ""My Returns"" in the navigation, a ""Create Return"" button on the order page and a Returns column in My Orders.","Customer account: ""My Returns"" in the navigation, a ""Create Return"" button on the order page and a Returns column in My Orders."
+"Request page: status, products, the history the customer may see and the admin comments. The customer can cancel while the request is pending.","Request page: status, products, the history the customer may see and the admin comments. The customer can cancel while the request is pending."
+"Product page and cart: ""Withdrawal within 14 days of delivery · Return within 30 days"" (Settings > General). The text is the same for every visitor, so the page stays in the full page cache. The account and lookup pages are never cached.","Product page and cart: ""Withdrawal within 14 days of delivery · Return within 30 days"" (Settings > General). The text is the same for every visitor, so the page stays in the full page cache. The account and lookup pages are never cached."
+Footer links,Footer links
+"Some themes have no ""footer_links"" block; the module then prints its two footer links in one row at the end of the footer container. To place them in a footer menu instead, turn off ""Add the return links to the footer automatically"" (Settings > General) and add these two items to the CMS block of that menu (the labels are yours to write, in the language of the store view):","Some themes have no ""footer_links"" block; the module then prints its two footer links in one row at the end of the footer container. To place them in a footer menu instead, turn off ""Add the return links to the footer automatically"" (Settings > General) and add these two items to the CMS block of that menu (the labels are yours to write, in the language of the store view):"
+"The legal link alone can also be printed with this directive, translated, and nothing when the module is disabled for the store view:","The legal link alone can also be printed with this directive, translated, and nothing when the module is disabled for the store view:"
+5. Guest access and security,5. Guest access and security
+"The lookup asks for the order number, the email of the order (any letter case) and the billing postcode (spaces ignored) or the billing last name (accents and case ignored).","The lookup asks for the order number, the email of the order (any letter case) and the billing postcode (spaces ignored) or the billing last name (accents and case ignored)."
+"A failed lookup always gives the same message, so nobody learns which field was wrong. Limits (Settings > Guest Access): 5 lookups per 15 minutes per visitor address and 10 per day per order number.","A failed lookup always gives the same message, so nobody learns which field was wrong. Limits (Settings > Guest Access): 5 lookups per 15 minutes per visitor address and 10 per day per order number."
+"A successful lookup opens only that order, for 30 minutes, in the visitor's session. Nobody is logged in.","A successful lookup opens only that order, for 30 minutes, in the visitor's session. Nobody is logged in."
+"Guest emails carry a private link to the request, valid 180 days. Only a hash of the link is stored; the page shows that request only.","Guest emails carry a private link to the request, valid 180 days. Only a hash of the link is stored; the page shows that request only."
+Request numbers (RMA-000123) are only for display. The storefront never opens a request by its number alone.,Request numbers (RMA-000123) are only for display. The storefront never opens a request by its number alone.
+"The visitor address comes from Main Core VisitorIp, which trusts the Cloudflare header only when the request comes from Cloudflare. If the web server sees a proxy address for every visitor, all visitors share one lookup limit.","The visitor address comes from Main Core VisitorIp, which trusts the Cloudflare header only when the request comes from Cloudflare. If the web server sees a proxy address for every visitor, all visitors share one lookup limit."
+6. Statuses and the grid,6. Statuses and the grid
+"New request, not reviewed yet. Only now can the customer cancel it.","New request, not reviewed yet. Only now can the customer cancel it."
+Accepted; the products may be sent back.,Accepted; the products may be sent back.
+The products are back.,The products are back.
+"Refunded, exchanged or repaired. The quantities are free again for a new request.","Refunded, exchanged or repaired. The quantities are free again for a new request."
+Refused.,Refused.
+Canceled by the customer; it cannot be reopened.,Canceled by the customer; it cannot be reopened.
+"The codes are fixed. Settings > Statuses sets, per store view, the label customers see (empty uses the translated default), the badge colour and whether the customer gets an email when a request moves to that status (default: Approved, Resolved, Rejected).","The codes are fixed. Settings > Statuses sets, per store view, the label customers see (empty uses the translated default), the badge colour and whether the customer gets an email when a request moves to that status (default: Approved, Resolved, Rejected)."
+"Each product of a request has its own status (Pending, Approved with the approved quantity, Received with the received quantity, Rejected), shown with the same labels as the request statuses. The admin chooses the request status; the page only warns when it does not match the products.","Each product of a request has its own status (Pending, Approved with the approved quantity, Received with the received quantity, Rejected), shown with the same labels as the request statuses. The admin chooses the request status; the page only warns when it does not match the products."
+"Quick filters above the grid: Open (not archived), Pending, Archived (resolved, rejected, canceled) and All. A quick filter is combined with the Status column filter: Archived plus Status = Pending shows nothing.","Quick filters above the grid: Open (not archived), Pending, Archived (resolved, rejected, canceled) and All. A quick filter is combined with the Status column filter: Archived plus Status = Pending shows nothing."
+"The request page shows the order, the products with requested, approved and received quantities, the customer comment, the stored statement of a withdrawal, a status change with a comment for the customer (optionally emailed), an internal note never shown to the customer, and the full history: who, what and when.","The request page shows the order, the products with requested, approved and received quantities, the customer comment, the stored statement of a withdrawal, a status change with a comment for the customer (optionally emailed), an internal note never shown to the customer, and the full history: who, what and when."
+"The CSV export of the grid contains text typed by customers. A value that starts with =, +, - or @ can be read as a formula by a spreadsheet: open the file as text, or do not enable macros and links.","The CSV export of the grid contains text typed by customers. A value that starts with =, +, - or @ can be read as a formula by a spreadsheet: open the file as text, or do not enable macros and links."
+7. Emails,7. Emails
+"Emails are sent from the order's store, in its language, with the sender chosen in Settings > Emails. Each template can be replaced by a copy made in Marketing > Email Templates.","Emails are sent from the order's store, in its language, with the sender chosen in Settings > Emails. Each template can be replaced by a copy made in Marketing > Email Templates."
+"Withdrawal acknowledgement, to the customer: always.","Withdrawal acknowledgement, to the customer: always."
+"Return created, to the customer: Email the Customer When a Return Is Created (default Yes).","Return created, to the customer: Email the Customer When a Return Is Created (default Yes)."
+"Status changed, to the customer: for the statuses ticked in Settings > Statuses, or when the admin ticks ""Notify the customer by email"" with a comment.","Status changed, to the customer: for the statuses ticked in Settings > Statuses, or when the admin ticks ""Notify the customer by email"" with a comment."
+"Every email sent when a request is created leaves an internal history row (""Email sent"" or ""Email NOT sent""). When the last attempt failed, the request page shows a warning: check the email settings and contact the customer another way.","Every email sent when a request is created leaves an internal history row (""Email sent"" or ""Email NOT sent""). When the last attempt failed, the request page shows a warning: check the email settings and contact the customer another way."
+"Something went wrong, please try again.","Something went wrong, please try again."
+Email sent: %1,Email sent: %1
+Email NOT sent: %1,Email NOT sent: %1
+withdrawal acknowledgement to the customer,withdrawal acknowledgement to the customer
+return confirmation to the customer,return confirmation to the customer
+new request notice to the admins,new request notice to the admins
+"The email ""%1"" could not be sent. Check the email settings and the module log, and contact the customer another way.","The email ""%1"" could not be sent. Check the email settings and the module log, and contact the customer another way."
+"Your withdrawal %1 has been registered, but we could not send you the confirmation email. We will contact you.","Your withdrawal %1 has been registered, but we could not send you the confirmation email. We will contact you."
+"Your return request %1 has been registered, but we could not send you the confirmation email. We will contact you.","Your return request %1 has been registered, but we could not send you the confirmation email. We will contact you."
+[RMA] %kind on %store,[RMA] %kind on %store
+A technical problem in the returns module needs your attention.,A technical problem in the returns module needs your attention.
+Kind:,Kind:
+Message:,Message:
+Request:,Request:
+Order:,Order:
+Time (UTC):,Time (UTC):
+Error alert recipients (site administrator),Error alert recipients (site administrator)
+"Comma-separated addresses that receive technical errors: a withdrawal acknowledgement or notification that could not be sent, or an unexpected error while a customer submitted a request. Empty = errors are only logged.","Comma-separated addresses that receive technical errors: a withdrawal acknowledgement or notification that could not be sent, or an unexpected error while a customer submitted a request. Empty = errors are only logged."
+"New request, to the Notification recipients (the orders team mailbox, e.g. orders@example.com): none by default, so nothing is sent until addresses are entered.","New request, to the Notification recipients (the orders team mailbox, e.g. orders@example.com): none by default, so nothing is sent until addresses are entered."
+"Technical errors, to the Error alert recipients (the site administrator, not the orders team): a withdrawal acknowledgement or notification that could not be sent, or an unexpected error while a customer submitted a request. At most one email per kind per hour; empty = errors are only logged.","Technical errors, to the Error alert recipients (the site administrator, not the orders team): a withdrawal acknowledgement or notification that could not be sent, or an unexpected error while a customer submitted a request. At most one email per kind per hour; empty = errors are only logged."
+Your message has been sent.,Your message has been sent.
+Internal note added.,Internal note added.
+Message sent to the customer.,Message sent to the customer.
+"New customer message on request %increment, order #%order","New customer message on request %increment, order #%order"
+%name wrote a new message on request %increment (order #%order).,%name wrote a new message on request %increment (order #%order).
+Further messages on this request in the next 10 minutes are not emailed; see the request page.,Further messages on this request in the next 10 minutes are not emailed; see the request page.
+New message about your request %increment,New message about your request %increment
+You have a new message about your request %increment for order #%order.,You have a new message about your request %increment for order #%order.
+View your request and reply,View your request and reply
+Your message,Your message
+"JPG, PNG or PDF; at most %1 files of %2 MB each.","JPG, PNG or PDF; at most %1 files of %2 MB each."
+Send message,Send message
+"internal, never shown to the customer","internal, never shown to the customer"
+Quick reply,Quick reply
+-- Choose a quick reply --,-- Choose a quick reply --
+"Internal note (never shown to the customer, no email)","Internal note (never shown to the customer, no email)"
+A message that is not internal is emailed to the customer.,A message that is not internal is emailed to the customer.
+Messages and Attachments,Messages and Attachments
+New Message (Customer) Template,New Message (Customer) Template
+New Message (Admin) Template,New Message (Admin) Template
+"Customers and admins exchange messages on the request page. Attachments: JPG, PNG and PDF. Images are re-encoded, which removes hidden data such as the photo location.","Customers and admins exchange messages on the request page. Attachments: JPG, PNG and PDF. Images are re-encoded, which removes hidden data such as the photo location."
+Files per Message,Files per Message
+Maximum File Size (MB),Maximum File Size (MB)
+The PHP limits upload_max_filesize and post_max_size must allow it too.,The PHP limits upload_max_filesize and post_max_size must allow it too.
+Quick Replies,Quick Replies
+"Ready-made texts the admin can pick in the message box of a request, in the language of the store view.","Ready-made texts the admin can pick in the message box of a request, in the language of the store view."
+The file is missing.,The file is missing.
+The file could not be saved. Please try again later.,The file could not be saved. Please try again later.
+A file could not be uploaded.,A file could not be uploaded.
+You can attach at most %1 files to a message.,You can attach at most %1 files to a message.
+"The file ""%1"" is larger than %2 MB.","The file ""%1"" is larger than %2 MB."
+"The file ""%1"" could not be uploaded.","The file ""%1"" could not be uploaded."
+"The file ""%1"" is not accepted. Allowed: JPG, PNG, PDF.","The file ""%1"" is not accepted. Allowed: JPG, PNG, PDF."
+"The file ""%1"" is not a real %2 file.","The file ""%1"" is not a real %2 file."
+"The image ""%1"" is too large (at most %2 megapixels).","The image ""%1"" is too large (at most %2 megapixels)."
+Write a message or attach a file.,Write a message or attach a file.
+The message could not be saved. Please try again later.,The message could not be saved. Please try again later.
+The message contains invalid characters.,The message contains invalid characters.
+A message can have at most %1 characters.,A message can have at most %1 characters.
+Attachments: %1,Attachments: %1
+new message notice to the customer,new message notice to the customer
+new message notice to the admins,new message notice to the admins
+Reply text,Reply text
+This request was canceled; it accepts no new messages.,This request was canceled; it accepts no new messages.
+Files per Request,Files per Request
+All messages of one request together; further files are refused.,All messages of one request together; further files are refused.
+Storage per Request (MB),Storage per Request (MB)
+Total size of the files of one request; further files are refused.,Total size of the files of one request; further files are refused.
+Too many messages on this request in the last hour. Please try again later.,Too many messages on this request in the last hour. Please try again later.
+This request has reached its limit of %1 files or %2 MB of attachments.,This request has reached its limit of %1 files or %2 MB of attachments.
+Rule deleted.,Rule deleted.
+Please enter a name.,Please enter a name.
+"Rule ""%1"" saved.","Rule ""%1"" saved."
+The rule could not be saved.,The rule could not be saved.
+Days must be a whole number from 0 to 3650.,Days must be a whole number from 0 to 3650.
+Return Rules,Return Rules
+Edit Return Rule,Edit Return Rule
+New Return Rule,New Return Rule
+Default return days,Default return days
+A rule changes only the commercial return period and the resolutions offered. The legal right of withdrawal is never affected. The first active rule (lowest priority number first) that matches the order's website and customer group applies; without a match the general settings apply. An empty selection matches all.,A rule changes only the commercial return period and the resolutions offered. The legal right of withdrawal is never affected. The first active rule (lowest priority number first) that matches the order's website and customer group applies; without a match the general settings apply. An empty selection matches all.
+Lowest number is checked first,Lowest number is checked first
+For resolutions below left empty. Empty here = the general setting; 0 = no time limit.,For resolutions below left empty. Empty here = the general setting; 0 = no time limit.
+Return days per resolution,Return days per resolution
+0 = this resolution is not offered; empty = default,0 = this resolution is not offered; empty = default
+Delete this rule?,Delete this rule?
+Returns are not available for your account,Returns are not available for your account
+Thank you for your feedback.,Thank you for your feedback.
+The tracking number has been removed.,The tracking number has been removed.
+The tracking number has been added.,The tracking number has been added.
+The return label has been uploaded.,The return label has been uploaded.
+Return shipping,Return shipping
+Download the return label,Download the return label
+Tracking number,Tracking number
+Add tracking number,Add tracking number
+How did we do?,How did we do?
+-- Choose --,-- Choose --
+Send feedback,Send feedback
+Your rating,Your rating
+No tracking number yet.,No tracking number yet.
+Return label,Return label
+Replace the return label,Replace the return label
+Upload the return label,Upload the return label
+One PDF file; the customer can download it from the request page.,One PDF file; the customer can download it from the request page.
+Customer feedback,Customer feedback
+Livrare la domiciliu,Home delivery
+Return Shipping,Return Shipping
+The carriers a customer can choose when adding the tracking number of a return.,The carriers a customer can choose when adding the tracking number of a return.
+Please choose a rating from 1 to 5.,Please choose a rating from 1 to 5.
+You can rate a request once it is resolved.,You can rate a request once it is resolved.
+You have already rated this request.,You have already rated this request.
+"Enter a tracking number of up to %1 characters: letters, digits, spaces and hyphens.","Enter a tracking number of up to %1 characters: letters, digits, spaces and hyphens."
+Choose a carrier from the list.,Choose a carrier from the list.
+A tracking number can be added once the request is approved.,A tracking number can be added once the request is approved.
+A request can have at most %1 tracking numbers.,A request can have at most %1 tracking numbers.
+This tracking number is already on the request.,This tracking number is already on the request.
+A tracking number can be removed only while the request is approved.,A tracking number can be removed only while the request is approved.
+This tracking number cannot be removed.,This tracking number cannot be removed.
+Choose one PDF file.,Choose one PDF file.
+"The file ""%1"" is not accepted. Only a PDF file is allowed here.","The file ""%1"" is not accepted. Only a PDF file is allowed here."
+Tracking number added: %1,Tracking number added: %1
+Tracking number removed: %1,Tracking number removed: %1
+Marked as shipped by the customer,Marked as shipped by the customer
+Return label uploaded: %1,Return label uploaded: %1
+Rating: %1 / 5,Rating: %1 / 5
+Shipped by you,Shipped by you
+Return label available,Return label available
+Verification failed. Please try again.,Verification failed. Please try again.
+Request %1 created.,Request %1 created.
+The confirmation email to the customer could not be sent. Check the email settings and contact the customer.,The confirmation email to the customer could not be sent. Check the email settings and contact the customer.
+Create credit memo,Create credit memo
+— Nobody —,— Nobody —
+The customer's return period ended on %1. You can still create the return; it is noted in the history as an administrator override.,The customer's return period ended on %1. You can still create the return; it is noted in the history as an administrator override.
+Enter a quantity for each product to return; leave it empty for the others.,Enter a quantity for each product to return; leave it empty for the others.
+The customer receives the return confirmation email if it is enabled in the settings.,The customer receives the return confirmation email if it is enabled in the settings.
+Create Return Requests from an Order,Create Return Requests from an Order
+Please choose a valid manager.,Please choose a valid manager.
+Only an administrator can create a request after the return period.,Only an administrator can create a request after the return period.
+%1 (inactive),%1 (inactive)
+Manager removed,Manager removed
+Manager: %1,Manager: %1
+Created by an administrator after the return period (%1),Created by an administrator after the return period (%1)
+No resolution is allowed by the return rules,No resolution is allowed by the return rules
+8. Messages and attachments,8. Messages and attachments
+"Each request has a message thread between the customer and the shop. The customer (or the guest with the order session or the private link) writes on the request page; the admin answers on the request page. Messages are plain text, at most 4,000 characters.","Each request has a message thread between the customer and the shop. The customer (or the guest with the order session or the private link) writes on the request page; the admin answers on the request page. Messages are plain text, at most 4,000 characters."
+"Attachments: only JPG, JPEG, PNG and PDF are accepted, for customers and admins alike. The file type is checked on the content, not on the name; images are re-encoded and PDFs are stored as uploaded.","Attachments: only JPG, JPEG, PNG and PDF are accepted, for customers and admins alike. The file type is checked on the content, not on the name; images are re-encoded and PDFs are stored as uploaded."
+"Limits (Settings > Messages and Attachments): files and size per message (default 5 files, 5 MB each) and per request (default 30 files, 50 MB in total). A customer can post at most 10 messages per hour on one request.","Limits (Settings > Messages and Attachments): files and size per message (default 5 files, 5 MB each) and per request (default 30 files, 50 MB in total). A customer can post at most 10 messages per hour on one request."
+"Files are stored in var/smcstylus/rma/ and are served only through the module, to the owner of the request and to admins with the Messages ACL. The folder must not be reachable from the web.","Files are stored in var/smcstylus/rma/ and are served only through the module, to the owner of the request and to admins with the Messages ACL. The folder must not be reachable from the web."
+"Internal notes: an admin message with ""Internal note"" ticked is never shown to the customer and sends no email.","Internal notes: an admin message with ""Internal note"" ticked is never shown to the customer and sends no email."
+"Quick replies (Settings > Messages and Attachments, per store view): a code and a text; the select above the message box fills the box with the text, which the admin can edit before sending.","Quick replies (Settings > Messages and Attachments, per store view): a code and a text; the select above the message box fills the box with the text, which the admin can edit before sending."
+"An admin message sends an email to the customer with the link to the request. A customer message sends an email to the notification recipients, at most one every 10 minutes per request; the other messages are only in the thread.","An admin message sends an email to the customer with the link to the request. A customer message sends an email to the notification recipients, at most one every 10 minutes per request; the other messages are only in the thread."
+A canceled request does not accept customer messages; the admin can still write.,A canceled request does not accept customer messages; the admin can still write.
+9. Return rules,9. Return rules
+"Return Rules (SMCstylus > Return Rules) set different periods for different customers and, per wanted resolution, how many days are allowed. They apply to returns only: the withdrawal is never affected.","Return Rules (SMCstylus > Return Rules) set different periods for different customers and, per wanted resolution, how many days are allowed. They apply to returns only: the withdrawal is never affected."
+"The first active rule that matches the order wins: rules are checked by priority (lowest number first), then by id. No matching rule means the general settings.","The first active rule that matches the order wins: rules are checked by priority (lowest number first), then by id. No matching rule means the general settings."
+"Websites and customer groups: an empty list means all websites or all groups. A guest counts as the group ""NOT LOGGED IN"".","Websites and customer groups: an empty list means all websites or all groups. A guest counts as the group ""NOT LOGGED IN""."
+Days per resolution: 0 days means the resolution is not offered; a resolution that is not listed uses the rule's default days; a default of 0 means no limit; with no default the general Return Period applies.,Days per resolution: 0 days means the resolution is not offered; a resolution that is not listed uses the rule's default days; a default of 0 means no limit; with no default the general Return Period applies.
+"If a rule offers no resolution at all, the order cannot be returned. The server refuses a resolution that is not offered or whose period is over.","If a rule offers no resolution at all, the order cannot be returned. The server refuses a resolution that is not offered or whose period is over."
+The return text on the product page and in the cart does not depend on rules: it uses the general Return Period setting.,The return text on the product page and in the cart does not depend on rules: it uses the general Return Period setting.
+"10. Tracking, return label and feedback","10. Tracking, return label and feedback"
+"Tracking numbers: when a request is approved, received or resolved, the customer or the admin adds a carrier (from the list in Settings > Shipping) and a number (letters, digits, spaces and hyphens, at most 64 characters). At most 10 per request. The customer can remove only their own numbers, and only while the request is approved; the admin can remove any. The first number added by the customer is noted in the history as ""shipped"".","Tracking numbers: when a request is approved, received or resolved, the customer or the admin adds a carrier (from the list in Settings > Shipping) and a number (letters, digits, spaces and hyphens, at most 64 characters). At most 10 per request. The customer can remove only their own numbers, and only while the request is approved; the admin can remove any. The first number added by the customer is noted in the history as ""shipped""."
+Return label: the admin can upload one PDF per request (a new upload replaces the old one) or delete it; the customer downloads it from the request page.,Return label: the admin can upload one PDF per request (a new upload replaces the old one) or delete it; the customer downloads it from the request page.
+"Feedback: once a request is resolved the customer can give a rating from 1 to 5 and a comment (at most 1,000 characters), once. It shows on the request page and in the grid column Rating.","Feedback: once a request is resolved the customer can give a rating from 1 to 5 and a comment (at most 1,000 characters), once. It shows on the request page and in the grid column Rating."
+"No email is sent for tracking numbers, labels or ratings; they show on the request page and in the history.","No email is sent for tracking numbers, labels or ratings; they show on the request page and in the history."
+"11. Creating a request from the admin, manager and credit memo","11. Creating a request from the admin, manager and credit memo"
+"""Create Return"" on the admin order page (ACL ""Create Return Requests from an Order"") opens a form with the order lines. Leave the quantity empty for products that are not returned. The request is created as if the customer had made it, and the customer gets the ""Return created"" email when that setting is on.","""Create Return"" on the admin order page (ACL ""Create Return Requests from an Order"") opens a form with the order lines. Leave the quantity empty for products that are not returned. The request is created as if the customer had made it, and the customer gets the ""Return created"" email when that setting is on."
+"Override: the admin may create a return after the customer's period has ended. The quantity left is never exceeded. When a line is really past its period the history records, for the team only, an ""administrator override"" with the admin's name and the products.","Override: the admin may create a return after the customer's period has ended. The quantity left is never exceeded. When a line is really past its period the history records, for the team only, an ""administrator override"" with the admin's name and the products."
+"Manager: each request can have a manager, an active admin user, chosen on the request page. The grid has a Manager column and filter; a change is written in the history (internal).","Manager: each request can have a manager, an active admin user, chosen on the request page. The grid has a Manager column and filter; a change is written in the history (internal)."
+"Credit memo: when a request is received or resolved and the order can still be credited, ""Create credit memo"" opens Magento's own credit memo form for the order (it needs the Magento credit memo permission). The quantities are not filled in.","Credit memo: when a request is received or resolved and the order can still be credited, ""Create credit memo"" opens Magento's own credit memo form for the order (it needs the Magento credit memo permission). The quantities are not filled in."
+12. Captcha and permissions,12. Captcha and permissions
+"Captcha on the guest lookup: with SMCstylus Google Captcha, add smcrma/guest/lookuppost to its custom URLs (Stores > Configuration > SMCstylus > Google Captcha). It then shows the widget and checks the token itself. Other captchas can listen to the event smcstylus_rma_guest_lookup_before and set blocked on the result.","Captcha on the guest lookup: with SMCstylus Google Captcha, add smcrma/guest/lookuppost to its custom URLs (Stores > Configuration > SMCstylus > Google Captcha). It then shows the widget and checks the token itself. Other captchas can listen to the event smcstylus_rma_guest_lookup_before and set blocked on the result."
+"New permissions (System > Permissions > User Roles > Role Resources, SMCstylus > Return Requests): Messages and Attachments, Return Rules and Create Return Requests from an Order. Administrators have them automatically; every custom role must be given the ones it needs, or its users will not see the Messages section, the Return Rules menu or the Create Return button.","New permissions (System > Permissions > User Roles > Role Resources, SMCstylus > Return Requests): Messages and Attachments, Return Rules and Create Return Requests from an Order. Administrators have them automatically; every custom role must be given the ones it needs, or its users will not see the Messages section, the Return Rules menu or the Create Return button."
+Message text,Message text
+Request messages,Request messages
+Message attachments,Message attachments
+Request manager,Request manager
+Remove tracking number,Remove tracking number
+Return carrier,Return carrier
+Shop team,Shop team
+Rating (1 to 5),Rating (1 to 5)
+Feedback comment (optional),Feedback comment (optional)
+Customer rating,Customer rating
+Rule ID,Rule ID
+Rule name,Rule name
+Active rule,Active rule
+Inactive rule,Inactive rule
+Rule active,Rule active
+Rule priority,Rule priority
+Rule websites,Rule websites
+Rule customer groups,Rule customer groups
+Save Return Rule,Save Return Rule
+Delete Return Rule,Delete Return Rule
+Back to return rules,Back to return rules
+Edit return rule,Edit return rule
+Qty to return,Qty to return
+Back to the order,Back to the order
+Return carriers,Return carriers
+This return rule no longer exists.,This return rule no longer exists.
+The order of this return no longer exists.,The order of this return no longer exists.
+Files per Order,Files per Order
+Storage per Order (MB),Storage per Order (MB)
+"All requests of one order together, canceled ones included; further files are refused.","All requests of one order together, canceled ones included; further files are refused."
+"Total size of the files of all requests of one order, canceled ones included; further files are refused.","Total size of the files of all requests of one order, canceled ones included; further files are refused."
+The returns of this order have reached their limit of %1 files or %2 MB of attachments.,The returns of this order have reached their limit of %1 files or %2 MB of attachments.
+This request has no return label.,This request has no return label.
+Return label deleted: %1,Return label deleted: %1
+The return label has been deleted.,The return label has been deleted.
+Delete the return label,Delete the return label

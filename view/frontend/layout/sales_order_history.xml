@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Rma – Return column in My Orders (core extra column slots, no JS).
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="sales.order.history.extra.column.header">
+            <block class="Magento\Framework\View\Element\Template" name="smcrma.history.header" template="SMCstylus_Rma::order/history-header.phtml"
+                   ifconfig="smc_rma/general/enabled"/>
+        </referenceContainer>
+        <referenceBlock name="sales.order.history.extra.container">
+            <block class="SMCstylus\Rma\Block\Order\Link" name="smcrma.history.cell" template="SMCstylus_Rma::order/history-cell.phtml"
+                   ifconfig="smc_rma/general/enabled"/>
+        </referenceBlock>
+    </body>
+</page>

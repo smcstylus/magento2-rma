@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Rma – Email Templates.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="smc_rma_email_withdrawal_ack_template" label="RMA: Withdrawal Acknowledgement" file="withdrawal_ack.html"
+              type="html" module="SMCstylus_Rma" area="frontend"/>
+    <template id="smc_rma_email_return_created_template" label="RMA: Return Request Created" file="return_created.html"
+              type="html" module="SMCstylus_Rma" area="frontend"/>
+    <template id="smc_rma_email_admin_new_template" label="RMA: New Request (Admin)" file="admin_new.html"
+              type="html" module="SMCstylus_Rma" area="frontend"/>
+    <template id="smc_rma_email_status_changed_template" label="RMA: Status Changed" file="status_changed.html"
+              type="html" module="SMCstylus_Rma" area="frontend"/>
+    <template id="smc_rma_email_new_message_customer_template" label="RMA: New Message (Customer)" file="new_message_customer.html"
+              type="html" module="SMCstylus_Rma" area="frontend"/>
+    <template id="smc_rma_email_new_message_admin_template" label="RMA: New Message (Admin)" file="new_message_admin.html"
+              type="html" module="SMCstylus_Rma" area="frontend"/>
+    <template id="smcrma_error_alert" label="RMA: Error Alert (Administrator)" file="error_alert.html"
+              type="html" module="SMCstylus_Rma" area="frontend"/>
+</config>
