@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Rma – DI Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Global, not adminhtml: an area config replaces the whole "collections" argument of this factory. -->
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="smcrma_request_listing_data_source" xsi:type="string">SMCstylus\Rma\Model\ResourceModel\Request\Grid\Collection</item>
+                <item name="smcrma_rule_listing_data_source" xsi:type="string">SMCstylus\Rma\Model\ResourceModel\Rule\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+    <virtualType name="SMCstylus\Rma\Model\ResourceModel\Request\Grid\Collection"
+                 type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">smcstylus_rma_request</argument>
+            <argument name="resourceModel" xsi:type="string">SMCstylus\Rma\Model\ResourceModel\Request</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="SMCstylus\Rma\Model\ResourceModel\Rule\Grid\Collection"
+                 type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">smcstylus_rma_rule</argument>
+            <argument name="resourceModel" xsi:type="string">SMCstylus\Rma\Model\ResourceModel\Rule</argument>
+        </arguments>
+    </virtualType>
+    <!-- message attachment downloads keep their own strict policy (frontend and admin) -->
+    <type name="Magento\Csp\Api\CspRendererInterface">
+        <plugin name="smcstylus_rma_skip_site_csp" type="SMCstylus\Rma\Plugin\SkipSiteCsp"/>
+    </type>
+</config>

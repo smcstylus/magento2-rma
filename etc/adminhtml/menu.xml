@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Rma – Admin Menu Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="SMCstylus_Rma::section" title="Return Requests" module="SMCstylus_Rma"
+             parent="SMCstylus_MainCore::root" sortOrder="340" resource="Magento_Backend::admin"/>
+        <add id="SMCstylus_Rma::requests" title="Return Requests" module="SMCstylus_Rma"
+             parent="SMCstylus_Rma::section" action="smcrma/request/index" sortOrder="341"
+             resource="SMCstylus_Rma::requests"/>
+        <add id="SMCstylus_Rma::rules" title="Return Rules" module="SMCstylus_Rma"
+             parent="SMCstylus_Rma::section" action="smcrma/rule/index" sortOrder="342"
+             resource="SMCstylus_Rma::rules"/>
+        <add id="SMCstylus_Rma::config" title="Settings" module="SMCstylus_Rma"
+             parent="SMCstylus_Rma::section" action="adminhtml/system_config/edit/section/smc_rma"
+             sortOrder="343" resource="SMCstylus_Rma::config"/>
+        <add id="SMCstylus_Rma::help" title="Help" module="SMCstylus_Rma"
+             parent="SMCstylus_Rma::section" action="smcrma/help/index" sortOrder="344"
+             resource="SMCstylus_Rma::requests"/>
+        <add id="SMCstylus_Rma::about" title="About" module="SMCstylus_Rma"
+             parent="SMCstylus_Rma::section" action="smcrma/about/index" sortOrder="345"
+             resource="SMCstylus_Rma::about"/>
+    </menu>
+</config>

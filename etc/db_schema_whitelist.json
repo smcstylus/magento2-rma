@@ -1,0 +1,200 @@
+{
+    "smcstylus_rma_request": {
+        "column": {
+            "request_id": true,
+            "increment": true,
+            "type": true,
+            "order_id": true,
+            "order_increment": true,
+            "store_id": true,
+            "customer_id": true,
+            "customer_email": true,
+            "customer_name": true,
+            "status": true,
+            "delivered_at": true,
+            "statement_text": true,
+            "customer_comment": true,
+            "confirmed_at": true,
+            "ip_hash": true,
+            "admin_note": true,
+            "idempotency_key": true,
+            "message_notified_at": true,
+            "created_at": true,
+            "updated_at": true,
+            "manager_id": true,
+            "label_path": true,
+            "label_name": true,
+            "rating": true,
+            "rating_comment": true,
+            "rated_at": true
+        },
+        "index": {
+            "SMCSTYLUS_RMA_REQUEST_STATUS": true,
+            "SMCSTYLUS_RMA_REQUEST_CUSTOMER_ID": true,
+            "SMCSTYLUS_RMA_REQUEST_CUSTOMER_EMAIL": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_RMA_REQUEST_INCREMENT": true,
+            "SMCSTYLUS_RMA_REQUEST_ORDER_ID_IDEMPOTENCY_KEY": true,
+            "SMCSTYLUS_RMA_REQUEST_ORDER_ID_SALES_ORDER_ENTITY_ID": true,
+            "SMCSTYLUS_RMA_REQUEST_MANAGER_ID_ADMIN_USER_USER_ID": true
+        }
+    },
+    "smcstylus_rma_request_item": {
+        "column": {
+            "item_id": true,
+            "request_id": true,
+            "order_item_id": true,
+            "sku": true,
+            "name": true,
+            "price": true,
+            "qty_requested": true,
+            "qty_approved": true,
+            "qty_received": true,
+            "reason": true,
+            "item_condition": true,
+            "resolution": true,
+            "status": true
+        },
+        "index": {
+            "SMCSTYLUS_RMA_REQUEST_ITEM_ORDER_ITEM_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_RMA_REQUEST_ITEM_REQUEST_ID_SMCSTYLUS_RMA_REQUEST_REQUEST_ID": true,
+            "FK_B65820A730111C951A01956E2D7C8EB3": true
+        }
+    },
+    "smcstylus_rma_history": {
+        "column": {
+            "history_id": true,
+            "request_id": true,
+            "created_at": true,
+            "actor_type": true,
+            "actor_id": true,
+            "actor_name": true,
+            "event": true,
+            "data": true,
+            "visible_to_customer": true
+        },
+        "index": {
+            "SMCSTYLUS_RMA_HISTORY_REQUEST_ID_CREATED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_RMA_HISTORY_REQUEST_ID_SMCSTYLUS_RMA_REQUEST_REQUEST_ID": true,
+            "FK_FB9D77F944361356FDBAF42139B3D833": true
+        }
+    },
+    "smcstylus_rma_view_token": {
+        "column": {
+            "token_id": true,
+            "request_id": true,
+            "token_hash": true,
+            "expires_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_RMA_VIEW_TOKEN_TOKEN_HASH": true,
+            "SMCSTYLUS_RMA_VIEW_TOKEN_REQUEST_ID_SMCSTYLUS_RMA_REQUEST_REQUEST_ID": true,
+            "FK_6F09363FDC026FD9F80E38D5E9F2405F": true
+        }
+    },
+    "smcstylus_rma_attempt": {
+        "column": {
+            "attempt_id": true,
+            "attempt_key": true,
+            "created_at": true
+        },
+        "index": {
+            "SMCSTYLUS_RMA_ATTEMPT_ATTEMPT_KEY_CREATED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "smcstylus_rma_message": {
+        "column": {
+            "message_id": true,
+            "request_id": true,
+            "author_type": true,
+            "author_id": true,
+            "author_name": true,
+            "body": true,
+            "is_internal": true,
+            "created_at": true
+        },
+        "index": {
+            "SMCSTYLUS_RMA_MESSAGE_REQUEST_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_RMA_MESSAGE_REQUEST_ID_SMCSTYLUS_RMA_REQUEST_REQUEST_ID": true,
+            "FK_0057DEE16A492A83D48C144EE86993A5": true
+        }
+    },
+    "smcstylus_rma_file": {
+        "column": {
+            "file_id": true,
+            "message_id": true,
+            "path": true,
+            "original_name": true,
+            "mime": true,
+            "size": true,
+            "sha256": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_RMA_FILE_PATH": true,
+            "SMCSTYLUS_RMA_FILE_MESSAGE_ID_SMCSTYLUS_RMA_MESSAGE_MESSAGE_ID": true
+        }
+    },
+    "smcstylus_rma_rule": {
+        "column": {
+            "rule_id": true,
+            "name": true,
+            "is_active": true,
+            "priority": true,
+            "website_ids": true,
+            "group_ids": true,
+            "default_days": true,
+            "days": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "index": {
+            "SMCSTYLUS_RMA_RULE_IS_ACTIVE_PRIORITY": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "smcstylus_rma_tracking": {
+        "column": {
+            "tracking_id": true,
+            "request_id": true,
+            "carrier_code": true,
+            "number": true,
+            "added_by": true,
+            "created_at": true,
+            "actor_key": true
+        },
+        "index": {
+            "SMCSTYLUS_RMA_TRACKING_REQUEST_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_7B298CF897C3085322A6AE49EF3928B8": true
+        }
+    },
+    "smcstylus_rma_sequence": {
+        "column": {
+            "name": true,
+            "value": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

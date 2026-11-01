@@ -1,0 +1,16 @@
+<?php
+/**
+ * SMCstylus_Rma – Admin: "New Rule" button above the rules grid.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer */
+?>
+<button type="button" class="action-primary" id="smc-rma-rule-new" data-url="<?= $escaper->escapeUrl($block->getUrl('smcrma/rule/edit')) ?>"><span><?= $escaper->escapeHtml(__('New Return Rule')) ?></span></button>
+<?= /* @noEscape */ $secureRenderer->renderEventListenerAsTag('onclick', 'window.location = document.getElementById("smc-rma-rule-new").dataset.url;', '#smc-rma-rule-new') ?>

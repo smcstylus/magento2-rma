@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Rma – Header "My Returns" and footer "Return Requests" + "Withdraw from contract here" (static links, cached with the page).
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <!-- tiny (footer row + statement box); on every page because the footer row is -->
+    <head>
+        <css src="SMCstylus_Rma::css/rma.css"/>
+    </head>
+    <body>
+        <referenceBlock name="top.links">
+            <block class="Magento\Framework\View\Element\Html\Link" name="smcrma.top.link" before="authorization-link" ifconfig="smc_rma/general/enabled">
+                <arguments>
+                    <argument name="label" xsi:type="string" translate="true">My Returns</argument>
+                    <argument name="path" xsi:type="string">smcrma/account/index</argument>
+                    <argument name="sortOrder" xsi:type="number">10</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+        <!-- some themes remove the "footer" container and with it "footer_links"; footer-container is rendered by every theme.
+             Off (smc_rma/general/footer_links) when the links are placed in a CMS footer menu. -->
+        <referenceContainer name="footer-container">
+            <block class="Magento\Framework\View\Element\Template" name="smcrma.footer.links" template="SMCstylus_Rma::footer-links.phtml" after="-" ifconfig="smc_rma/general/footer_links">
+                <block class="Magento\Framework\View\Element\Html\Link" name="smcrma.footer.requests" ifconfig="smc_rma/general/enabled">
+                    <arguments>
+                        <argument name="label" xsi:type="string" translate="true">Return Requests</argument>
+                        <argument name="path" xsi:type="string">smcrma/requests</argument>
+                    </arguments>
+                </block>
+                <block class="SMCstylus\Rma\Block\WithdrawalLink" name="smcrma.footer.withdrawal"/>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

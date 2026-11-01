@@ -1,0 +1,209 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Rma – System Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="smc_rma" translate="label" sortOrder="340" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Return Requests</label>
+            <tab>smcstylus</tab>
+            <resource>SMCstylus_Rma::config</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enable Return Requests</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Off hides the withdrawal and return buttons and refuses new requests. Existing requests stay in the admin.</comment>
+                </field>
+                <field id="footer_links" translate="label comment" type="select" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Add the return links to the footer automatically</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Turn off when you place the links yourself in a footer menu (CMS block). Both links can be added with the HTML shown in Help.</comment>
+                </field>
+                <field id="eligible_statuses" translate="label comment" type="multiselect" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Eligible Order Statuses</label>
+                    <source_model>Magento\Sales\Model\Config\Source\Order\Status</source_model>
+                    <can_be_empty>1</can_be_empty>
+                    <comment>Only orders in one of these statuses can be withdrawn or returned.</comment>
+                </field>
+                <field id="withdrawal_days" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Withdrawal Period (days)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>Counted from delivery. The law requires at least 14 days, so a lower value is raised to 14.</comment>
+                </field>
+                <field id="return_days" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Return Period (days)</label>
+                    <validate>required-entry validate-digits</validate>
+                    <comment>Counted from delivery. 0 means no limit.</comment>
+                </field>
+                <field id="delivery_fallback_days" translate="label comment" type="text" sortOrder="50" showInDefault="1" canRestore="1">
+                    <label>Delivery Fallback (days after shipment)</label>
+                    <validate>required-entry validate-digits</validate>
+                    <comment>Used when the order has no delivery date: the delivery is assumed this many days after the last shipment.</comment>
+                </field>
+                <field id="show_on_product" translate="label" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Show Return Information on Product Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="show_in_cart" translate="label" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Show Return Information in Cart</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="policy_page" translate="label comment" type="select" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Return Policy Page</label>
+                    <source_model>SMCstylus\Rma\Model\Config\Source\PolicyPage</source_model>
+                    <comment>The CMS page linked from the return forms and emails, chosen for each store view.</comment>
+                </field>
+            </group>
+            <group id="lists" translate="label comment" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Reasons, Conditions and Resolutions</label>
+                <comment>The code is stored in each request and never changes; the label is what the customer sees. Labels are translated when they match a shipped phrase.</comment>
+                <field id="reasons" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Return Reasons</label>
+                    <backend_model>SMCstylus\Rma\Model\Config\Backend\CodeLabel</backend_model>
+                    <frontend_model>SMCstylus\Rma\Block\Adminhtml\System\Config\CodeLabel</frontend_model>
+                </field>
+                <field id="conditions" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Item Conditions</label>
+                    <backend_model>SMCstylus\Rma\Model\Config\Backend\CodeLabel</backend_model>
+                    <frontend_model>SMCstylus\Rma\Block\Adminhtml\System\Config\CodeLabel</frontend_model>
+                </field>
+                <field id="resolutions" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Resolutions</label>
+                    <backend_model>SMCstylus\Rma\Model\Config\Backend\CodeLabel</backend_model>
+                    <frontend_model>SMCstylus\Rma\Block\Adminhtml\System\Config\CodeLabel</frontend_model>
+                </field>
+            </group>
+            <group id="statuses" translate="label comment" sortOrder="25" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Statuses</label>
+                <comment>The status codes are fixed. Set the label shown to customers (per store view; empty uses the translated default), the badge colour and whether the customer is emailed when a request moves to the status.</comment>
+                <field id="rows" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Status Labels, Colours and Emails</label>
+                    <backend_model>SMCstylus\Rma\Model\Config\Backend\Statuses</backend_model>
+                    <frontend_model>SMCstylus\Rma\Block\Adminhtml\System\Config\Statuses</frontend_model>
+                </field>
+            </group>
+            <group id="email" translate="label" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Emails</label>
+                <field id="sender" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Email Sender</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                </field>
+                <field id="admin_recipients" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Notification recipients (team that handles orders)</label>
+                    <comment>Comma-separated email addresses that receive every new return or withdrawal request (e.g. the orders team mailbox). Empty = no notification.</comment>
+                </field>
+                <field id="error_recipients" translate="label comment" type="text" sortOrder="25" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Error alert recipients (site administrator)</label>
+                    <comment>Comma-separated addresses that receive technical errors: a withdrawal acknowledgement or notification that could not be sent, or an unexpected error while a customer submitted a request. Empty = errors are only logged.</comment>
+                </field>
+                <field id="return_created" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Email the Customer When a Return Is Created</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>The withdrawal acknowledgement is always sent: the law requires it.</comment>
+                </field>
+                <field id="withdrawal_ack_template" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Withdrawal Acknowledgement Template</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+                <field id="return_created_template" translate="label" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Return Created Template</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+                <field id="admin_new_template" translate="label" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>New Request (Admin) Template</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+                <field id="status_changed_template" translate="label" type="select" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Status Changed Template</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+                <field id="new_message_customer_template" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>New Message (Customer) Template</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+                <field id="new_message_admin_template" translate="label" type="select" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>New Message (Admin) Template</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+            </group>
+            <group id="messages" translate="label comment" sortOrder="35" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Messages and Attachments</label>
+                <comment>Customers and admins exchange messages on the request page. Attachments: JPG, PNG and PDF. Images are re-encoded, which removes hidden data such as the photo location.</comment>
+                <field id="max_files" translate="label" type="text" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Files per Message</label>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-1-10</validate>
+                </field>
+                <field id="max_size_mb" translate="label comment" type="text" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Maximum File Size (MB)</label>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-1-20</validate>
+                    <comment>The PHP limits upload_max_filesize and post_max_size must allow it too.</comment>
+                </field>
+                <field id="max_request_files" translate="label comment" type="text" sortOrder="24" showInDefault="1" canRestore="1">
+                    <label>Files per Request</label>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-1-200</validate>
+                    <comment>All messages of one request together; further files are refused.</comment>
+                </field>
+                <field id="max_request_mb" translate="label comment" type="text" sortOrder="26" showInDefault="1" canRestore="1">
+                    <label>Storage per Request (MB)</label>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-1-500</validate>
+                    <comment>Total size of the files of one request; further files are refused.</comment>
+                </field>
+                <field id="max_order_files" translate="label comment" type="text" sortOrder="27" showInDefault="1" canRestore="1">
+                    <label>Files per Order</label>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-1-1000</validate>
+                    <comment>All requests of one order together, canceled ones included; further files are refused.</comment>
+                </field>
+                <field id="max_order_mb" translate="label comment" type="text" sortOrder="28" showInDefault="1" canRestore="1">
+                    <label>Storage per Order (MB)</label>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-1-2000</validate>
+                    <comment>Total size of the files of all requests of one order, canceled ones included; further files are refused.</comment>
+                </field>
+                <field id="quick_replies" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Quick Replies</label>
+                    <backend_model>SMCstylus\Rma\Model\Config\Backend\CodeLabel</backend_model>
+                    <frontend_model>SMCstylus\Rma\Block\Adminhtml\System\Config\QuickReplies</frontend_model>
+                    <comment>Ready-made texts the admin can pick in the message box of a request, in the language of the store view.</comment>
+                </field>
+            </group>
+            <group id="shipping" translate="label comment" sortOrder="37" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Return Shipping</label>
+                <field id="carriers" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Return carriers</label>
+                    <backend_model>SMCstylus\Rma\Model\Config\Backend\CodeLabel</backend_model>
+                    <frontend_model>SMCstylus\Rma\Block\Adminhtml\System\Config\CodeLabel</frontend_model>
+                    <comment>The carriers a customer can choose when adding the tracking number of a return.</comment>
+                </field>
+            </group>
+            <group id="guest" translate="label" sortOrder="40" showInDefault="1">
+                <label>Guest Access</label>
+                <field id="attempts_per_ip" translate="label comment" type="text" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Order Lookups per IP</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>Failed or successful lookups allowed from one address in the window below.</comment>
+                </field>
+                <field id="attempts_window_minutes" translate="label" type="text" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Lookup Window (minutes)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                </field>
+                <field id="attempts_per_order_day" translate="label" type="text" sortOrder="30" showInDefault="1" canRestore="1">
+                    <label>Lookups per Order per Day</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                </field>
+                <field id="view_token_days" translate="label comment" type="text" sortOrder="40" showInDefault="1" canRestore="1">
+                    <label>View Link Validity (days)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>How long the private link in the confirmation email keeps working.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

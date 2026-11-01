@@ -1,0 +1,17 @@
+<?php
+/**
+ * SMCstylus_Rma – Return information on the product page.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+
+/** @var \SMCstylus\Rma\Block\Product\ReturnInfo $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$text = $block->getInfoText();
+?>
+<?php if ($text !== ''): ?>
+<p class="smc-rma-product-info"><?= $escaper->escapeHtml($text) ?></p>
+<?php endif; ?>

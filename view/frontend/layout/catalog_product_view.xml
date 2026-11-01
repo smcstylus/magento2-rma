@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Rma – Return information on the product page.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="product.info.main">
+            <block class="SMCstylus\Rma\Block\Product\ReturnInfo" name="smcrma.product.return.info"
+                   template="SMCstylus_Rma::product/return-info.phtml" after="-"/>
+        </referenceContainer>
+    </body>
+</page>

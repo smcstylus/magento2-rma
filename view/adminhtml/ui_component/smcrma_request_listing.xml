@@ -1,0 +1,155 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Rma – Return requests listing.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+-->
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">smcrma_request_listing.smcrma_request_listing_data_source</item>
+        </item>
+    </argument>
+    <settings>
+        <spinner>smcrma_request_columns</spinner>
+        <deps>
+            <dep>smcrma_request_listing.smcrma_request_listing_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="smcrma_request_listing_data_source" component="Magento_Ui/js/grid/provider">
+        <settings>
+            <storageConfig>
+                <param name="indexField" xsi:type="string">request_id</param>
+            </storageConfig>
+            <updateUrl path="mui/index/render"/>
+        </settings>
+        <aclResource>SMCstylus_Rma::requests</aclResource>
+        <dataProvider class="SMCstylus\Rma\Ui\DataProvider\Requests" name="smcrma_request_listing_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>request_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <!-- No mass actions and no delete: withdrawal requests are legal evidence, they are only closed by status. -->
+    <listingToolbar name="listing_top">
+        <settings>
+            <sticky>true</sticky>
+        </settings>
+        <bookmark name="bookmarks"/>
+        <columnsControls name="columns_controls"/>
+        <exportButton name="export_button" class="SMCstylus\Rma\Ui\Component\ExportButton"/>
+        <filters name="listing_filters"/>
+        <paging name="listing_paging"/>
+    </listingToolbar>
+    <columns name="smcrma_request_columns">
+        <column name="increment">
+            <settings>
+                <label translate="true">Request</label>
+                <filter>text</filter>
+                <sortable>true</sortable>
+            </settings>
+        </column>
+        <column name="type" component="Magento_Ui/js/grid/columns/select">
+            <settings>
+                <options>
+                    <option name="withdrawal" xsi:type="array">
+                        <item name="value" xsi:type="string">withdrawal</item>
+                        <item name="label" xsi:type="string" translate="true">Withdrawal</item>
+                    </option>
+                    <option name="return" xsi:type="array">
+                        <item name="value" xsi:type="string">return</item>
+                        <item name="label" xsi:type="string" translate="true">Return</item>
+                    </option>
+                </options>
+                <dataType>select</dataType>
+                <filter>select</filter>
+                <label translate="true">Type</label>
+                <sortable>true</sortable>
+            </settings>
+        </column>
+        <column name="order_increment">
+            <settings>
+                <label translate="true">Order</label>
+                <filter>text</filter>
+                <sortable>true</sortable>
+            </settings>
+        </column>
+        <column name="customer_name">
+            <settings>
+                <label translate="true">Customer</label>
+                <filter>text</filter>
+                <sortable>true</sortable>
+            </settings>
+        </column>
+        <column name="customer_email">
+            <settings>
+                <label translate="true">Email</label>
+                <filter>text</filter>
+                <sortable>true</sortable>
+            </settings>
+        </column>
+        <column name="store_id" component="Magento_Ui/js/grid/columns/select">
+            <settings>
+                <options class="Magento\Store\Ui\Component\Listing\Column\Store\Options"/>
+                <dataType>select</dataType>
+                <filter>select</filter>
+                <label translate="true">Store View</label>
+                <sortable>true</sortable>
+            </settings>
+        </column>
+        <!-- Label and colour come per row from StatusPresenter (see js/grid/status.js). -->
+        <column name="status" class="SMCstylus\Rma\Ui\Component\Listing\Column\Status" component="SMCstylus_Rma/js/grid/status">
+            <settings>
+                <options class="SMCstylus\Rma\Model\Config\Source\Status"/>
+                <dataType>select</dataType>
+                <filter>select</filter>
+                <label translate="true">Status</label>
+                <bodyTmpl>SMCstylus_Rma/grid/status</bodyTmpl>
+                <sortable>true</sortable>
+            </settings>
+        </column>
+        <column name="manager_id" component="Magento_Ui/js/grid/columns/select">
+            <settings>
+                <options class="SMCstylus\Rma\Model\Config\Source\Manager"/>
+                <dataType>select</dataType>
+                <filter>select</filter>
+                <label translate="true">Request manager</label>
+                <sortable>true</sortable>
+            </settings>
+        </column>
+        <column name="rating">
+            <settings>
+                <label translate="true">Customer rating</label>
+                <filter>text</filter>
+                <sortable>true</sortable>
+            </settings>
+        </column>
+        <column name="created_at" class="Magento\Ui\Component\Listing\Columns\Date" component="Magento_Ui/js/grid/columns/date">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Created</label>
+                <sortable>true</sortable>
+            </settings>
+        </column>
+        <column name="updated_at" class="Magento\Ui\Component\Listing\Columns\Date" component="Magento_Ui/js/grid/columns/date">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Updated</label>
+                <sortable>true</sortable>
+            </settings>
+        </column>
+        <actionsColumn name="actions" class="SMCstylus\Rma\Ui\Component\Listing\Column\Actions">
+            <settings>
+                <indexField>request_id</indexField>
+            </settings>
+        </actionsColumn>
+    </columns>
+</listing>

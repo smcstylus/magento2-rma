@@ -1,0 +1,47 @@
+<!--
+/**
+ * SMCstylus_Rma – Withdrawal acknowledgement (durable medium). The statement is the text stored at confirmation, never re-rendered.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+-->
+<!--@subject {{trans "Withdrawal received: %increment, order #%order" increment=$increment order=$order_increment}} @-->
+<!--@vars {
+"var increment":"Request number",
+"var order_increment":"Order number",
+"var statement":"Withdrawal statement as confirmed",
+"var received_at":"Date and time of receipt",
+"var view_url":"Link to the request page",
+"var store.frontend_name":"Store name"
+} @-->
+{{template config_path="design/email/header_template"}}
+
+<table>
+    <tr class="email-intro">
+        <td>
+            <p class="greeting">{{trans "Hello,"}}</p>
+            <p>{{trans "We have received your withdrawal from the contract for order #%order. This email is the acknowledgement of receipt." order=$order_increment}}</p>
+            <p><strong>{{trans "Request number:"}}</strong> {{var increment|escape}}<br>
+               <strong>{{trans "Received on:"}}</strong> {{var received_at|escape}}</p>
+            {{depend view_url}}
+            <p><a href="{{var view_url}}">{{trans "View your request"}}</a></p>
+            {{/depend}}
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 15px; background: #f5f5f5; border: 1px solid #e0e0e0;">
+            <p><strong>{{trans "Your statement:"}}</strong></p>
+            <p>{{var statement|escape|nl2br}}</p>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <p>{{trans "Please send the products back within 14 days. We will refund you within 14 days of receiving your withdrawal; we may wait until the products are back or you have shown that you sent them."}}</p>
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}}

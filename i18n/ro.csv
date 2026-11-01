@@ -1,0 +1,532 @@
+SMCstylus RMA - Help,SMCstylus RMA - Ajutor
+SMCstylus RMA - About,SMCstylus RMA - Despre
+Wrong product description,Descriere greșită a produsului
+Wrong product delivered,Produs greșit livrat
+Wrong product ordered,Produs comandat greșit
+Product did not meet my expectations,Produsul nu a corespuns așteptărilor mele
+No longer needed or wanted,Nu mai este necesar sau dorit
+Defective or does not work properly,Defect sau nu funcționează corect
+Damaged during shipping,Deteriorat în timpul transportului
+Late delivery of items,Livrare întârziată a produselor
+Unopened,Nedeschis
+Opened,Deschis
+Damaged,Deteriorat
+Exchange,Schimb
+Return,Retur
+Repair,Reparație
+SMCstylus Modules,Module SMCstylus
+Return Requests,Cereri de retur
+View Return Requests,Vizualizare cereri de retur
+Process Return Requests,Procesare cereri de retur
+Configuration,Configurare
+About Page,Pagina Despre
+Settings,Setări
+Help,Ajutor
+About,Despre
+General,General
+Enable Return Requests,Activează cererile de retur
+Off hides the withdrawal and return buttons and refuses new requests. Existing requests stay in the admin.,Oprit: ascunde butoanele de retragere și retur și refuză cererile noi. Cererile existente rămân în admin.
+Add the return links to the footer automatically,Adaugă automat linkurile de retur în subsol
+Turn off when you place the links yourself in a footer menu (CMS block). Both links can be added with the HTML shown in Help.,Dezactivează când pui singur linkurile într-un meniu din subsol (bloc CMS). Ambele linkuri se pot adăuga cu codul HTML din Ajutor.
+Eligible Order Statuses,Statusuri de comandă eligibile
+Only orders in one of these statuses can be withdrawn or returned.,Doar comenzile cu unul dintre aceste statusuri pot fi retrase sau returnate.
+Withdrawal Period (days),Perioadă de retragere (zile)
+"Counted from delivery. The law requires at least 14 days, so a lower value is raised to 14.","Se numără de la livrare. Legea cere cel puțin 14 zile, deci o valoare mai mică este ridicată la 14."
+Return Period (days),Perioadă de retur (zile)
+Counted from delivery. 0 means no limit.,Se numără de la livrare. 0 înseamnă fără limită.
+Delivery Fallback (days after shipment),Livrare estimată (zile după expediere)
+Used when the order has no delivery date: the delivery is assumed this many days after the last shipment.,Folosit când comanda nu are dată de livrare: livrarea se consideră făcută la atâtea zile după ultima expediere.
+Show Return Information on Product Page,Afișează informații de retur pe pagina produsului
+Show Return Information in Cart,Afișează informații de retur în coș
+Return Policy Page,Pagina politicii de retur
+"The CMS page linked from the return forms and emails, chosen for each store view.","Pagina CMS la care trimit formularele și emailurile de retur, aleasă pentru fiecare magazin."
+"Reasons, Conditions and Resolutions","Motive, stări și rezoluții"
+The code is stored in each request and never changes; the label is what the customer sees. Labels are translated when they match a shipped phrase.,Codul se salvează în fiecare cerere și nu se schimbă; eticheta e ce vede clientul. Etichetele se traduc când coincid cu o frază livrată.
+Return Reasons,Motive de retur
+Item Conditions,Stări ale articolelor
+Resolutions,Rezoluții
+Emails,Emailuri
+Email Sender,Expeditor email
+Notification recipients (team that handles orders),Destinatari notificări (echipa care procesează comenzile)
+Comma-separated email addresses that receive every new return or withdrawal request (e.g. the orders team mailbox). Empty = no notification.,Adrese de email separate prin virgulă care primesc fiecare cerere nouă de retur sau retragere (ex. căsuța echipei de comenzi). Gol = nicio notificare.
+Guest Access,Acces oaspete
+Order Lookups per IP,Căutări de comandă per IP
+Failed or successful lookups allowed from one address in the window below.,Căutări reușite sau nu permise de la o adresă în fereastra de mai jos.
+Lookup Window (minutes),Fereastra căutărilor (minute)
+Lookups per Order per Day,Căutări per comandă pe zi
+View Link Validity (days),Valabilitatea linkului de vizualizare (zile)
+How long the private link in the confirmation email keeps working.,Cât timp funcționează linkul privat din emailul de confirmare.
+Each row needs a code and a label.,Fiecare rând cere un cod și o etichetă.
+"Each row needs a code (a-z, 0-9, underscore) and a label.","Fiecare rând cere un cod (a-z, 0-9, underscore) și o etichetă."
+A code can appear only once in a list.,Un cod poate apărea o singură dată într-o listă.
+Pending,În așteptare
+Approved,Aprobat
+Received,Primit
+Resolved,Rezolvat
+Rejected,Respins
+Canceled,Anulat
+1. Overview,1. Prezentare generală
+"Return Requests lets a customer, or a guest with the order details, withdraw from a purchase or ask for a return. Under Settings you choose which order statuses are eligible, the withdrawal and return periods, and the lists of reasons, conditions and resolutions.","Cereri de retur permite unui client, sau unui oaspete cu datele comenzii, să se retragă dintr-o achiziție sau să ceară un retur. În Setări alegi ce statusuri de comandă sunt eligibile, perioadele de retragere și de retur și listele de motive, stări și rezoluții."
+What it does,Ce face
+Withdrawal and returns,Retragere și retururi
+"Customers and guests can withdraw from a purchase or ask for a return from the order, with the legal withdrawal period and a return period you set.","Clienții și oaspeții se pot retrage dintr-o achiziție sau pot cere un retur din comandă, cu perioada legală de retragere și o perioadă de retur setată de tine."
+Safe guest access,Acces sigur pentru oaspeți
+"A guest proves the order with its number, email and postcode or last name, with limited attempts and a private link that expires.","Un oaspete dovedește comanda cu numărul, emailul și codul poștal sau numele de familie, cu încercări limitate și un link privat care expiră."
+Statuses and history,Statusuri și istoric
+Each request follows fixed statuses and keeps a history of what happened and who did it.,Fiecare cerere urmează statusuri fixe și păstrează un istoric a ce s-a întâmplat și cine a făcut-o.
+Code,Cod
+Label,Etichetă
+Add row,Adaugă rând
+Withdraw from contract here,Retrage-te din contract aici
+Confirm withdrawal,Confirmă retragerea
+Withdraw from contract,Retrage-te din contract
+My Returns,Retururile mele
+Create Return,Creează retur
+Returns,Retururi
+Submit return request,Trimite cererea de retur
+Cancel request,Anulează cererea
+View your request,Vezi cererea ta
+Please enter your order details.,Introdu datele comenzii.
+Please enter your name.,Introdu numele tău.
+Please enter a valid email address.,Introdu o adresă de email validă.
+Withdrawal from the contract,Retragerea din contract
+Your session has expired. Please enter your order details again.,Sesiunea ta a expirat. Introdu din nou datele comenzii.
+Your withdrawal %1 has been received. We have sent you the acknowledgement by email.,Retragerea ta %1 a fost primită. Ți-am trimis confirmarea de primire prin email.
+Your return request %1 has been received.,Cererea ta de retur %1 a fost primită.
+Request %1,Cererea %1
+"We could not find an order with these details. Please check them, or try again later.",Nu am găsit nicio comandă cu aceste date. Verifică-le sau încearcă din nou mai târziu.
+Returns and withdrawal,Retururi și retragere
+Return or withdrawal for order #%1,Retur sau retragere pentru comanda #%1
+Only a pending request can be canceled.,Doar o cerere în așteptare poate fi anulată.
+Your request %1 has been canceled.,Cererea ta %1 a fost anulată.
+Request %1 saved.,Cererea %1 a fost salvată.
+This return request no longer exists.,Această cerere de retur nu mai există.
+"Return request %increment received, order #%order","Cererea de retur %increment a fost primită, comanda #%order"
+"Hello,","Bună ziua,"
+We have received your return request %increment for order #%order. We will let you know when it has been reviewed.,Am primit cererea ta de retur %increment pentru comanda #%order. Te vom anunța după ce o analizăm.
+Products:,Produse:
+Your comment:,Comentariul tău:
+"New %type request %increment, order #%order","Cerere nouă de tip %type %increment, comanda #%order"
+A new %type request %increment was created for order #%order.,"A fost creată o cerere nouă de tip %type, %increment, pentru comanda #%order."
+Customer:,Client:
+Comment:,Comentariu:
+Statement:,Declarația:
+Open the request,Deschide cererea
+"Withdrawal received: %increment, order #%order","Retragere primită: %increment, comanda #%order"
+We have received your withdrawal from the contract for order #%order. This email is the acknowledgement of receipt.,Am primit retragerea ta din contract pentru comanda #%order. Acest email reprezintă confirmarea de primire.
+Request number:,Numărul cererii:
+Received on:,Primită la:
+Your statement:,Declarația ta:
+Please send the products back within 14 days. We will refund you within 14 days of receiving your withdrawal; we may wait until the products are back or you have shown that you sent them.,Te rugăm să ne trimiți înapoi produsele în termen de 14 zile. Îți vom rambursa plata în termen de 14 zile de la primirea retragerii; putem amâna rambursarea până la primirea produselor sau până când dovedești că le-ai trimis.
+Request %increment: %status,Cererea %increment: %status
+Your request %increment for order #%order is now: %status.,Cererea ta %increment pentru comanda #%order are acum statusul: %status.
+No product of this order can be withdrawn.,Niciun produs din această comandă nu poate face obiectul retragerii.
+Order #%1,Comanda #%1
+You are withdrawing from the contract for these products:,Te retragi din contract pentru aceste produse:
+Your name,Numele tău
+Email for the acknowledgement,Emailul pentru confirmarea de primire
+Continue,Continuă
+"Please check your statement. It is sent when you press ""Confirm withdrawal"", and you receive a copy by email.","Verifică declarația. Ea este trimisă când apeși „Confirmă retragerea”, iar tu primești o copie prin email."
+Back,Înapoi
+New return or withdrawal,Retur sau retragere nouă
+Order,Comandă
+Request,Cerere
+Type,Tip
+Order #,Comanda #
+Date,Data
+Status,Status
+Action,Acțiune
+View,Vezi
+You have no return requests.,Nu ai nicio cerere de retur.
+Find your order,Găsește comanda
+"To return products or withdraw from the contract, enter the details of your order. You do not need an account.","Pentru a returna produse sau a te retrage din contract, introdu datele comenzii. Nu ai nevoie de cont."
+Order number,Numărul comenzii
+Email used for the order,Emailul folosit la comandă
+Billing postcode or billing last name,Codul poștal sau numele de familie din adresa de facturare
+Product,Produs
+Qty,Cant.
+Reason,Motiv
+Item condition,Starea produsului
+Resolution,Rezoluție
+Your comment,Comentariul tău
+Your statement,Declarația ta
+History,Istoric
+You can withdraw from the contract without giving a reason. The withdrawal covers these products:,Te poți retrage din contract fără să indici motivul. Retragerea cuprinde aceste produse:
+Return or complaint,Retur sau reclamație
+Please select,Alege
+Comment,Comentariu
+I have read the,Am citit
+return policy,politica de retur
+I have read the return policy,Am citit politica de retur
+No product of this order can be returned.,Niciun produs din această comandă nu poate fi returnat.
+Requests for this order,Cererile pentru această comandă
+Withdrawal,Retragere
+Customer,Client
+Email,Email
+Store View,Magazin
+Created,Creată
+Updated,Actualizată
+order deleted,comandă ștearsă
+Delivered,Livrată
+Confirmed by the customer,Confirmată de client
+Customer comment,Comentariul clientului
+Withdrawal statement (as the customer saw it),Declarația de retragere (cum a văzut-o clientul)
+Products,Produse
+Requested,Cerut
+Status and messages,Status și mesaje
+Request status,Statusul cererii
+Comment for the customer (shown on the request page),Comentariu pentru client (afișat pe pagina cererii)
+Notify the customer by email,Anunță clientul prin email
+Internal note (never shown to the customer),Notă internă (nu e afișată niciodată clientului)
+Save,Salvează
+Internal note,Notă internă
+When,Când
+Who,Cine
+What,Ce
+internal,intern
+Quick filters,Filtre rapide
+No return requests for this order.,Nicio cerere de retur pentru această comandă.
+Statuses,Statusuri
+"The status codes are fixed. Set the label shown to customers (per store view; empty uses the translated default), the badge colour and whether the customer is emailed when a request moves to the status.","Codurile statusurilor sunt fixe. Setează eticheta afișată clienților (pe magazin; gol = textul implicit tradus), culoarea etichetei și dacă clientul primește email când o cerere trece în statusul respectiv."
+"Status Labels, Colours and Emails","Etichete, culori și emailuri pentru statusuri"
+Email the Customer When a Return Is Created,Trimite email clientului când se creează un retur
+The withdrawal acknowledgement is always sent: the law requires it.,Confirmarea de primire a retragerii se trimite mereu: o cere legea.
+Withdrawal Acknowledgement Template,Șablon confirmare retragere
+Return Created Template,Șablon retur creat
+New Request (Admin) Template,Șablon cerere nouă (admin)
+Status Changed Template,Șablon status schimbat
+Invalid status settings.,Setări de status invalide.
+A status label can have at most %1 characters.,O etichetă de status poate avea cel mult %1 caractere.
+A status colour must look like #aabbcc.,Culoarea unui status trebuie să arate ca #aabbcc.
+-- None --,-- Niciuna --
+Unknown request status.,Status de cerere necunoscut.
+A comment can have at most %1 characters.,Un comentariu poate avea cel mult %1 caractere.
+The customer canceled this request; it cannot be reopened.,Clientul a anulat această cerere; nu mai poate fi redeschisă.
+The request is approved but no product is approved.,"Cererea este aprobată, dar niciun produs nu este aprobat."
+The request is %1 but no product is marked received.,"Cererea este %1, dar niciun produs nu este marcat ca primit."
+received,primită
+resolved,rezolvată
+The request is rejected but some products are approved or received.,"Cererea este respinsă, dar unele produse sunt aprobate sau primite."
+A product does not belong to this request.,Un produs nu aparține acestei cereri.
+Unknown product status.,Status de produs necunoscut.
+"Approved quantity for ""%1"" is higher than the requested one.",Cantitatea aprobată pentru „%1” este mai mare decât cea cerută.
+"Received quantity for ""%1"" is higher than the approved one.",Cantitatea primită pentru „%1” este mai mare decât cea aprobată.
+"Quantities must be numbers, zero or more.","Cantitățile trebuie să fie numere, zero sau mai mari."
+Return request not found.,Cererea de retur nu a fost găsită.
+This request already exists.,Această cerere există deja.
+"Could not allocate a request number, try again.","Nu s-a putut aloca un număr de cerere, încearcă din nou."
+Made to order — no right of withdrawal · Return within %1 days,Produs realizat la comandă — fără drept de retragere · Retur în %1 zile
+Made to order — no right of withdrawal · Return without time limit,Produs realizat la comandă — fără drept de retragere · Retur fără limită de timp
+Withdrawal within %1 days of delivery · Return within %2 days,Retragere în %1 zile de la livrare · Retur în %2 zile
+Withdrawal within %1 days of delivery · Return without time limit,Retragere în %1 zile de la livrare · Retur fără limită de timp
+This order cannot be found.,Această comandă nu a fost găsită.
+The form has expired. Please reload the page and try again.,Formularul a expirat. Reîncarcă pagina și încearcă din nou.
+This product is not part of the order.,Acest produs nu face parte din comandă.
+Returns are not available for this order.,Retururile nu sunt disponibile pentru această comandă.
+Some of the selected products can no longer be withdrawn. Please reload the page.,Unele dintre produsele alese nu mai pot face obiectul retragerii. Reîncarcă pagina.
+The order data changed. Please review and confirm again.,Datele comenzii s-au schimbat. Verifică-le și confirmă din nou.
+Please confirm that you have read the return policy.,Confirmă că ai citit politica de retur.
+Some of the selected products can no longer be returned. Please reload the page.,Unele dintre produsele alese nu mai pot fi returnate. Reîncarcă pagina.
+"You can return at most %1 of ""%2"".",Poți returna cel mult %1 din „%2”.
+The comment contains invalid characters.,Comentariul conține caractere nepermise.
+Please choose a valid reason.,Alege un motiv valid.
+Please choose a valid item condition.,Alege o stare validă a produsului.
+Please choose a valid resolution.,Alege o rezoluție validă.
+Please enter a valid quantity.,Introdu o cantitate validă.
+Please enter a whole quantity.,Introdu o cantitate întreagă.
+Please select at least one product.,Alege cel puțin un produs.
+To: %1,Către: %1
+I hereby give notice that I withdraw from my contract of sale of the following goods:,Vă informez prin prezenta cu privire la retragerea mea din contractul referitor la vânzarea următoarelor produse:
+"%1 (SKU: %2), quantity: %3","%1 (SKU: %2), cantitate: %3"
+Order number: %1,Numărul comenzii: %1
+Ordered on: %1,Comandat la data: %1
+Received on: %1,Primit la data: %1
+Consumer name: %1,Numele consumatorului: %1
+Consumer email: %1,Adresa de email a consumatorului: %1
+Request created,Cerere creată
+Canceled by the customer,Anulată de client
+Status: %1 → %2,Status: %1 → %2
+Comment for the customer,Comentariu pentru client
+Products updated: %1,Produse actualizate: %1
+Internal note changed,Nota internă a fost modificată
+Open,Deschise
+Archived,Arhivate
+All,Toate
+Label (empty = default),Etichetă (gol = implicit)
+Colour,Culoare
+Email the customer,Email către client
+Not shipped yet,Încă nelivrat
+Already refunded,Deja rambursat
+Already in a request,Deja într-o cerere
+The period has ended,Termenul a expirat
+Made to order — no right of withdrawal,Produs realizat la comandă — fără drept de retragere
+Not a physical product,Nu este un produs fizic
+Status: %1,Status: %1
+Meaning,Semnificație
+"There are two kinds of request. A withdrawal is the legal right to cancel a distance purchase within 14 days of delivery: no reason, no photos, no account. A return is a return or a complaint (defect, wrong product, damage) with a reason, the item condition and the wanted resolution. Both are processed in the same grid.","Există două tipuri de cerere. Retragerea este dreptul legal de a renunța la o cumpărare la distanță în 14 zile de la livrare: fără motiv, fără poze, fără cont. Returul este un retur sau o reclamație (defect, produs greșit, deteriorare), cu motiv, starea produsului și rezoluția dorită. Ambele se procesează în aceeași grilă."
+"The menu is SMCstylus > Return Requests: Return Requests (the grid), Settings, Help and About. A ""Returns"" button on the admin order page lists the requests of that order.","Meniul este SMCstylus > Cereri de retur: Cereri de retur (grila), Setări, Ajutor și Despre. Butonul „Retururi” de pe pagina comenzii din admin listează cererile acelei comenzi."
+2. Which orders and products can be requested,2. Ce comenzi și produse pot fi cerute
+"A return needs one of the Eligible Order Statuses (Settings > General). A withdrawal is possible in every order status except canceled and closed, from the order on, before shipping too: the law counts the right from the contract. The periods are counted from the delivery date, in the timezone of the order's store: the return period ends at the end of its last day, the withdrawal period 3 hours later (the stores run on Europe/Bucharest, customers in France or Germany are 1 or 2 hours behind). While nothing is shipped or delivered the withdrawal has no deadline yet.","Un retur cere unul dintre Statusurile de comandă eligibile (Setări > General). O retragere e posibilă în orice status al comenzii, în afară de anulat și închis, de la plasarea comenzii, deci și înainte de expediere: legea socotește dreptul de la încheierea contractului. Termenele se socotesc de la data livrării, în fusul orar al magazinului comenzii: termenul de retur se încheie la sfârșitul ultimei zile, cel de retragere cu 3 ore mai târziu (magazinele folosesc Europe/Bucharest, clienții din Franța sau Germania sunt cu 1-2 ore în urmă). Cât timp nimic nu e expediat sau livrat, retragerea nu are încă termen."
+The delivery date,Data livrării
+"The moment the order got the status ""delivered"" in its status history.",Momentul în care comanda a primit statusul „delivered” în istoricul de statusuri.
+"Otherwise the date of the first shipment plus Delivery Fallback (days after shipment), 3 by default.","Altfel, data primei expedieri plus Livrare de rezervă (zile după expediere), implicit 3."
+Otherwise the order date.,"Altfel, data comenzii."
+"The ""delivered"" status is set when the order is marked delivered, usually later than the real delivery. The window is then a little longer than the law requires, never shorter.","Statusul „delivered” se pune când comanda e marcată livrată, de obicei mai târziu decât livrarea reală. Termenul e atunci puțin mai lung decât cere legea, niciodată mai scurt."
+The quantity of each product,Cantitatea fiecărui produs
+"Return: available = shipped (at most ordered minus canceled), minus refunded, minus what is already in a request that is not rejected, canceled or resolved; products not shipped yet cannot be returned. Withdrawal: the same without the shipped limit (ordered minus canceled, minus refunded, minus requested). Simple products of configurables are listed with the parent name. Virtual and downloadable products are shown with the reason and cannot be selected.","Retur: disponibil = expediat (cel mult comandat minus anulat), minus rambursat, minus ce este deja într-o cerere care nu e respinsă, anulată sau rezolvată; produsele încă neexpediate nu pot fi returnate. Retragere: la fel, fără limita expedierii (comandat minus anulat, minus rambursat, minus cerut). Produsele simple ale configurabilelor apar cu numele părintelui. Produsele virtuale și descărcabile apar cu motivul și nu pot fi alese."
+"A product with ""No right of withdrawal (made to measure or personalised)"" = Yes (product attribute, default No) is left out of the withdrawal with the text ""Made to order — no right of withdrawal"". A return for a defect stays possible.","Un produs cu „No right of withdrawal (made to measure or personalised)” = Da (atribut de produs, implicit Nu) este lăsat în afara retragerii, cu textul „Produs realizat la comandă — fără drept de retragere”. Returul pentru defect rămâne posibil."
+3. Withdrawal: what the law asks and what the module does,3. Retragerea: ce cere legea și ce face modulul
+"Since 19 June 2026 a shop that sells online must offer a withdrawal function (Directive (EU) 2023/2673, new article 11a of Directive 2011/83/EU, transposed in each country). The module provides it:","Din 19 iunie 2026, un magazin care vinde online trebuie să ofere o funcție de retragere (Directiva (UE) 2023/2673, noul articol 11a din Directiva 2011/83/UE, transpus în fiecare țară). Modulul o oferă:"
+"A link ""Withdraw from contract here"" in the footer of every store view, translated: RO ""Retrage-te din contract aici"", FR ""Renoncer au contrat ici"", DE ""Vertrag widerrufen"", IT ""Recedi dal contratto qui"". It opens the order lookup, which works without an account because guests can order too.","Un link „Withdraw from contract here” în subsolul fiecărui magazin, tradus: RO „Retrage-te din contract aici”, FR „Renoncer au contrat ici”, DE „Vertrag widerrufen”, IT „Recedi dal contratto qui”. Deschide căutarea comenzii, care merge fără cont, fiindcă se poate comanda și fără cont."
+"Step 1 shows the order, the products that can be withdrawn (all selected; the customer may untick some, at least one stays), the name and the email for the acknowledgement. No consent box is pre-ticked and nothing else is asked. ""Back"" on step 2 keeps what was typed and selected.","Pasul 1 arată comanda, produsele care pot face obiectul retragerii (toate bifate; clientul poate debifa unele, cel puțin unul rămâne), numele și emailul pentru confirmarea de primire. Nicio căsuță de acord nu e bifată dinainte și nu se cere nimic altceva. „Înapoi” din pasul 2 păstrează ce a fost scris și ales."
+"Step 2 shows the statement exactly as it will be stored and the button ""Confirm withdrawal"" (RO ""Confirmă retragerea"", FR ""Confirmer la rétractation"", DE ""Widerruf bestätigen"", IT ""Conferma recesso"").","Pasul 2 arată declarația exact cum va fi salvată și butonul „Confirm withdrawal” (RO „Confirmă retragerea”, FR „Confirmer la rétractation”, DE „Widerruf bestätigen”, IT „Conferma recesso”)."
+"On confirmation the statement text, the UTC time and a hash of the IP address are stored and cannot be changed. The acknowledgement email leaves at once, built from the stored text with the date and time of receipt. It cannot be turned off.","La confirmare se salvează textul declarației, ora UTC și un hash al adresei IP, care nu mai pot fi schimbate. Emailul de confirmare a primirii pleacă imediat, construit din textul salvat, cu data și ora primirii. Nu poate fi oprit."
+"The statement follows the model withdrawal form of Directive 2011/83/EU, Annex I(B), in the language of the order's store: trader, the products, order number, order date, the date received (only when the order has a real ""delivered"" status entry), the consumer name and email.","Declarația urmează modelul de formular de retragere din Directiva 2011/83/UE, anexa I(B), în limba magazinului comenzii: comerciantul, produsele, numărul comenzii, data comenzii, data primirii (doar când comanda are o intrare reală „delivered” în istoricul de statusuri), numele și emailul consumatorului."
+Withdrawal requests cannot be deleted in the admin: they are legal evidence. Close them through the status.,Cererile de retragere nu pot fi șterse din admin: sunt dovezi legale. Se închid prin status.
+Outside the module: checklist,În afara modulului: listă de verificare
+Terms and conditions and the policy pages of each store view must mention the withdrawal function. Without that the withdrawal period is extended to 12 months and 14 days.,"Termenii și condițiile și paginile de politică ale fiecărui magazin trebuie să menționeze funcția de retragere. Fără asta, termenul de retragere se prelungește la 12 luni și 14 zile."
+"Goods that cannot normally be returned by post (pallets, heavy goods): the pre-contract information must give the return cost or an estimate of it (article 6(1)(i)).","Bunurile care în mod normal nu pot fi returnate prin poștă (paleți, produse grele): informațiile precontractuale trebuie să dea costul returului sau o estimare a lui (articolul 6 alineatul (1) litera (i))."
+"The button texts per country follow the national laws as published in the press and by law firms. Check them in the official journals before going live; for Romania, OUG 18/2026 in Monitorul Oficial.","Textele butoanelor pe țară urmează legile naționale așa cum au fost publicate în presă și de firmele de avocatură. Verifică-le în jurnalele oficiale înainte de live; pentru România, OUG 18/2026 în Monitorul Oficial."
+"Store information (Stores > Configuration > General > Store Information: name, address, country) is printed as the trader in the statement. Fill it for each store view.","Informațiile magazinului (Stores > Configuration > General > Store Information: nume, adresă, țară) apar drept comerciant în declarație. Completează-le pentru fiecare magazin."
+4. Returns and the storefront,4. Retururile și magazinul
+"A return asks for products and quantities, a reason, the item condition and the wanted resolution per product, an optional comment (text only, at most 2,000 characters) and ""I have read the return policy"", which links to the Return Policy Page of the store view.","Returul cere produsele și cantitățile, motivul, starea produsului și rezoluția dorită pe produs, un comentariu opțional (doar text, cel mult 2.000 de caractere) și „Am citit politica de retur”, cu link la Pagina politicii de retur a magazinului."
+"Header: ""My Returns"" (some themes show it in the account dropdown, for logged-in customers).","Antet: „Retururile mele” (unele teme îl arată în meniul derulant al contului, pentru clienții logați)."
+"Footer: ""Return Requests"" (My Returns for a customer, the order lookup for a guest) and the legal withdrawal link.","Subsol: „Cereri de retur” (Retururile mele pentru un client, căutarea comenzii pentru un vizitator) și linkul legal de retragere."
+"Customer account: ""My Returns"" in the navigation, a ""Create Return"" button on the order page and a Returns column in My Orders.","Contul clientului: „Retururile mele” în navigare, butonul „Creează retur” pe pagina comenzii și coloana Retururi în Comenzile mele."
+"Request page: status, products, the history the customer may see and the admin comments. The customer can cancel while the request is pending.","Pagina cererii: statusul, produsele, istoricul vizibil clientului și comentariile adminului. Clientul poate anula cât timp cererea e în așteptare."
+"Product page and cart: ""Withdrawal within 14 days of delivery · Return within 30 days"" (Settings > General). The text is the same for every visitor, so the page stays in the full page cache. The account and lookup pages are never cached.","Pagina de produs și coșul: „Retragere în 14 zile de la livrare · Retur în 30 de zile” (Setări > General). Textul e același pentru toți vizitatorii, deci pagina rămâne în cache-ul de pagină. Paginile de cont și de căutare nu intră niciodată în cache."
+Footer links,Linkurile din subsol
+"Some themes have no ""footer_links"" block; the module then prints its two footer links in one row at the end of the footer container. To place them in a footer menu instead, turn off ""Add the return links to the footer automatically"" (Settings > General) and add these two items to the CMS block of that menu (the labels are yours to write, in the language of the store view):","Unele teme nu au blocul „footer_links”; atunci modulul își pune cele două linkuri de subsol pe un rând la finalul containerului de subsol. Ca să le pui într-un meniu din subsol, dezactivează „Adaugă automat linkurile de retur în subsol” (Setări > General) și adaugă aceste două elemente în blocul CMS al meniului (textele le scrii tu, în limba magazinului):"
+"The legal link alone can also be printed with this directive, translated, and nothing when the module is disabled for the store view:","Doar linkul legal se poate afișa și cu această directivă, tradus, și nimic când modulul e dezactivat pentru magazin:"
+5. Guest access and security,5. Accesul fără cont și securitatea
+"The lookup asks for the order number, the email of the order (any letter case) and the billing postcode (spaces ignored) or the billing last name (accents and case ignored).","Căutarea cere numărul comenzii, emailul comenzii (cu orice fel de litere) și codul poștal de facturare (fără a ține cont de spații) sau numele de familie de facturare (fără a ține cont de diacritice și de majuscule)."
+"A failed lookup always gives the same message, so nobody learns which field was wrong. Limits (Settings > Guest Access): 5 lookups per 15 minutes per visitor address and 10 per day per order number.","O căutare eșuată dă mereu același mesaj, așa că nimeni nu află ce câmp a fost greșit. Limite (Setări > Acces fără cont): 5 căutări la 15 minute pe adresa vizitatorului și 10 pe zi pe număr de comandă."
+"A successful lookup opens only that order, for 30 minutes, in the visitor's session. Nobody is logged in.","O căutare reușită deschide doar acea comandă, pentru 30 de minute, în sesiunea vizitatorului. Nimeni nu este logat."
+"Guest emails carry a private link to the request, valid 180 days. Only a hash of the link is stored; the page shows that request only.","Emailurile către vizitatori au un link privat către cerere, valabil 180 de zile. Se salvează doar un hash al linkului; pagina arată doar acea cerere."
+Request numbers (RMA-000123) are only for display. The storefront never opens a request by its number alone.,Numerele cererilor (RMA-000123) sunt doar de afișare. Magazinul nu deschide niciodată o cerere doar după număr.
+"The visitor address comes from Main Core VisitorIp, which trusts the Cloudflare header only when the request comes from Cloudflare. If the web server sees a proxy address for every visitor, all visitors share one lookup limit.","Adresa vizitatorului vine din VisitorIp din Main Core, care are încredere în antetul Cloudflare doar când cererea vine de la Cloudflare. Dacă serverul web vede adresa unui proxy pentru fiecare vizitator, toți vizitatorii împart aceeași limită de căutări."
+6. Statuses and the grid,6. Statusurile și grila
+"New request, not reviewed yet. Only now can the customer cancel it.","Cerere nouă, încă neanalizată. Doar acum o poate anula clientul."
+Accepted; the products may be sent back.,Acceptată; produsele pot fi trimise înapoi.
+The products are back.,Produsele au ajuns înapoi.
+"Refunded, exchanged or repaired. The quantities are free again for a new request.","Rambursată, schimbată sau reparată. Cantitățile sunt din nou libere pentru o cerere nouă."
+Refused.,Refuzată.
+Canceled by the customer; it cannot be reopened.,Anulată de client; nu mai poate fi redeschisă.
+"The codes are fixed. Settings > Statuses sets, per store view, the label customers see (empty uses the translated default), the badge colour and whether the customer gets an email when a request moves to that status (default: Approved, Resolved, Rejected).","Codurile sunt fixe. Setări > Statusuri stabilește, pe magazin, eticheta văzută de clienți (gol = textul implicit tradus), culoarea etichetei și dacă clientul primește email când o cerere trece în acel status (implicit: Aprobat, Rezolvat, Respins)."
+"Each product of a request has its own status (Pending, Approved with the approved quantity, Received with the received quantity, Rejected), shown with the same labels as the request statuses. The admin chooses the request status; the page only warns when it does not match the products.","Fiecare produs al unei cereri are statusul lui (În așteptare, Aprobat cu cantitatea aprobată, Primit cu cantitatea primită, Respins), afișat cu aceleași etichete ca statusurile cererii. Adminul alege statusul cererii; pagina doar avertizează când nu se potrivește cu produsele."
+"Quick filters above the grid: Open (not archived), Pending, Archived (resolved, rejected, canceled) and All. A quick filter is combined with the Status column filter: Archived plus Status = Pending shows nothing.","Filtre rapide deasupra grilei: Deschise (nearhivate), În așteptare, Arhivate (rezolvate, respinse, anulate) și Toate. Un filtru rapid se combină cu filtrul coloanei Status: Arhivate plus Status = În așteptare nu arată nimic."
+"The request page shows the order, the products with requested, approved and received quantities, the customer comment, the stored statement of a withdrawal, a status change with a comment for the customer (optionally emailed), an internal note never shown to the customer, and the full history: who, what and when.","Pagina cererii arată comanda, produsele cu cantitățile cerută, aprobată și primită, comentariul clientului, declarația salvată a unei retrageri, schimbarea statusului cu un comentariu pentru client (opțional trimis pe email), o notă internă nevăzută niciodată de client și istoricul complet: cine, ce și când."
+"The CSV export of the grid contains text typed by customers. A value that starts with =, +, - or @ can be read as a formula by a spreadsheet: open the file as text, or do not enable macros and links.","Exportul CSV al grilei conține text scris de clienți. O valoare care începe cu =, +, - sau @ poate fi citită ca formulă de un program de calcul tabelar: deschide fișierul ca text sau nu activa macrocomenzile și legăturile."
+7. Emails,7. Emailuri
+"Emails are sent from the order's store, in its language, with the sender chosen in Settings > Emails. Each template can be replaced by a copy made in Marketing > Email Templates.","Emailurile pleacă din magazinul comenzii, în limba lui, cu expeditorul ales în Setări > Emailuri. Fiecare șablon poate fi înlocuit cu o copie făcută în Marketing > Email Templates."
+"Withdrawal acknowledgement, to the customer: always.","Confirmarea de primire a retragerii, către client: mereu."
+"Return created, to the customer: Email the Customer When a Return Is Created (default Yes).","Retur creat, către client: Trimite email clientului când se creează un retur (implicit Da)."
+"Status changed, to the customer: for the statuses ticked in Settings > Statuses, or when the admin ticks ""Notify the customer by email"" with a comment.","Status schimbat, către client: pentru statusurile bifate în Setări > Statusuri sau când adminul bifează „Anunță clientul prin email” cu un comentariu."
+"Every email sent when a request is created leaves an internal history row (""Email sent"" or ""Email NOT sent""). When the last attempt failed, the request page shows a warning: check the email settings and contact the customer another way.","Fiecare email trimis la crearea unei cereri lasă un rând intern în istoric („Email trimis” sau „Email NETRIMIS”). Când ultima încercare a eșuat, pagina cererii arată un avertisment: verifică setările de email și contactează clientul pe altă cale."
+"Something went wrong, please try again.","Ceva nu a mers, te rugăm să încerci din nou."
+Email sent: %1,Email trimis: %1
+Email NOT sent: %1,Email NETRIMIS: %1
+withdrawal acknowledgement to the customer,confirmarea retragerii către client
+return confirmation to the customer,confirmarea returului către client
+new request notice to the admins,anunțul de cerere nouă către admini
+"The email ""%1"" could not be sent. Check the email settings and the module log, and contact the customer another way.",Emailul „%1” nu a putut fi trimis. Verifică setările de email și logul modulului și contactează clientul pe altă cale.
+"Your withdrawal %1 has been registered, but we could not send you the confirmation email. We will contact you.","Retragerea ta %1 a fost înregistrată, dar nu am putut trimite emailul de confirmare. Te vom contacta noi."
+"Your return request %1 has been registered, but we could not send you the confirmation email. We will contact you.","Cererea ta de retur %1 a fost înregistrată, dar nu am putut trimite emailul de confirmare. Te vom contacta noi."
+[RMA] %kind on %store,[RMA] %kind la %store
+A technical problem in the returns module needs your attention.,O problemă tehnică în modulul de retururi necesită atenția ta.
+Kind:,Tip:
+Message:,Mesaj:
+Request:,Cerere:
+Order:,Comandă:
+Time (UTC):,Ora (UTC):
+Error alert recipients (site administrator),Destinatari alerte de eroare (administratorul site-ului)
+"Comma-separated addresses that receive technical errors: a withdrawal acknowledgement or notification that could not be sent, or an unexpected error while a customer submitted a request. Empty = errors are only logged.","Adrese separate prin virgulă care primesc erorile tehnice: un email de confirmare a retragerii sau o notificare care nu a putut fi trimis, ori o eroare neașteptată în timp ce un client trimitea o cerere. Gol = erorile sunt doar înregistrate în jurnal."
+"New request, to the Notification recipients (the orders team mailbox, e.g. orders@example.com): none by default, so nothing is sent until addresses are entered.","Cerere nouă, către Destinatarii notificărilor (căsuța echipei de comenzi, ex. orders@example.com): niciunul implicit, deci nu se trimite nimic până nu se introduc adrese."
+"Technical errors, to the Error alert recipients (the site administrator, not the orders team): a withdrawal acknowledgement or notification that could not be sent, or an unexpected error while a customer submitted a request. At most one email per kind per hour; empty = errors are only logged.","Erori tehnice, către Destinatarii alertelor de eroare (administratorul site-ului, nu echipa de comenzi): un email de confirmare a retragerii sau o notificare care nu a putut fi trimis, ori o eroare neașteptată în timp ce un client trimitea o cerere. Cel mult un email pe tip pe oră; gol = erorile sunt doar înregistrate în jurnal."
+Your message has been sent.,Mesajul tău a fost trimis.
+Internal note added.,Nota internă a fost adăugată.
+Message sent to the customer.,Mesaj trimis clientului.
+"New customer message on request %increment, order #%order","Mesaj nou de la client la cererea %increment, comanda #%order"
+%name wrote a new message on request %increment (order #%order).,%name a scris un mesaj nou la cererea %increment (comanda #%order).
+Further messages on this request in the next 10 minutes are not emailed; see the request page.,Alte mesaje la această cerere în următoarele 10 minute nu se mai trimit pe email; vezi pagina cererii.
+New message about your request %increment,Mesaj nou despre cererea ta %increment
+You have a new message about your request %increment for order #%order.,Ai un mesaj nou despre cererea ta %increment pentru comanda #%order.
+View your request and reply,Vezi cererea și răspunde
+Your message,Mesajul tău
+"JPG, PNG or PDF; at most %1 files of %2 MB each.","JPG, PNG sau PDF; cel mult %1 fișiere de câte %2 MB."
+Send message,Trimite mesajul
+"internal, never shown to the customer","intern, nu se arată niciodată clientului"
+Quick reply,Răspuns rapid
+-- Choose a quick reply --,-- Alege un răspuns rapid --
+"Internal note (never shown to the customer, no email)","Notă internă (nu se arată clientului, fără email)"
+A message that is not internal is emailed to the customer.,Un mesaj care nu este intern se trimite clientului pe email.
+Messages and Attachments,Mesaje și atașamente
+New Message (Customer) Template,Șablon mesaj nou (client)
+New Message (Admin) Template,Șablon mesaj nou (admin)
+"Customers and admins exchange messages on the request page. Attachments: JPG, PNG and PDF. Images are re-encoded, which removes hidden data such as the photo location.","Clienții și adminii schimbă mesaje pe pagina cererii. Atașamente: JPG, PNG și PDF. Imaginile sunt re-encodate, ceea ce elimină datele ascunse, cum ar fi locul fotografiei."
+Files per Message,Fișiere per mesaj
+Maximum File Size (MB),Mărime maximă fișier (MB)
+The PHP limits upload_max_filesize and post_max_size must allow it too.,Limitele PHP upload_max_filesize și post_max_size trebuie să o permită și ele.
+Quick Replies,Răspunsuri rapide
+"Ready-made texts the admin can pick in the message box of a request, in the language of the store view.","Texte gata făcute pe care adminul le poate alege în caseta de mesaj a unei cereri, în limba magazinului."
+The file is missing.,Fișierul lipsește.
+The file could not be saved. Please try again later.,Fișierul nu a putut fi salvat. Încearcă din nou mai târziu.
+A file could not be uploaded.,Un fișier nu a putut fi încărcat.
+You can attach at most %1 files to a message.,Poți atașa cel mult %1 fișiere la un mesaj.
+"The file ""%1"" is larger than %2 MB.",Fișierul „%1” are mai mult de %2 MB.
+"The file ""%1"" could not be uploaded.",Fișierul „%1” nu a putut fi încărcat.
+"The file ""%1"" is not accepted. Allowed: JPG, PNG, PDF.","Fișierul „%1” nu este acceptat. Permise: JPG, PNG, PDF."
+"The file ""%1"" is not a real %2 file.",Fișierul „%1” nu este un fișier %2 real.
+"The image ""%1"" is too large (at most %2 megapixels).",Imaginea „%1” este prea mare (cel mult %2 megapixeli).
+Write a message or attach a file.,Scrie un mesaj sau atașează un fișier.
+The message could not be saved. Please try again later.,Mesajul nu a putut fi salvat. Încearcă din nou mai târziu.
+The message contains invalid characters.,Mesajul conține caractere nevalide.
+A message can have at most %1 characters.,Un mesaj poate avea cel mult %1 caractere.
+Attachments: %1,Atașamente: %1
+new message notice to the customer,anunț de mesaj nou către client
+new message notice to the admins,anunț de mesaj nou către admini
+Reply text,Textul răspunsului
+This request was canceled; it accepts no new messages.,Această cerere a fost anulată; nu mai primește mesaje noi.
+Files per Request,Fișiere per cerere
+All messages of one request together; further files are refused.,Toate mesajele unei cereri la un loc; fișierele în plus sunt refuzate.
+Storage per Request (MB),Spațiu per cerere (MB)
+Total size of the files of one request; further files are refused.,Mărimea totală a fișierelor unei cereri; fișierele în plus sunt refuzate.
+Too many messages on this request in the last hour. Please try again later.,Prea multe mesaje la această cerere în ultima oră. Încearcă din nou mai târziu.
+This request has reached its limit of %1 files or %2 MB of attachments.,Această cerere a atins limita de %1 fișiere sau %2 MB de atașamente.
+Rule deleted.,Regula a fost ștearsă.
+Please enter a name.,Introdu un nume.
+"Rule ""%1"" saved.",Regula „%1” a fost salvată.
+The rule could not be saved.,Regula nu a putut fi salvată.
+Days must be a whole number from 0 to 3650.,Zilele trebuie să fie un număr întreg între 0 și 3650.
+Return Rules,Reguli de retur
+Edit Return Rule,Editează regula de retur
+New Return Rule,Regulă nouă de retur
+Default return days,Zile de retur implicite
+A rule changes only the commercial return period and the resolutions offered. The legal right of withdrawal is never affected. The first active rule (lowest priority number first) that matches the order's website and customer group applies; without a match the general settings apply. An empty selection matches all.,O regulă schimbă doar perioada comercială de retur și soluțiile oferite. Dreptul legal de retragere nu este afectat niciodată. Se aplică prima regulă activă (întâi numărul de prioritate cel mai mic) care se potrivește cu website-ul și grupul de clienți al comenzii; fără potrivire se aplică setările generale. O selecție goală le potrivește pe toate.
+Lowest number is checked first,Numărul cel mai mic se verifică primul
+For resolutions below left empty. Empty here = the general setting; 0 = no time limit.,Pentru soluțiile de mai jos lăsate goale. Gol aici = setarea generală; 0 = fără limită de timp.
+Return days per resolution,Zile de retur pe soluție
+0 = this resolution is not offered; empty = default,0 = această soluție nu este oferită; gol = implicit
+Delete this rule?,Ștergi această regulă?
+Returns are not available for your account,Retururile nu sunt disponibile pentru contul tău
+Thank you for your feedback.,Mulțumim pentru feedback.
+The tracking number has been removed.,Numărul de urmărire a fost șters.
+The tracking number has been added.,Numărul de urmărire a fost adăugat.
+The return label has been uploaded.,Eticheta de retur a fost încărcată.
+Return shipping,Expediere retur
+Download the return label,Descarcă eticheta de retur
+Tracking number,Număr de urmărire (AWB)
+Add tracking number,Adaugă numărul de urmărire
+How did we do?,Cum ne-am descurcat?
+-- Choose --,-- Alege --
+Send feedback,Trimite feedback
+Your rating,Nota ta
+No tracking number yet.,Niciun număr de urmărire încă.
+Return label,Etichetă de retur
+Replace the return label,Înlocuiește eticheta de retur
+Upload the return label,Încarcă eticheta de retur
+One PDF file; the customer can download it from the request page.,Un fișier PDF; clientul îl poate descărca din pagina cererii.
+Customer feedback,Feedback de la client
+Livrare la domiciliu,Livrare la domiciliu
+Return Shipping,Expediere retur
+The carriers a customer can choose when adding the tracking number of a return.,Transportatorii pe care îi poate alege clientul când adaugă numărul de urmărire al unui retur.
+Please choose a rating from 1 to 5.,Alege o notă de la 1 la 5.
+You can rate a request once it is resolved.,Poți nota o cerere după ce a fost rezolvată.
+You have already rated this request.,Ai notat deja această cerere.
+"Enter a tracking number of up to %1 characters: letters, digits, spaces and hyphens.","Introdu un număr de urmărire de cel mult %1 caractere: litere, cifre, spații și cratime."
+Choose a carrier from the list.,Alege un transportator din listă.
+A tracking number can be added once the request is approved.,Un număr de urmărire se poate adăuga după ce cererea este aprobată.
+A request can have at most %1 tracking numbers.,O cerere poate avea cel mult %1 numere de urmărire.
+This tracking number is already on the request.,Acest număr de urmărire este deja pe cerere.
+A tracking number can be removed only while the request is approved.,Un număr de urmărire se poate șterge doar cât timp cererea este aprobată.
+This tracking number cannot be removed.,Acest număr de urmărire nu poate fi șters.
+Choose one PDF file.,Alege un singur fișier PDF.
+"The file ""%1"" is not accepted. Only a PDF file is allowed here.",Fișierul „%1” nu este acceptat. Aici este permis doar un fișier PDF.
+Tracking number added: %1,Număr de urmărire adăugat: %1
+Tracking number removed: %1,Număr de urmărire șters: %1
+Marked as shipped by the customer,Marcat ca expediat de client
+Return label uploaded: %1,Etichetă de retur încărcată: %1
+Rating: %1 / 5,Notă: %1 / 5
+Shipped by you,Expediat de tine
+Return label available,Eticheta de retur este disponibilă
+Verification failed. Please try again.,Verificarea a eșuat. Încercați din nou.
+Request %1 created.,Cererea %1 a fost creată.
+The confirmation email to the customer could not be sent. Check the email settings and contact the customer.,Emailul de confirmare către client nu a putut fi trimis. Verificați setările de email și contactați clientul.
+Create credit memo,Creează nota de credit
+— Nobody —,— Nimeni —
+The customer's return period ended on %1. You can still create the return; it is noted in the history as an administrator override.,Perioada de retur a clientului s-a încheiat la %1. Puteți crea totuși returul; se notează în istoric ca derogare a administratorului.
+Enter a quantity for each product to return; leave it empty for the others.,Introduceți o cantitate pentru fiecare produs returnat; lăsați gol pentru celelalte.
+The customer receives the return confirmation email if it is enabled in the settings.,Clientul primește emailul de confirmare a returului dacă este activat în setări.
+Create Return Requests from an Order,Creare cereri de retur din comandă
+Please choose a valid manager.,Alegeți un responsabil valid.
+Only an administrator can create a request after the return period.,Doar un administrator poate crea o cerere după perioada de retur.
+%1 (inactive),%1 (inactiv)
+Manager removed,Responsabil eliminat
+Manager: %1,Responsabil: %1
+Created by an administrator after the return period (%1),Creată de un administrator după perioada de retur (%1)
+No resolution is allowed by the return rules,Regulile de retur nu permit nicio rezolvare
+8. Messages and attachments,8. Mesaje și atașamente
+"Each request has a message thread between the customer and the shop. The customer (or the guest with the order session or the private link) writes on the request page; the admin answers on the request page. Messages are plain text, at most 4,000 characters.","Fiecare cerere are o conversație între client și magazin. Clientul (sau vizitatorul cu sesiunea comenzii sau cu linkul privat) scrie pe pagina cererii; adminul răspunde pe pagina cererii. Mesajele sunt text simplu, cel mult 4.000 de caractere."
+"Attachments: only JPG, JPEG, PNG and PDF are accepted, for customers and admins alike. The file type is checked on the content, not on the name; images are re-encoded and PDFs are stored as uploaded.","Atașamente: se acceptă doar JPG, JPEG, PNG și PDF, pentru clienți și admini deopotrivă. Tipul fișierului se verifică după conținut, nu după nume; imaginile sunt recodificate, iar PDF-urile se păstrează așa cum au fost încărcate."
+"Limits (Settings > Messages and Attachments): files and size per message (default 5 files, 5 MB each) and per request (default 30 files, 50 MB in total). A customer can post at most 10 messages per hour on one request.","Limite (Setări > Mesaje și atașamente): fișiere și dimensiune per mesaj (implicit 5 fișiere, 5 MB fiecare) și per cerere (implicit 30 de fișiere, 50 MB în total). Un client poate trimite cel mult 10 mesaje pe oră pentru o cerere."
+"Files are stored in var/smcstylus/rma/ and are served only through the module, to the owner of the request and to admins with the Messages ACL. The folder must not be reachable from the web.","Fișierele sunt păstrate în var/smcstylus/rma/ și sunt livrate doar prin modul, proprietarului cererii și adminilor cu permisiunea Mesaje. Folderul nu trebuie să fie accesibil din web."
+"Internal notes: an admin message with ""Internal note"" ticked is never shown to the customer and sends no email.",Note interne: un mesaj al adminului cu „Notă internă” bifat nu este afișat niciodată clientului și nu trimite email.
+"Quick replies (Settings > Messages and Attachments, per store view): a code and a text; the select above the message box fills the box with the text, which the admin can edit before sending.","Răspunsuri rapide (Setări > Mesaje și atașamente, per magazin): un cod și un text; lista de deasupra casetei de mesaj completează caseta cu textul, pe care adminul îl poate modifica înainte de trimitere."
+"An admin message sends an email to the customer with the link to the request. A customer message sends an email to the notification recipients, at most one every 10 minutes per request; the other messages are only in the thread.","Un mesaj al adminului trimite clientului un email cu linkul către cerere. Un mesaj al clientului trimite un email destinatarilor de notificări, cel mult unul la 10 minute per cerere; celelalte mesaje apar doar în conversație."
+A canceled request does not accept customer messages; the admin can still write.,O cerere anulată nu mai primește mesaje de la client; adminul poate scrie în continuare.
+9. Return rules,9. Reguli de retur
+"Return Rules (SMCstylus > Return Rules) set different periods for different customers and, per wanted resolution, how many days are allowed. They apply to returns only: the withdrawal is never affected.","Regulile de retur (SMCstylus > Reguli de retur) stabilesc perioade diferite pentru clienți diferiți și, pentru fiecare soluție dorită, câte zile sunt permise. Se aplică doar returnurilor: retragerea nu este afectată niciodată."
+"The first active rule that matches the order wins: rules are checked by priority (lowest number first), then by id. No matching rule means the general settings.","Prima regulă activă care se potrivește comenzii câștigă: regulile se verifică după prioritate (numărul cel mai mic primul), apoi după id. Dacă nicio regulă nu se potrivește, se aplică setările generale."
+"Websites and customer groups: an empty list means all websites or all groups. A guest counts as the group ""NOT LOGGED IN"".",Site-uri web și grupuri de clienți: o listă goală înseamnă toate site-urile sau toate grupurile. Un vizitator fără cont ține de grupul „NOT LOGGED IN”.
+Days per resolution: 0 days means the resolution is not offered; a resolution that is not listed uses the rule's default days; a default of 0 means no limit; with no default the general Return Period applies.,Zile per soluție: 0 zile înseamnă că soluția nu este oferită; o soluție care nu este listată folosește zilele implicite ale regulii; o valoare implicită 0 înseamnă fără limită; fără valoare implicită se aplică Perioada de retur generală.
+"If a rule offers no resolution at all, the order cannot be returned. The server refuses a resolution that is not offered or whose period is over.","Dacă o regulă nu oferă nicio soluție, comanda nu poate fi returnată. Serverul refuză o soluție care nu este oferită sau a cărei perioadă a expirat."
+The return text on the product page and in the cart does not depend on rules: it uses the general Return Period setting.,Textul despre retur din pagina produsului și din coș nu depinde de reguli: folosește setarea generală Perioada de retur.
+"10. Tracking, return label and feedback","10. Urmărire, etichetă de retur și feedback"
+"Tracking numbers: when a request is approved, received or resolved, the customer or the admin adds a carrier (from the list in Settings > Shipping) and a number (letters, digits, spaces and hyphens, at most 64 characters). At most 10 per request. The customer can remove only their own numbers, and only while the request is approved; the admin can remove any. The first number added by the customer is noted in the history as ""shipped"".","Numere de urmărire: când o cerere este aprobată, primită sau rezolvată, clientul sau adminul adaugă un curier (din lista din Setări > Livrare) și un număr (litere, cifre, spații și cratime, cel mult 64 de caractere). Cel mult 10 per cerere. Clientul poate șterge doar numerele proprii și doar cât cererea este aprobată; adminul le poate șterge pe toate. Primul număr adăugat de client apare în istoric ca „expediat”."
+Return label: the admin can upload one PDF per request (a new upload replaces the old one) or delete it; the customer downloads it from the request page.,Etichetă de retur: adminul poate încărca un PDF per cerere (o încărcare nouă îl înlocuiește pe cel vechi) sau îl poate șterge; clientul îl descarcă de pe pagina cererii.
+"Feedback: once a request is resolved the customer can give a rating from 1 to 5 and a comment (at most 1,000 characters), once. It shows on the request page and in the grid column Rating.","Feedback: după ce o cerere este rezolvată, clientul poate da o notă de la 1 la 5 și un comentariu (cel mult 1.000 de caractere), o singură dată. Apare pe pagina cererii și în coloana Notă din grilă."
+"No email is sent for tracking numbers, labels or ratings; they show on the request page and in the history.","Nu se trimite email pentru numerele de urmărire, etichete sau note; apar pe pagina cererii și în istoric."
+"11. Creating a request from the admin, manager and credit memo","11. Crearea unei cereri din admin, manager și notă de credit"
+"""Create Return"" on the admin order page (ACL ""Create Return Requests from an Order"") opens a form with the order lines. Leave the quantity empty for products that are not returned. The request is created as if the customer had made it, and the customer gets the ""Return created"" email when that setting is on.","„Creează retur” pe pagina comenzii din admin (permisiunea „Creează cereri de retur dintr-o comandă”) deschide un formular cu produsele comenzii. Lasă cantitatea goală pentru produsele care nu se returnează. Cererea este creată ca și cum ar fi făcut-o clientul, iar clientul primește emailul „Retur creat” dacă setarea este activă."
+"Override: the admin may create a return after the customer's period has ended. The quantity left is never exceeded. When a line is really past its period the history records, for the team only, an ""administrator override"" with the admin's name and the products.","Excepție: adminul poate crea un retur după ce perioada clientului a expirat. Cantitatea rămasă nu este depășită niciodată. Când o linie este cu adevărat în afara perioadei, istoricul înregistrează, doar pentru echipă, o „excepție de administrator” cu numele adminului și produsele."
+"Manager: each request can have a manager, an active admin user, chosen on the request page. The grid has a Manager column and filter; a change is written in the history (internal).","Manager: fiecare cerere poate avea un manager, un utilizator admin activ, ales pe pagina cererii. Grila are coloană și filtru Manager; modificarea este scrisă în istoric (intern)."
+"Credit memo: when a request is received or resolved and the order can still be credited, ""Create credit memo"" opens Magento's own credit memo form for the order (it needs the Magento credit memo permission). The quantities are not filled in.","Notă de credit: când o cerere este primită sau rezolvată și comanda mai poate fi creditată, „Creează notă de credit” deschide formularul nativ Magento pentru comandă (necesită permisiunea Magento pentru note de credit). Cantitățile nu sunt completate."
+12. Captcha and permissions,12. Captcha și permisiuni
+"Captcha on the guest lookup: with SMCstylus Google Captcha, add smcrma/guest/lookuppost to its custom URLs (Stores > Configuration > SMCstylus > Google Captcha). It then shows the widget and checks the token itself. Other captchas can listen to the event smcstylus_rma_guest_lookup_before and set blocked on the result.","Captcha pe căutarea comenzii pentru vizitatori: cu SMCstylus Google Captcha, adaugă smcrma/guest/lookuppost la adresele sale personalizate (Stores > Configuration > SMCstylus > Google Captcha). Atunci afișează widgetul și verifică singur tokenul. Alte captcha pot asculta evenimentul smcstylus_rma_guest_lookup_before și pot seta blocked pe rezultat."
+"New permissions (System > Permissions > User Roles > Role Resources, SMCstylus > Return Requests): Messages and Attachments, Return Rules and Create Return Requests from an Order. Administrators have them automatically; every custom role must be given the ones it needs, or its users will not see the Messages section, the Return Rules menu or the Create Return button.","Permisiuni noi (System > Permissions > User Roles > Role Resources, SMCstylus > Return Requests): Mesaje și atașamente, Reguli de retur și Creează cereri de retur dintr-o comandă. Administratorii le au automat; fiecare rol personalizat trebuie să primească pe cele necesare, altfel utilizatorii lui nu vor vedea secțiunea Mesaje, meniul Reguli de retur sau butonul Creează retur."
+Message text,Textul mesajului
+Request messages,Mesajele cererii
+Message attachments,Atașamentele mesajului
+Request manager,Responsabilul cererii
+Remove tracking number,Șterge numărul AWB
+Return carrier,Transportator retur
+Shop team,Echipa magazinului
+Rating (1 to 5),Notă (de la 1 la 5)
+Feedback comment (optional),Comentariu la evaluare (opțional)
+Customer rating,Nota clientului
+Rule ID,ID regulă
+Rule name,Numele regulii
+Active rule,Regulă activă
+Inactive rule,Regulă inactivă
+Rule active,Regula este activă
+Rule priority,Prioritatea regulii
+Rule websites,Website-urile regulii
+Rule customer groups,Grupurile de clienți ale regulii
+Save Return Rule,Salvează regula de retur
+Delete Return Rule,Șterge regula de retur
+Back to return rules,Înapoi la regulile de retur
+Edit return rule,Editează regula de retur
+Qty to return,Cant. de returnat
+Back to the order,Înapoi la comandă
+Return carriers,Transportatori retur
+This return rule no longer exists.,Această regulă de retur nu mai există.
+The order of this return no longer exists.,Comanda acestui retur nu mai există.
+Files per Order,Fișiere per comandă
+Storage per Order (MB),Spațiu per comandă (MB)
+"All requests of one order together, canceled ones included; further files are refused.","Toate cererile unei comenzi la un loc, inclusiv cele anulate; fișierele în plus sunt refuzate."
+"Total size of the files of all requests of one order, canceled ones included; further files are refused.","Mărimea totală a fișierelor tuturor cererilor unei comenzi, inclusiv cele anulate; fișierele în plus sunt refuzate."
+The returns of this order have reached their limit of %1 files or %2 MB of attachments.,Retururile acestei comenzi au atins limita de %1 fișiere sau %2 MB de atașamente.
+This request has no return label.,Această cerere nu are etichetă de retur.
+Return label deleted: %1,Etichetă de retur ștearsă: %1
+The return label has been deleted.,Eticheta de retur a fost ștearsă.
+Delete the return label,Șterge eticheta de retur

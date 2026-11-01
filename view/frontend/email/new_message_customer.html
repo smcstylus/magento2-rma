@@ -1,0 +1,39 @@
+<!--
+/**
+ * SMCstylus_Rma – New message from the shop on a request, to the customer.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+-->
+<!--@subject {{trans "New message about your request %increment" increment=$increment}} @-->
+<!--@vars {
+"var increment":"Request number",
+"var order_increment":"Order number",
+"var message":"Message text",
+"var files":"Number of attachments, as text",
+"var view_url":"Link to the request page"
+} @-->
+{{template config_path="design/email/header_template"}}
+
+<table>
+    <tr class="email-intro">
+        <td>
+            <p class="greeting">{{trans "Hello,"}}</p>
+            <p>{{trans "You have a new message about your request %increment for order #%order." increment=$increment order=$order_increment}}</p>
+            {{depend message}}
+            <p>{{var message|escape|nl2br}}</p>
+            {{/depend}}
+            {{depend files}}
+            <p>{{var files|escape}}</p>
+            {{/depend}}
+            {{depend view_url}}
+            <p><a href="{{var view_url}}">{{trans "View your request and reply"}}</a></p>
+            {{/depend}}
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}}

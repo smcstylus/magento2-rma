@@ -1,0 +1,532 @@
+SMCstylus RMA - Help,SMCstylus RMA - Hilfe
+SMCstylus RMA - About,SMCstylus RMA - Info
+Wrong product description,Falsche Produktbeschreibung
+Wrong product delivered,Falsches Produkt geliefert
+Wrong product ordered,Falsches Produkt bestellt
+Product did not meet my expectations,Das Produkt hat meine Erwartungen nicht erfüllt
+No longer needed or wanted,Nicht mehr benötigt oder gewünscht
+Defective or does not work properly,Defekt oder funktioniert nicht richtig
+Damaged during shipping,Beim Versand beschädigt
+Late delivery of items,Verspätete Lieferung der Artikel
+Unopened,Ungeöffnet
+Opened,Geöffnet
+Damaged,Beschädigt
+Exchange,Umtausch
+Return,Rückgabe
+Repair,Reparatur
+SMCstylus Modules,SMCstylus-Module
+Return Requests,Rückgabeanfragen
+View Return Requests,Rückgabeanfragen ansehen
+Process Return Requests,Rückgabeanfragen bearbeiten
+Configuration,Konfiguration
+About Page,Info-Seite
+Settings,Einstellungen
+Help,Hilfe
+About,Info
+General,Allgemein
+Enable Return Requests,Rückgabeanfragen aktivieren
+Off hides the withdrawal and return buttons and refuses new requests. Existing requests stay in the admin.,Aus: blendet die Widerrufs- und Rückgabe-Schaltflächen aus und lehnt neue Anfragen ab. Bestehende Anfragen bleiben im Admin.
+Add the return links to the footer automatically,Rücksendelinks automatisch in die Fußzeile einfügen
+Turn off when you place the links yourself in a footer menu (CMS block). Both links can be added with the HTML shown in Help.,"Deaktivieren, wenn Sie die Links selbst in ein Fußzeilenmenü (CMS-Block) setzen. Beide Links lassen sich mit dem in der Hilfe gezeigten HTML einfügen."
+Eligible Order Statuses,Zulässige Bestellstatus
+Only orders in one of these statuses can be withdrawn or returned.,Nur Bestellungen in einem dieser Status können widerrufen oder zurückgegeben werden.
+Withdrawal Period (days),Widerrufsfrist (Tage)
+"Counted from delivery. The law requires at least 14 days, so a lower value is raised to 14.","Ab Lieferung gerechnet. Das Gesetz verlangt mindestens 14 Tage, ein kleinerer Wert wird auf 14 angehoben."
+Return Period (days),Rückgabefrist (Tage)
+Counted from delivery. 0 means no limit.,Ab Lieferung gerechnet. 0 bedeutet keine Begrenzung.
+Delivery Fallback (days after shipment),Lieferung ersatzweise (Tage nach Versand)
+Used when the order has no delivery date: the delivery is assumed this many days after the last shipment.,"Wird verwendet, wenn die Bestellung kein Lieferdatum hat: Die Lieferung gilt so viele Tage nach dem letzten Versand als erfolgt."
+Show Return Information on Product Page,Rückgabeinformationen auf der Produktseite anzeigen
+Show Return Information in Cart,Rückgabeinformationen im Warenkorb anzeigen
+Return Policy Page,Seite der Rückgaberichtlinie
+"The CMS page linked from the return forms and emails, chosen for each store view.","Die CMS-Seite, auf die Rückgabeformulare und E-Mails verweisen, je Store View wählbar."
+"Reasons, Conditions and Resolutions","Gründe, Zustände und Lösungen"
+The code is stored in each request and never changes; the label is what the customer sees. Labels are translated when they match a shipped phrase.,"Der Code wird in jeder Anfrage gespeichert und ändert sich nie; die Bezeichnung sieht der Kunde. Bezeichnungen werden übersetzt, wenn sie einem mitgelieferten Text entsprechen."
+Return Reasons,Rückgabegründe
+Item Conditions,Artikelzustände
+Resolutions,Lösungen
+Emails,E-Mails
+Email Sender,E-Mail-Absender
+Notification recipients (team that handles orders),Benachrichtigungsempfänger (Team für die Bestellbearbeitung)
+Comma-separated email addresses that receive every new return or withdrawal request (e.g. the orders team mailbox). Empty = no notification.,"Kommagetrennte E-Mail-Adressen, die jede neue Rückgabe- oder Widerrufsanfrage erhalten (z. B. das Postfach des Bestellteams). Leer = keine Benachrichtigung."
+Guest Access,Gastzugang
+Order Lookups per IP,Bestellsuchen pro IP
+Failed or successful lookups allowed from one address in the window below.,Erfolgreiche oder fehlgeschlagene Suchen pro Adresse im folgenden Zeitfenster.
+Lookup Window (minutes),Zeitfenster der Suchen (Minuten)
+Lookups per Order per Day,Suchen pro Bestellung und Tag
+View Link Validity (days),Gültigkeit des Ansichtslinks (Tage)
+How long the private link in the confirmation email keeps working.,Wie lange der private Link in der Bestätigungs-E-Mail funktioniert.
+Each row needs a code and a label.,Jede Zeile braucht einen Code und eine Bezeichnung.
+"Each row needs a code (a-z, 0-9, underscore) and a label.","Jede Zeile braucht einen Code (a-z, 0-9, Unterstrich) und eine Bezeichnung."
+A code can appear only once in a list.,Ein Code darf in einer Liste nur einmal vorkommen.
+Pending,Ausstehend
+Approved,Genehmigt
+Received,Eingegangen
+Resolved,Gelöst
+Rejected,Abgelehnt
+Canceled,Storniert
+1. Overview,1. Überblick
+"Return Requests lets a customer, or a guest with the order details, withdraw from a purchase or ask for a return. Under Settings you choose which order statuses are eligible, the withdrawal and return periods, and the lists of reasons, conditions and resolutions.","Mit Rückgabeanfragen kann ein Kunde, oder ein Gast mit den Bestelldaten, einen Kauf widerrufen oder eine Rückgabe beantragen. Unter Einstellungen legen Sie fest, welche Bestellstatus zulässig sind, die Widerrufs- und Rückgabefristen sowie die Listen der Gründe, Zustände und Lösungen."
+What it does,Was es tut
+Withdrawal and returns,Widerruf und Rückgaben
+"Customers and guests can withdraw from a purchase or ask for a return from the order, with the legal withdrawal period and a return period you set.","Kunden und Gäste können einen Kauf widerrufen oder aus der Bestellung eine Rückgabe beantragen, mit der gesetzlichen Widerrufsfrist und einer von Ihnen festgelegten Rückgabefrist."
+Safe guest access,Sicherer Gastzugang
+"A guest proves the order with its number, email and postcode or last name, with limited attempts and a private link that expires.","Ein Gast weist die Bestellung mit Nummer, E-Mail und Postleitzahl oder Nachname nach, mit begrenzten Versuchen und einem privaten Link, der abläuft."
+Statuses and history,Status und Verlauf
+Each request follows fixed statuses and keeps a history of what happened and who did it.,"Jede Anfrage durchläuft feste Status und behält einen Verlauf, was passiert ist und wer es getan hat."
+Code,Code
+Label,Bezeichnung
+Add row,Zeile hinzufügen
+Withdraw from contract here,Vertrag widerrufen
+Confirm withdrawal,Widerruf bestätigen
+Withdraw from contract,Vertrag widerrufen
+My Returns,Meine Rücksendungen
+Create Return,Rücksendung erstellen
+Returns,Rücksendungen
+Submit return request,Rücksendeanfrage senden
+Cancel request,Anfrage stornieren
+View your request,Ihre Anfrage ansehen
+Please enter your order details.,Bitte geben Sie Ihre Bestelldaten ein.
+Please enter your name.,Bitte geben Sie Ihren Namen ein.
+Please enter a valid email address.,Bitte geben Sie eine gültige E-Mail-Adresse ein.
+Withdrawal from the contract,Widerruf des Vertrags
+Your session has expired. Please enter your order details again.,Ihre Sitzung ist abgelaufen. Bitte geben Sie Ihre Bestelldaten erneut ein.
+Your withdrawal %1 has been received. We have sent you the acknowledgement by email.,Ihr Widerruf %1 ist eingegangen. Wir haben Ihnen die Eingangsbestätigung per E-Mail gesendet.
+Your return request %1 has been received.,Ihre Rückgabeanfrage %1 ist eingegangen.
+Request %1,Anfrage %1
+"We could not find an order with these details. Please check them, or try again later.",Wir konnten keine Bestellung mit diesen Daten finden. Bitte prüfen Sie die Angaben oder versuchen Sie es später erneut.
+Returns and withdrawal,Rücksendungen und Widerruf
+Return or withdrawal for order #%1,Rücksendung oder Widerruf für Bestellung #%1
+Only a pending request can be canceled.,Nur eine ausstehende Anfrage kann storniert werden.
+Your request %1 has been canceled.,Ihre Anfrage %1 wurde storniert.
+Request %1 saved.,Anfrage %1 gespeichert.
+This return request no longer exists.,Diese Rückgabeanfrage existiert nicht mehr.
+"Return request %increment received, order #%order","Rückgabeanfrage %increment eingegangen, Bestellung #%order"
+"Hello,","Guten Tag,"
+We have received your return request %increment for order #%order. We will let you know when it has been reviewed.,"Wir haben Ihre Rückgabeanfrage %increment zur Bestellung #%order erhalten. Wir informieren Sie, sobald sie geprüft wurde."
+Products:,Produkte:
+Your comment:,Ihr Kommentar:
+"New %type request %increment, order #%order","Neue Anfrage (%type) %increment, Bestellung #%order"
+A new %type request %increment was created for order #%order.,Für die Bestellung #%order wurde eine neue Anfrage (%type) %increment erstellt.
+Customer:,Kunde:
+Comment:,Kommentar:
+Statement:,Erklärung:
+Open the request,Anfrage öffnen
+"Withdrawal received: %increment, order #%order","Widerruf eingegangen: %increment, Bestellung #%order"
+We have received your withdrawal from the contract for order #%order. This email is the acknowledgement of receipt.,Wir haben Ihren Widerruf des Vertrags zur Bestellung #%order erhalten. Diese E-Mail ist die Bestätigung des Eingangs.
+Request number:,Anfragenummer:
+Received on:,Eingegangen am:
+Your statement:,Ihre Erklärung:
+Please send the products back within 14 days. We will refund you within 14 days of receiving your withdrawal; we may wait until the products are back or you have shown that you sent them.,"Bitte senden Sie die Waren innerhalb von 14 Tagen zurück. Wir erstatten Ihnen die Zahlung innerhalb von 14 Tagen ab Eingang Ihres Widerrufs; wir können die Rückzahlung verweigern, bis wir die Waren zurückerhalten haben oder bis Sie den Nachweis erbracht haben, dass Sie die Waren zurückgesandt haben."
+Request %increment: %status,Anfrage %increment: %status
+Your request %increment for order #%order is now: %status.,Ihre Anfrage %increment zur Bestellung #%order hat jetzt den Status: %status.
+No product of this order can be withdrawn.,Für kein Produkt dieser Bestellung ist ein Widerruf möglich.
+Order #%1,Bestellung #%1
+You are withdrawing from the contract for these products:,Sie widerrufen den Vertrag für diese Produkte:
+Your name,Ihr Name
+Email for the acknowledgement,E-Mail für die Eingangsbestätigung
+Continue,Weiter
+"Please check your statement. It is sent when you press ""Confirm withdrawal"", and you receive a copy by email.","Bitte prüfen Sie Ihre Erklärung. Sie wird gesendet, wenn Sie auf „Widerruf bestätigen“ klicken, und Sie erhalten eine Kopie per E-Mail."
+Back,Zurück
+New return or withdrawal,Neue Rücksendung oder neuer Widerruf
+Order,Bestellung
+Request,Anfrage
+Type,Art
+Order #,Bestellung #
+Date,Datum
+Status,Status
+Action,Aktion
+View,Ansehen
+You have no return requests.,Sie haben keine Rückgabeanfragen.
+Find your order,Bestellung finden
+"To return products or withdraw from the contract, enter the details of your order. You do not need an account.","Um Produkte zurückzusenden oder den Vertrag zu widerrufen, geben Sie die Daten Ihrer Bestellung ein. Sie brauchen kein Kundenkonto."
+Order number,Bestellnummer
+Email used for the order,Bei der Bestellung verwendete E-Mail
+Billing postcode or billing last name,Postleitzahl oder Nachname der Rechnungsadresse
+Product,Produkt
+Qty,Menge
+Reason,Grund
+Item condition,Zustand des Artikels
+Resolution,Lösung
+Your comment,Ihr Kommentar
+Your statement,Ihre Erklärung
+History,Verlauf
+You can withdraw from the contract without giving a reason. The withdrawal covers these products:,Sie können den Vertrag ohne Angabe von Gründen widerrufen. Der Widerruf umfasst diese Produkte:
+Return or complaint,Rücksendung oder Reklamation
+Please select,Bitte wählen
+Comment,Kommentar
+I have read the,Ich habe die
+return policy,Rückgaberichtlinie gelesen
+I have read the return policy,Ich habe die Rückgaberichtlinie gelesen
+No product of this order can be returned.,Kein Produkt dieser Bestellung kann zurückgesendet werden.
+Requests for this order,Anfragen zu dieser Bestellung
+Withdrawal,Widerruf
+Customer,Kunde
+Email,E-Mail
+Store View,Store-Ansicht
+Created,Erstellt
+Updated,Aktualisiert
+order deleted,Bestellung gelöscht
+Delivered,Geliefert
+Confirmed by the customer,Vom Kunden bestätigt
+Customer comment,Kommentar des Kunden
+Withdrawal statement (as the customer saw it),Widerrufserklärung (wie der Kunde sie gesehen hat)
+Products,Produkte
+Requested,Angefragt
+Status and messages,Status und Nachrichten
+Request status,Status der Anfrage
+Comment for the customer (shown on the request page),Kommentar für den Kunden (auf der Seite der Anfrage angezeigt)
+Notify the customer by email,Kunden per E-Mail benachrichtigen
+Internal note (never shown to the customer),Interne Notiz (wird dem Kunden nie angezeigt)
+Save,Speichern
+Internal note,Interne Notiz
+When,Wann
+Who,Wer
+What,Was
+internal,intern
+Quick filters,Schnellfilter
+No return requests for this order.,Keine Rückgabeanfragen zu dieser Bestellung.
+Statuses,Status
+"The status codes are fixed. Set the label shown to customers (per store view; empty uses the translated default), the badge colour and whether the customer is emailed when a request moves to the status.","Die Statuscodes sind fest. Legen Sie die Bezeichnung für Kunden fest (je Store-Ansicht; leer = übersetzte Standardbezeichnung), die Farbe des Badges und ob der Kunde eine E-Mail erhält, wenn eine Anfrage in diesen Status wechselt."
+"Status Labels, Colours and Emails","Statusbezeichnungen, Farben und E-Mails"
+Email the Customer When a Return Is Created,Kunden bei neuer Rücksendung per E-Mail informieren
+The withdrawal acknowledgement is always sent: the law requires it.,Die Eingangsbestätigung des Widerrufs wird immer gesendet: Das Gesetz verlangt sie.
+Withdrawal Acknowledgement Template,Vorlage Eingangsbestätigung Widerruf
+Return Created Template,Vorlage Rücksendung erstellt
+New Request (Admin) Template,Vorlage neue Anfrage (Admin)
+Status Changed Template,Vorlage Statusänderung
+Invalid status settings.,Ungültige Statuseinstellungen.
+A status label can have at most %1 characters.,Eine Statusbezeichnung darf höchstens %1 Zeichen haben.
+A status colour must look like #aabbcc.,Eine Statusfarbe muss die Form #aabbcc haben.
+-- None --,-- Keine --
+Unknown request status.,Unbekannter Anfragestatus.
+A comment can have at most %1 characters.,Ein Kommentar darf höchstens %1 Zeichen haben.
+The customer canceled this request; it cannot be reopened.,Der Kunde hat diese Anfrage storniert; sie kann nicht wieder geöffnet werden.
+The request is approved but no product is approved.,"Die Anfrage ist genehmigt, aber kein Produkt ist genehmigt."
+The request is %1 but no product is marked received.,"Die Anfrage ist %1, aber kein Produkt ist als erhalten markiert."
+received,erhalten
+resolved,erledigt
+The request is rejected but some products are approved or received.,"Die Anfrage ist abgelehnt, aber einige Produkte sind genehmigt oder erhalten."
+A product does not belong to this request.,Ein Produkt gehört nicht zu dieser Anfrage.
+Unknown product status.,Unbekannter Produktstatus.
+"Approved quantity for ""%1"" is higher than the requested one.",Die genehmigte Menge für „%1“ ist höher als die angefragte.
+"Received quantity for ""%1"" is higher than the approved one.",Die erhaltene Menge für „%1“ ist höher als die genehmigte.
+"Quantities must be numbers, zero or more.",Mengen müssen Zahlen größer oder gleich null sein.
+Return request not found.,Rückgabeanfrage nicht gefunden.
+This request already exists.,Diese Anfrage existiert bereits.
+"Could not allocate a request number, try again.","Es konnte keine Anfragenummer vergeben werden, bitte erneut versuchen."
+Made to order — no right of withdrawal · Return within %1 days,Auf Bestellung gefertigt — kein Widerrufsrecht · Rücksendung innerhalb von %1 Tagen
+Made to order — no right of withdrawal · Return without time limit,Auf Bestellung gefertigt — kein Widerrufsrecht · Rücksendung ohne Frist
+Withdrawal within %1 days of delivery · Return within %2 days,Widerruf innerhalb von %1 Tagen nach Lieferung · Rücksendung innerhalb von %2 Tagen
+Withdrawal within %1 days of delivery · Return without time limit,Widerruf innerhalb von %1 Tagen nach Lieferung · Rücksendung ohne Frist
+This order cannot be found.,Diese Bestellung wurde nicht gefunden.
+The form has expired. Please reload the page and try again.,Das Formular ist abgelaufen. Bitte laden Sie die Seite neu und versuchen Sie es erneut.
+This product is not part of the order.,Dieses Produkt gehört nicht zur Bestellung.
+Returns are not available for this order.,Für diese Bestellung sind keine Rücksendungen möglich.
+Some of the selected products can no longer be withdrawn. Please reload the page.,Für einige der gewählten Produkte ist kein Widerruf mehr möglich. Bitte laden Sie die Seite neu.
+The order data changed. Please review and confirm again.,Die Bestelldaten haben sich geändert. Bitte prüfen und erneut bestätigen.
+Please confirm that you have read the return policy.,"Bitte bestätigen Sie, dass Sie die Rückgaberichtlinie gelesen haben."
+Some of the selected products can no longer be returned. Please reload the page.,Einige der gewählten Produkte können nicht mehr zurückgesendet werden. Bitte laden Sie die Seite neu.
+"You can return at most %1 of ""%2"".",Sie können höchstens %1 von „%2“ zurücksenden.
+The comment contains invalid characters.,Der Kommentar enthält ungültige Zeichen.
+Please choose a valid reason.,Bitte wählen Sie einen gültigen Grund.
+Please choose a valid item condition.,Bitte wählen Sie einen gültigen Artikelzustand.
+Please choose a valid resolution.,Bitte wählen Sie eine gültige Lösung.
+Please enter a valid quantity.,Bitte geben Sie eine gültige Menge ein.
+Please enter a whole quantity.,Bitte geben Sie eine ganze Menge ein.
+Please select at least one product.,Bitte wählen Sie mindestens ein Produkt.
+To: %1,An: %1
+I hereby give notice that I withdraw from my contract of sale of the following goods:,Hiermit widerrufe ich den von mir abgeschlossenen Vertrag über den Kauf der folgenden Waren:
+"%1 (SKU: %2), quantity: %3","%1 (SKU: %2), Menge: %3"
+Order number: %1,Bestellnummer: %1
+Ordered on: %1,Bestellt am: %1
+Received on: %1,Erhalten am: %1
+Consumer name: %1,Name des Verbrauchers: %1
+Consumer email: %1,E-Mail-Adresse des Verbrauchers: %1
+Request created,Anfrage erstellt
+Canceled by the customer,Vom Kunden storniert
+Status: %1 → %2,Status: %1 → %2
+Comment for the customer,Kommentar für den Kunden
+Products updated: %1,Produkte aktualisiert: %1
+Internal note changed,Interne Notiz geändert
+Open,Offen
+Archived,Archiviert
+All,Alle
+Label (empty = default),Bezeichnung (leer = Standard)
+Colour,Farbe
+Email the customer,E-Mail an den Kunden
+Not shipped yet,Noch nicht versandt
+Already refunded,Bereits erstattet
+Already in a request,Bereits in einer Anfrage
+The period has ended,Die Frist ist abgelaufen
+Made to order — no right of withdrawal,Auf Bestellung gefertigt — kein Widerrufsrecht
+Not a physical product,Kein physisches Produkt
+Status: %1,Status: %1
+Meaning,Bedeutung
+"There are two kinds of request. A withdrawal is the legal right to cancel a distance purchase within 14 days of delivery: no reason, no photos, no account. A return is a return or a complaint (defect, wrong product, damage) with a reason, the item condition and the wanted resolution. Both are processed in the same grid.","Es gibt zwei Arten von Anfragen. Der Widerruf ist das gesetzliche Recht, einen Fernabsatzkauf innerhalb von 14 Tagen nach Lieferung zu widerrufen: ohne Grund, ohne Fotos, ohne Kundenkonto. Die Rücksendung ist eine Rückgabe oder Reklamation (Defekt, falsches Produkt, Beschädigung) mit Grund, Artikelzustand und gewünschter Lösung. Beide werden im selben Raster bearbeitet."
+"The menu is SMCstylus > Return Requests: Return Requests (the grid), Settings, Help and About. A ""Returns"" button on the admin order page lists the requests of that order.","Das Menü ist SMCstylus > Rückgabeanfragen: Rückgabeanfragen (das Raster), Einstellungen, Hilfe und Über. Eine Schaltfläche „Rücksendungen“ auf der Bestellseite im Admin listet die Anfragen dieser Bestellung auf."
+2. Which orders and products can be requested,2. Welche Bestellungen und Produkte angefragt werden können
+"A return needs one of the Eligible Order Statuses (Settings > General). A withdrawal is possible in every order status except canceled and closed, from the order on, before shipping too: the law counts the right from the contract. The periods are counted from the delivery date, in the timezone of the order's store: the return period ends at the end of its last day, the withdrawal period 3 hours later (the stores run on Europe/Bucharest, customers in France or Germany are 1 or 2 hours behind). While nothing is shipped or delivered the withdrawal has no deadline yet.","Eine Rücksendung braucht einen der zulässigen Bestellstatus (Einstellungen > Allgemein). Ein Widerruf ist in jedem Bestellstatus außer storniert und geschlossen möglich, ab der Bestellung, also auch vor dem Versand: Das Gesetz lässt das Recht ab dem Vertragsschluss laufen. Die Fristen laufen ab dem Lieferdatum, in der Zeitzone des Stores der Bestellung: Die Rückgabefrist endet am Ende ihres letzten Tages, die Widerrufsfrist 3 Stunden später (die Stores laufen auf Europe/Bucharest, Kunden in Frankreich oder Deutschland liegen 1 bis 2 Stunden zurück). Solange nichts versandt oder geliefert ist, hat der Widerruf noch keine Frist."
+The delivery date,Das Lieferdatum
+"The moment the order got the status ""delivered"" in its status history.","Der Zeitpunkt, zu dem die Bestellung im Statusverlauf den Status „delivered“ erhielt."
+"Otherwise the date of the first shipment plus Delivery Fallback (days after shipment), 3 by default.","Sonst das Datum der ersten Sendung plus Ersatz-Lieferdatum (Tage nach Versand), standardmäßig 3."
+Otherwise the order date.,Sonst das Bestelldatum.
+"The ""delivered"" status is set when the order is marked delivered, usually later than the real delivery. The window is then a little longer than the law requires, never shorter.","Der Status „delivered“ wird gesetzt, wenn die Bestellung als geliefert markiert wird, meist später als die tatsächliche Lieferung. Die Frist ist dann etwas länger als gesetzlich vorgeschrieben, nie kürzer."
+The quantity of each product,Die Menge jedes Produkts
+"Return: available = shipped (at most ordered minus canceled), minus refunded, minus what is already in a request that is not rejected, canceled or resolved; products not shipped yet cannot be returned. Withdrawal: the same without the shipped limit (ordered minus canceled, minus refunded, minus requested). Simple products of configurables are listed with the parent name. Virtual and downloadable products are shown with the reason and cannot be selected.","Rücksendung: verfügbar = versandt (höchstens bestellt minus storniert), minus erstattet, minus was bereits in einer nicht abgelehnten, stornierten oder erledigten Anfrage ist; noch nicht versandte Produkte können nicht zurückgesendet werden. Widerruf: ebenso, ohne die Versandgrenze (bestellt minus storniert, minus erstattet, minus angefragt). Einfache Produkte von Konfigurierbaren erscheinen mit dem Namen des Elternprodukts. Virtuelle und herunterladbare Produkte werden mit dem Grund angezeigt und können nicht gewählt werden."
+"A product with ""No right of withdrawal (made to measure or personalised)"" = Yes (product attribute, default No) is left out of the withdrawal with the text ""Made to order — no right of withdrawal"". A return for a defect stays possible.","Ein Produkt mit „No right of withdrawal (made to measure or personalised)“ = Ja (Produktattribut, Standard Nein) ist vom Widerruf ausgenommen, mit dem Text „Auf Bestellung gefertigt — kein Widerrufsrecht“. Eine Rücksendung wegen eines Defekts bleibt möglich."
+3. Withdrawal: what the law asks and what the module does,3. Widerruf: was das Gesetz verlangt und was das Modul tut
+"Since 19 June 2026 a shop that sells online must offer a withdrawal function (Directive (EU) 2023/2673, new article 11a of Directive 2011/83/EU, transposed in each country). The module provides it:","Seit dem 19. Juni 2026 muss ein Onlineshop eine Widerrufsfunktion anbieten (Richtlinie (EU) 2023/2673, neuer Artikel 11a der Richtlinie 2011/83/EU, in jedem Land umgesetzt). Das Modul stellt sie bereit:"
+"A link ""Withdraw from contract here"" in the footer of every store view, translated: RO ""Retrage-te din contract aici"", FR ""Renoncer au contrat ici"", DE ""Vertrag widerrufen"", IT ""Recedi dal contratto qui"". It opens the order lookup, which works without an account because guests can order too.","Ein Link „Withdraw from contract here“ in der Fußzeile jeder Store-Ansicht, übersetzt: RO „Retrage-te din contract aici“, FR „Renoncer au contrat ici“, DE „Vertrag widerrufen“, IT „Recedi dal contratto qui“. Er öffnet die Bestellsuche, die ohne Kundenkonto funktioniert, weil auch Gäste bestellen können."
+"Step 1 shows the order, the products that can be withdrawn (all selected; the customer may untick some, at least one stays), the name and the email for the acknowledgement. No consent box is pre-ticked and nothing else is asked. ""Back"" on step 2 keeps what was typed and selected.","Schritt 1 zeigt die Bestellung, die widerrufbaren Produkte (alle ausgewählt; der Kunde kann einige abwählen, mindestens eines bleibt), den Namen und die E-Mail für die Eingangsbestätigung. Kein Zustimmungsfeld ist vorausgewählt und sonst wird nichts verlangt. „Zurück“ in Schritt 2 behält das Eingegebene und die Auswahl."
+"Step 2 shows the statement exactly as it will be stored and the button ""Confirm withdrawal"" (RO ""Confirmă retragerea"", FR ""Confirmer la rétractation"", DE ""Widerruf bestätigen"", IT ""Conferma recesso"").","Schritt 2 zeigt die Erklärung genau so, wie sie gespeichert wird, und die Schaltfläche „Confirm withdrawal“ (RO „Confirmă retragerea“, FR „Confirmer la rétractation“, DE „Widerruf bestätigen“, IT „Conferma recesso“)."
+"On confirmation the statement text, the UTC time and a hash of the IP address are stored and cannot be changed. The acknowledgement email leaves at once, built from the stored text with the date and time of receipt. It cannot be turned off.","Bei der Bestätigung werden der Text der Erklärung, die UTC-Zeit und ein Hash der IP-Adresse gespeichert und können nicht mehr geändert werden. Die E-Mail mit der Eingangsbestätigung geht sofort raus, erstellt aus dem gespeicherten Text, mit Datum und Uhrzeit des Eingangs. Sie kann nicht abgeschaltet werden."
+"The statement follows the model withdrawal form of Directive 2011/83/EU, Annex I(B), in the language of the order's store: trader, the products, order number, order date, the date received (only when the order has a real ""delivered"" status entry), the consumer name and email.","Die Erklärung folgt dem Muster-Widerrufsformular der Richtlinie 2011/83/EU, Anhang I(B), in der Sprache des Stores der Bestellung: Unternehmer, Produkte, Bestellnummer, Bestelldatum, Erhalten am (nur wenn die Bestellung einen echten Eintrag „delivered“ im Statusverlauf hat), Name und E-Mail des Verbrauchers."
+Withdrawal requests cannot be deleted in the admin: they are legal evidence. Close them through the status.,Widerrufsanfragen können im Admin nicht gelöscht werden: Sie sind rechtliche Nachweise. Schließen Sie sie über den Status ab.
+Outside the module: checklist,Außerhalb des Moduls: Checkliste
+Terms and conditions and the policy pages of each store view must mention the withdrawal function. Without that the withdrawal period is extended to 12 months and 14 days.,Die AGB und die Richtlinienseiten jeder Store-Ansicht müssen die Widerrufsfunktion erwähnen. Andernfalls verlängert sich die Widerrufsfrist auf 12 Monate und 14 Tage.
+"Goods that cannot normally be returned by post (pallets, heavy goods): the pre-contract information must give the return cost or an estimate of it (article 6(1)(i)).","Waren, die normalerweise nicht per Post zurückgesandt werden können (Paletten, schwere Waren): Die vorvertraglichen Informationen müssen die Rücksendekosten oder eine Schätzung angeben (Artikel 6 Absatz 1 Buchstabe i)."
+"The button texts per country follow the national laws as published in the press and by law firms. Check them in the official journals before going live; for Romania, OUG 18/2026 in Monitorul Oficial.","Die Schaltflächentexte je Land folgen den nationalen Gesetzen, wie sie von Presse und Kanzleien veröffentlicht wurden. Prüfen Sie sie vor dem Livegang in den Amtsblättern; für Rumänien die OUG 18/2026 im Monitorul Oficial."
+"Store information (Stores > Configuration > General > Store Information: name, address, country) is printed as the trader in the statement. Fill it for each store view.","Die Store-Informationen (Stores > Configuration > General > Store Information: Name, Adresse, Land) erscheinen als Unternehmer in der Erklärung. Füllen Sie sie für jede Store-Ansicht aus."
+4. Returns and the storefront,4. Rücksendungen und der Shop
+"A return asks for products and quantities, a reason, the item condition and the wanted resolution per product, an optional comment (text only, at most 2,000 characters) and ""I have read the return policy"", which links to the Return Policy Page of the store view.","Eine Rücksendung fragt nach Produkten und Mengen, Grund, Artikelzustand und gewünschter Lösung je Produkt, einem optionalen Kommentar (nur Text, höchstens 2.000 Zeichen) und „Ich habe die Rückgaberichtlinie gelesen“, mit Link zur Rückgaberichtlinien-Seite der Store-Ansicht."
+"Header: ""My Returns"" (some themes show it in the account dropdown, for logged-in customers).","Kopfzeile: „Meine Rücksendungen“ (manche Themes zeigen ihn im Konto-Dropdown, für angemeldete Kunden)."
+"Footer: ""Return Requests"" (My Returns for a customer, the order lookup for a guest) and the legal withdrawal link.","Fußzeile: „Rückgabeanfragen“ (Meine Rücksendungen für Kunden, die Bestellsuche für Gäste) und der gesetzliche Widerrufslink."
+"Customer account: ""My Returns"" in the navigation, a ""Create Return"" button on the order page and a Returns column in My Orders.","Kundenkonto: „Meine Rücksendungen“ in der Navigation, eine Schaltfläche „Rücksendung erstellen“ auf der Bestellseite und eine Spalte Rücksendungen in Meine Bestellungen."
+"Request page: status, products, the history the customer may see and the admin comments. The customer can cancel while the request is pending.","Anfrageseite: Status, Produkte, der für den Kunden sichtbare Verlauf und die Admin-Kommentare. Der Kunde kann stornieren, solange die Anfrage aussteht."
+"Product page and cart: ""Withdrawal within 14 days of delivery · Return within 30 days"" (Settings > General). The text is the same for every visitor, so the page stays in the full page cache. The account and lookup pages are never cached.","Produktseite und Warenkorb: „Widerruf innerhalb von 14 Tagen nach Lieferung · Rücksendung innerhalb von 30 Tagen“ (Einstellungen > Allgemein). Der Text ist für alle Besucher gleich, die Seite bleibt also im Full-Page-Cache. Konto- und Suchseiten werden nie gecacht."
+Footer links,Fußzeilenlinks
+"Some themes have no ""footer_links"" block; the module then prints its two footer links in one row at the end of the footer container. To place them in a footer menu instead, turn off ""Add the return links to the footer automatically"" (Settings > General) and add these two items to the CMS block of that menu (the labels are yours to write, in the language of the store view):","Manche Themes haben keinen Block „footer_links“; das Modul setzt seine zwei Fußzeilenlinks dann in eine Zeile am Ende des Fußzeilen-Containers. Um sie stattdessen in ein Fußzeilenmenü zu setzen, deaktivieren Sie „Rücksendelinks automatisch in die Fußzeile einfügen“ (Einstellungen > Allgemein) und fügen Sie diese zwei Einträge in den CMS-Block dieses Menüs ein (die Beschriftungen schreiben Sie selbst, in der Sprache der Store-Ansicht):"
+"The legal link alone can also be printed with this directive, translated, and nothing when the module is disabled for the store view:","Auch diese Direktive gibt den gesetzlichen Link allein aus, übersetzt, und nichts, wenn das Modul für die Store-Ansicht deaktiviert ist:"
+5. Guest access and security,5. Gastzugang und Sicherheit
+"The lookup asks for the order number, the email of the order (any letter case) and the billing postcode (spaces ignored) or the billing last name (accents and case ignored).","Die Suche fragt nach Bestellnummer, E-Mail der Bestellung (Groß-/Kleinschreibung egal) und Postleitzahl der Rechnungsadresse (Leerzeichen ignoriert) oder Nachname der Rechnungsadresse (Akzente und Groß-/Kleinschreibung ignoriert)."
+"A failed lookup always gives the same message, so nobody learns which field was wrong. Limits (Settings > Guest Access): 5 lookups per 15 minutes per visitor address and 10 per day per order number.","Eine fehlgeschlagene Suche ergibt immer dieselbe Meldung, so erfährt niemand, welches Feld falsch war. Limits (Einstellungen > Gastzugang): 5 Suchen pro 15 Minuten pro Besucheradresse und 10 pro Tag pro Bestellnummer."
+"A successful lookup opens only that order, for 30 minutes, in the visitor's session. Nobody is logged in.","Eine erfolgreiche Suche öffnet nur diese Bestellung, für 30 Minuten, in der Sitzung des Besuchers. Niemand wird angemeldet."
+"Guest emails carry a private link to the request, valid 180 days. Only a hash of the link is stored; the page shows that request only.","E-Mails an Gäste enthalten einen privaten Link zur Anfrage, 180 Tage gültig. Gespeichert wird nur ein Hash des Links; die Seite zeigt nur diese Anfrage."
+Request numbers (RMA-000123) are only for display. The storefront never opens a request by its number alone.,Anfragenummern (RMA-000123) dienen nur der Anzeige. Der Shop öffnet eine Anfrage nie allein anhand ihrer Nummer.
+"The visitor address comes from Main Core VisitorIp, which trusts the Cloudflare header only when the request comes from Cloudflare. If the web server sees a proxy address for every visitor, all visitors share one lookup limit.","Die Besucheradresse kommt aus VisitorIp von Main Core, das dem Cloudflare-Header nur vertraut, wenn die Anfrage von Cloudflare kommt. Sieht der Webserver für jeden Besucher die Adresse eines Proxys, teilen sich alle Besucher ein Suchlimit."
+6. Statuses and the grid,6. Status und das Raster
+"New request, not reviewed yet. Only now can the customer cancel it.","Neue Anfrage, noch nicht geprüft. Nur jetzt kann der Kunde sie stornieren."
+Accepted; the products may be sent back.,Angenommen; die Produkte können zurückgeschickt werden.
+The products are back.,Die Produkte sind zurück.
+"Refunded, exchanged or repaired. The quantities are free again for a new request.","Erstattet, umgetauscht oder repariert. Die Mengen sind wieder frei für eine neue Anfrage."
+Refused.,Abgelehnt.
+Canceled by the customer; it cannot be reopened.,Vom Kunden storniert; sie kann nicht wieder geöffnet werden.
+"The codes are fixed. Settings > Statuses sets, per store view, the label customers see (empty uses the translated default), the badge colour and whether the customer gets an email when a request moves to that status (default: Approved, Resolved, Rejected).","Die Codes sind fest. Einstellungen > Status legt je Store-Ansicht die Bezeichnung für Kunden fest (leer = übersetzte Standardbezeichnung), die Badge-Farbe und ob der Kunde eine E-Mail erhält, wenn eine Anfrage in diesen Status wechselt (Standard: Genehmigt, Erledigt, Abgelehnt)."
+"Each product of a request has its own status (Pending, Approved with the approved quantity, Received with the received quantity, Rejected), shown with the same labels as the request statuses. The admin chooses the request status; the page only warns when it does not match the products.","Jedes Produkt einer Anfrage hat einen eigenen Status (Ausstehend, Genehmigt mit der genehmigten Menge, Erhalten mit der erhaltenen Menge, Abgelehnt), angezeigt mit denselben Bezeichnungen wie die Anfragestatus. Der Admin wählt den Anfragestatus; die Seite warnt nur, wenn er nicht zu den Produkten passt."
+"Quick filters above the grid: Open (not archived), Pending, Archived (resolved, rejected, canceled) and All. A quick filter is combined with the Status column filter: Archived plus Status = Pending shows nothing.","Schnellfilter über dem Raster: Offen (nicht archiviert), Ausstehend, Archiviert (erledigt, abgelehnt, storniert) und Alle. Ein Schnellfilter wird mit dem Filter der Spalte Status kombiniert: Archiviert plus Status = Ausstehend zeigt nichts."
+"The request page shows the order, the products with requested, approved and received quantities, the customer comment, the stored statement of a withdrawal, a status change with a comment for the customer (optionally emailed), an internal note never shown to the customer, and the full history: who, what and when.","Die Anfrageseite zeigt die Bestellung, die Produkte mit angefragter, genehmigter und erhaltener Menge, den Kundenkommentar, die gespeicherte Erklärung eines Widerrufs, einen Statuswechsel mit Kommentar für den Kunden (optional per E-Mail), eine interne Notiz, die der Kunde nie sieht, und den vollständigen Verlauf: wer, was und wann."
+"The CSV export of the grid contains text typed by customers. A value that starts with =, +, - or @ can be read as a formula by a spreadsheet: open the file as text, or do not enable macros and links.","Der CSV-Export des Rasters enthält von Kunden eingegebenen Text. Ein Wert, der mit =, +, - oder @ beginnt, kann von einer Tabellenkalkulation als Formel gelesen werden: Öffnen Sie die Datei als Text oder aktivieren Sie keine Makros und Verknüpfungen."
+7. Emails,7. E-Mails
+"Emails are sent from the order's store, in its language, with the sender chosen in Settings > Emails. Each template can be replaced by a copy made in Marketing > Email Templates.","E-Mails werden aus dem Store der Bestellung gesendet, in seiner Sprache, mit dem Absender aus Einstellungen > E-Mails. Jede Vorlage kann durch eine Kopie aus Marketing > Email Templates ersetzt werden."
+"Withdrawal acknowledgement, to the customer: always.","Eingangsbestätigung des Widerrufs, an den Kunden: immer."
+"Return created, to the customer: Email the Customer When a Return Is Created (default Yes).","Rücksendung erstellt, an den Kunden: Kunden bei neuer Rücksendung per E-Mail informieren (Standard Ja)."
+"Status changed, to the customer: for the statuses ticked in Settings > Statuses, or when the admin ticks ""Notify the customer by email"" with a comment.","Statusänderung, an den Kunden: für die in Einstellungen > Status angehakten Status oder wenn der Admin „Kunden per E-Mail benachrichtigen“ mit einem Kommentar anhakt."
+"Every email sent when a request is created leaves an internal history row (""Email sent"" or ""Email NOT sent""). When the last attempt failed, the request page shows a warning: check the email settings and contact the customer another way.","Jede beim Anlegen einer Anfrage gesendete E-Mail hinterlässt eine interne Zeile im Verlauf („E-Mail gesendet“ oder „E-Mail NICHT gesendet“). Ist der letzte Versuch fehlgeschlagen, zeigt die Anfrageseite eine Warnung: Prüfen Sie die E-Mail-Einstellungen und kontaktieren Sie den Kunden auf anderem Weg."
+"Something went wrong, please try again.","Etwas ist schiefgelaufen, bitte versuchen Sie es erneut."
+Email sent: %1,E-Mail gesendet: %1
+Email NOT sent: %1,E-Mail NICHT gesendet: %1
+withdrawal acknowledgement to the customer,Widerrufsbestätigung an den Kunden
+return confirmation to the customer,Rücksendebestätigung an den Kunden
+new request notice to the admins,Hinweis auf neue Anfrage an die Admins
+"The email ""%1"" could not be sent. Check the email settings and the module log, and contact the customer another way.",Die E-Mail „%1“ konnte nicht gesendet werden. Prüfen Sie die E-Mail-Einstellungen und das Modul-Log und kontaktieren Sie den Kunden auf anderem Weg.
+"Your withdrawal %1 has been registered, but we could not send you the confirmation email. We will contact you.","Ihr Widerruf %1 wurde registriert, aber wir konnten Ihnen die Bestätigungs-E-Mail nicht senden. Wir melden uns bei Ihnen."
+"Your return request %1 has been registered, but we could not send you the confirmation email. We will contact you.","Ihre Rückgabeanfrage %1 wurde registriert, aber wir konnten Ihnen die Bestätigungs-E-Mail nicht senden. Wir melden uns bei Ihnen."
+[RMA] %kind on %store,[RMA] %kind bei %store
+A technical problem in the returns module needs your attention.,Ein technisches Problem im Rückgabemodul erfordert Ihre Aufmerksamkeit.
+Kind:,Art:
+Message:,Meldung:
+Request:,Anfrage:
+Order:,Bestellung:
+Time (UTC):,Zeit (UTC):
+Error alert recipients (site administrator),Empfänger der Fehlermeldungen (Website-Administrator)
+"Comma-separated addresses that receive technical errors: a withdrawal acknowledgement or notification that could not be sent, or an unexpected error while a customer submitted a request. Empty = errors are only logged.","Kommagetrennte Adressen, die technische Fehler erhalten: eine Widerrufsbestätigung oder Benachrichtigung, die nicht gesendet werden konnte, oder ein unerwarteter Fehler beim Absenden einer Anfrage durch einen Kunden. Leer = Fehler werden nur protokolliert."
+"New request, to the Notification recipients (the orders team mailbox, e.g. orders@example.com): none by default, so nothing is sent until addresses are entered.","Neue Anfrage, an die Benachrichtigungsempfänger (Postfach des Bestellteams, z. B. orders@example.com): standardmäßig keine, daher wird nichts gesendet, bis Adressen eingetragen sind."
+"Technical errors, to the Error alert recipients (the site administrator, not the orders team): a withdrawal acknowledgement or notification that could not be sent, or an unexpected error while a customer submitted a request. At most one email per kind per hour; empty = errors are only logged.","Technische Fehler, an die Empfänger der Fehlermeldungen (der Website-Administrator, nicht das Bestellteam): eine Widerrufsbestätigung oder Benachrichtigung, die nicht gesendet werden konnte, oder ein unerwarteter Fehler beim Absenden einer Anfrage durch einen Kunden. Höchstens eine E-Mail pro Art und Stunde; leer = Fehler werden nur protokolliert."
+Your message has been sent.,Ihre Nachricht wurde gesendet.
+Internal note added.,Interne Notiz hinzugefügt.
+Message sent to the customer.,Nachricht an den Kunden gesendet.
+"New customer message on request %increment, order #%order","Neue Kundennachricht zur Anfrage %increment, Bestellung #%order"
+%name wrote a new message on request %increment (order #%order).,%name hat eine neue Nachricht zur Anfrage %increment geschrieben (Bestellung #%order).
+Further messages on this request in the next 10 minutes are not emailed; see the request page.,Weitere Nachrichten zu dieser Anfrage in den nächsten 10 Minuten werden nicht per E-Mail gesendet; siehe die Anfrageseite.
+New message about your request %increment,Neue Nachricht zu Ihrer Anfrage %increment
+You have a new message about your request %increment for order #%order.,Sie haben eine neue Nachricht zu Ihrer Anfrage %increment für die Bestellung #%order.
+View your request and reply,Anfrage ansehen und antworten
+Your message,Ihre Nachricht
+"JPG, PNG or PDF; at most %1 files of %2 MB each.","JPG, PNG oder PDF; höchstens %1 Dateien zu je %2 MB."
+Send message,Nachricht senden
+"internal, never shown to the customer","intern, wird dem Kunden nie angezeigt"
+Quick reply,Schnellantwort
+-- Choose a quick reply --,-- Schnellantwort wählen --
+"Internal note (never shown to the customer, no email)","Interne Notiz (wird dem Kunden nie angezeigt, keine E-Mail)"
+A message that is not internal is emailed to the customer.,Eine nicht interne Nachricht wird dem Kunden per E-Mail gesendet.
+Messages and Attachments,Nachrichten und Anhänge
+New Message (Customer) Template,Vorlage neue Nachricht (Kunde)
+New Message (Admin) Template,Vorlage neue Nachricht (Admin)
+"Customers and admins exchange messages on the request page. Attachments: JPG, PNG and PDF. Images are re-encoded, which removes hidden data such as the photo location.","Kunden und Admins tauschen Nachrichten auf der Anfrageseite aus. Anhänge: JPG, PNG und PDF. Bilder werden neu kodiert, wodurch versteckte Daten wie der Aufnahmeort entfernt werden."
+Files per Message,Dateien pro Nachricht
+Maximum File Size (MB),Maximale Dateigröße (MB)
+The PHP limits upload_max_filesize and post_max_size must allow it too.,Die PHP-Grenzen upload_max_filesize und post_max_size müssen dies ebenfalls zulassen.
+Quick Replies,Schnellantworten
+"Ready-made texts the admin can pick in the message box of a request, in the language of the store view.","Fertige Texte, die der Admin im Nachrichtenfeld einer Anfrage auswählen kann, in der Sprache der Store-Ansicht."
+The file is missing.,Die Datei fehlt.
+The file could not be saved. Please try again later.,Die Datei konnte nicht gespeichert werden. Bitte versuchen Sie es später erneut.
+A file could not be uploaded.,Eine Datei konnte nicht hochgeladen werden.
+You can attach at most %1 files to a message.,Sie können höchstens %1 Dateien an eine Nachricht anhängen.
+"The file ""%1"" is larger than %2 MB.",Die Datei „%1“ ist größer als %2 MB.
+"The file ""%1"" could not be uploaded.",Die Datei „%1“ konnte nicht hochgeladen werden.
+"The file ""%1"" is not accepted. Allowed: JPG, PNG, PDF.","Die Datei „%1“ wird nicht akzeptiert. Erlaubt: JPG, PNG, PDF."
+"The file ""%1"" is not a real %2 file.",Die Datei „%1“ ist keine echte %2-Datei.
+"The image ""%1"" is too large (at most %2 megapixels).",Das Bild „%1“ ist zu groß (höchstens %2 Megapixel).
+Write a message or attach a file.,Schreiben Sie eine Nachricht oder hängen Sie eine Datei an.
+The message could not be saved. Please try again later.,Die Nachricht konnte nicht gespeichert werden. Bitte versuchen Sie es später erneut.
+The message contains invalid characters.,Die Nachricht enthält ungültige Zeichen.
+A message can have at most %1 characters.,Eine Nachricht darf höchstens %1 Zeichen haben.
+Attachments: %1,Anhänge: %1
+new message notice to the customer,Hinweis auf neue Nachricht an den Kunden
+new message notice to the admins,Hinweis auf neue Nachricht an die Admins
+Reply text,Antworttext
+This request was canceled; it accepts no new messages.,Diese Anfrage wurde storniert; sie nimmt keine neuen Nachrichten mehr an.
+Files per Request,Dateien pro Anfrage
+All messages of one request together; further files are refused.,Alle Nachrichten einer Anfrage zusammen; weitere Dateien werden abgelehnt.
+Storage per Request (MB),Speicher pro Anfrage (MB)
+Total size of the files of one request; further files are refused.,Gesamtgröße der Dateien einer Anfrage; weitere Dateien werden abgelehnt.
+Too many messages on this request in the last hour. Please try again later.,Zu viele Nachrichten zu dieser Anfrage in der letzten Stunde. Bitte versuchen Sie es später erneut.
+This request has reached its limit of %1 files or %2 MB of attachments.,Diese Anfrage hat ihre Grenze von %1 Dateien oder %2 MB an Anhängen erreicht.
+Rule deleted.,Regel gelöscht.
+Please enter a name.,Bitte einen Namen eingeben.
+"Rule ""%1"" saved.",Regel „%1“ gespeichert.
+The rule could not be saved.,Die Regel konnte nicht gespeichert werden.
+Days must be a whole number from 0 to 3650.,Die Tage müssen eine ganze Zahl von 0 bis 3650 sein.
+Return Rules,Rückgaberegeln
+Edit Return Rule,Rückgaberegel bearbeiten
+New Return Rule,Neue Rückgaberegel
+Default return days,Standard-Rückgabetage
+A rule changes only the commercial return period and the resolutions offered. The legal right of withdrawal is never affected. The first active rule (lowest priority number first) that matches the order's website and customer group applies; without a match the general settings apply. An empty selection matches all.,"Eine Regel ändert nur die kommerzielle Rückgabefrist und die angebotenen Lösungen. Das gesetzliche Widerrufsrecht bleibt immer unberührt. Es gilt die erste aktive Regel (zuerst die niedrigste Prioritätsnummer), die zu Website und Kundengruppe der Bestellung passt; ohne Treffer gelten die allgemeinen Einstellungen. Eine leere Auswahl trifft auf alle zu."
+Lowest number is checked first,Die niedrigste Nummer wird zuerst geprüft
+For resolutions below left empty. Empty here = the general setting; 0 = no time limit.,Für die unten leer gelassenen Lösungen. Leer = allgemeine Einstellung; 0 = keine Zeitbegrenzung.
+Return days per resolution,Rückgabetage je Lösung
+0 = this resolution is not offered; empty = default,0 = diese Lösung wird nicht angeboten; leer = Standard
+Delete this rule?,Diese Regel löschen?
+Returns are not available for your account,Rückgaben sind für Ihr Konto nicht verfügbar
+Thank you for your feedback.,Vielen Dank für Ihr Feedback.
+The tracking number has been removed.,Die Sendungsnummer wurde entfernt.
+The tracking number has been added.,Die Sendungsnummer wurde hinzugefügt.
+The return label has been uploaded.,Das Retourenetikett wurde hochgeladen.
+Return shipping,Rückversand
+Download the return label,Retourenetikett herunterladen
+Tracking number,Sendungsnummer
+Add tracking number,Sendungsnummer hinzufügen
+How did we do?,Wie haben wir das gemacht?
+-- Choose --,-- Auswählen --
+Send feedback,Feedback senden
+Your rating,Ihre Bewertung
+No tracking number yet.,Noch keine Sendungsnummer.
+Return label,Retourenetikett
+Replace the return label,Retourenetikett ersetzen
+Upload the return label,Retourenetikett hochladen
+One PDF file; the customer can download it from the request page.,Eine PDF-Datei; der Kunde kann sie auf der Anfrageseite herunterladen.
+Customer feedback,Kundenfeedback
+Livrare la domiciliu,Hauslieferung
+Return Shipping,Rückversand
+The carriers a customer can choose when adding the tracking number of a return.,"Die Versanddienstleister, die ein Kunde beim Hinzufügen der Sendungsnummer einer Retoure wählen kann."
+Please choose a rating from 1 to 5.,Bitte wählen Sie eine Bewertung von 1 bis 5.
+You can rate a request once it is resolved.,"Sie können eine Anfrage bewerten, sobald sie gelöst ist."
+You have already rated this request.,Sie haben diese Anfrage bereits bewertet.
+"Enter a tracking number of up to %1 characters: letters, digits, spaces and hyphens.","Geben Sie eine Sendungsnummer mit höchstens %1 Zeichen ein: Buchstaben, Ziffern, Leerzeichen und Bindestriche."
+Choose a carrier from the list.,Wählen Sie einen Versanddienstleister aus der Liste.
+A tracking number can be added once the request is approved.,"Eine Sendungsnummer kann hinzugefügt werden, sobald die Anfrage genehmigt ist."
+A request can have at most %1 tracking numbers.,Eine Anfrage kann höchstens %1 Sendungsnummern haben.
+This tracking number is already on the request.,Diese Sendungsnummer steht bereits in der Anfrage.
+A tracking number can be removed only while the request is approved.,"Eine Sendungsnummer kann nur entfernt werden, solange die Anfrage genehmigt ist."
+This tracking number cannot be removed.,Diese Sendungsnummer kann nicht entfernt werden.
+Choose one PDF file.,Wählen Sie eine einzelne PDF-Datei.
+"The file ""%1"" is not accepted. Only a PDF file is allowed here.",Die Datei „%1“ wird nicht akzeptiert. Hier ist nur eine PDF-Datei erlaubt.
+Tracking number added: %1,Sendungsnummer hinzugefügt: %1
+Tracking number removed: %1,Sendungsnummer entfernt: %1
+Marked as shipped by the customer,Vom Kunden als versendet markiert
+Return label uploaded: %1,Retourenetikett hochgeladen: %1
+Rating: %1 / 5,Bewertung: %1 / 5
+Shipped by you,Von Ihnen versendet
+Return label available,Das Retourenetikett ist verfügbar
+Verification failed. Please try again.,Die Überprüfung ist fehlgeschlagen. Bitte versuchen Sie es erneut.
+Request %1 created.,Anfrage %1 erstellt.
+The confirmation email to the customer could not be sent. Check the email settings and contact the customer.,Die Bestätigungs-E-Mail an den Kunden konnte nicht gesendet werden. Prüfen Sie die E-Mail-Einstellungen und kontaktieren Sie den Kunden.
+Create credit memo,Gutschrift erstellen
+— Nobody —,— Niemand —
+The customer's return period ended on %1. You can still create the return; it is noted in the history as an administrator override.,Die Rückgabefrist des Kunden endete am %1. Sie können die Rückgabe trotzdem anlegen; sie wird im Verlauf als Ausnahme des Administrators vermerkt.
+Enter a quantity for each product to return; leave it empty for the others.,Geben Sie für jedes zurückzugebende Produkt eine Menge ein; lassen Sie sie bei den anderen leer.
+The customer receives the return confirmation email if it is enabled in the settings.,"Der Kunde erhält die Rückgabebestätigung per E-Mail, wenn sie in den Einstellungen aktiviert ist."
+Create Return Requests from an Order,Rückgabeanfragen aus einer Bestellung erstellen
+Please choose a valid manager.,Bitte wählen Sie einen gültigen Verantwortlichen.
+Only an administrator can create a request after the return period.,Nur ein Administrator kann nach der Rückgabefrist eine Anfrage erstellen.
+%1 (inactive),%1 (inaktiv)
+Manager removed,Verantwortlicher entfernt
+Manager: %1,Verantwortlicher: %1
+Created by an administrator after the return period (%1),Von einem Administrator nach der Rückgabefrist erstellt (%1)
+No resolution is allowed by the return rules,Die Rückgaberegeln erlauben keine Lösung
+8. Messages and attachments,8. Nachrichten und Anhänge
+"Each request has a message thread between the customer and the shop. The customer (or the guest with the order session or the private link) writes on the request page; the admin answers on the request page. Messages are plain text, at most 4,000 characters.","Jede Anfrage hat einen Nachrichtenverlauf zwischen Kunde und Shop. Der Kunde (oder der Gast mit der Bestellsitzung oder dem privaten Link) schreibt auf der Seite der Anfrage; der Admin antwortet auf der Seite der Anfrage. Nachrichten sind reiner Text, höchstens 4.000 Zeichen."
+"Attachments: only JPG, JPEG, PNG and PDF are accepted, for customers and admins alike. The file type is checked on the content, not on the name; images are re-encoded and PDFs are stored as uploaded.","Anhänge: Es werden nur JPG, JPEG, PNG und PDF akzeptiert, für Kunden wie Admins. Der Dateityp wird am Inhalt geprüft, nicht am Namen; Bilder werden neu kodiert, PDFs bleiben unverändert."
+"Limits (Settings > Messages and Attachments): files and size per message (default 5 files, 5 MB each) and per request (default 30 files, 50 MB in total). A customer can post at most 10 messages per hour on one request.","Grenzen (Einstellungen > Nachrichten und Anhänge): Dateien und Größe pro Nachricht (Standard 5 Dateien, je 5 MB) und pro Anfrage (Standard 30 Dateien, insgesamt 50 MB). Ein Kunde kann höchstens 10 Nachrichten pro Stunde zu einer Anfrage senden."
+"Files are stored in var/smcstylus/rma/ and are served only through the module, to the owner of the request and to admins with the Messages ACL. The folder must not be reachable from the web.","Die Dateien liegen in var/smcstylus/rma/ und werden nur über das Modul ausgeliefert, an den Inhaber der Anfrage und an Admins mit der Berechtigung Nachrichten. Der Ordner darf nicht aus dem Web erreichbar sein."
+"Internal notes: an admin message with ""Internal note"" ticked is never shown to the customer and sends no email.",Interne Notizen: Eine Admin-Nachricht mit gesetztem „Interne Notiz“ wird dem Kunden nie angezeigt und sendet keine E-Mail.
+"Quick replies (Settings > Messages and Attachments, per store view): a code and a text; the select above the message box fills the box with the text, which the admin can edit before sending.","Schnellantworten (Einstellungen > Nachrichten und Anhänge, pro Store-View): ein Code und ein Text; die Auswahl über dem Nachrichtenfeld füllt das Feld mit dem Text, den der Admin vor dem Senden ändern kann."
+"An admin message sends an email to the customer with the link to the request. A customer message sends an email to the notification recipients, at most one every 10 minutes per request; the other messages are only in the thread.","Eine Admin-Nachricht sendet dem Kunden eine E-Mail mit dem Link zur Anfrage. Eine Kundennachricht sendet eine E-Mail an die Benachrichtigungsempfänger, höchstens eine alle 10 Minuten pro Anfrage; die übrigen Nachrichten stehen nur im Verlauf."
+A canceled request does not accept customer messages; the admin can still write.,Eine stornierte Anfrage nimmt keine Kundennachrichten mehr an; der Admin kann weiter schreiben.
+9. Return rules,9. Rückgaberegeln
+"Return Rules (SMCstylus > Return Rules) set different periods for different customers and, per wanted resolution, how many days are allowed. They apply to returns only: the withdrawal is never affected.","Rückgaberegeln (SMCstylus > Rückgaberegeln) legen für verschiedene Kunden unterschiedliche Fristen fest und, je gewünschter Lösung, wie viele Tage erlaubt sind. Sie gelten nur für Rückgaben: der Widerruf bleibt immer unberührt."
+"The first active rule that matches the order wins: rules are checked by priority (lowest number first), then by id. No matching rule means the general settings.","Die erste aktive Regel, die auf die Bestellung passt, gewinnt: Regeln werden nach Priorität geprüft (niedrigste Zahl zuerst), dann nach ID. Passt keine Regel, gelten die allgemeinen Einstellungen."
+"Websites and customer groups: an empty list means all websites or all groups. A guest counts as the group ""NOT LOGGED IN"".",Websites und Kundengruppen: Eine leere Liste bedeutet alle Websites bzw. alle Gruppen. Ein Gast gehört zur Gruppe „NOT LOGGED IN“.
+Days per resolution: 0 days means the resolution is not offered; a resolution that is not listed uses the rule's default days; a default of 0 means no limit; with no default the general Return Period applies.,"Tage je Lösung: 0 Tage bedeutet, dass die Lösung nicht angeboten wird; eine nicht aufgeführte Lösung nutzt die Standardtage der Regel; ein Standard von 0 bedeutet keine Begrenzung; ohne Standard gilt die allgemeine Rückgabefrist."
+"If a rule offers no resolution at all, the order cannot be returned. The server refuses a resolution that is not offered or whose period is over.","Bietet eine Regel keine Lösung an, kann die Bestellung nicht zurückgegeben werden. Der Server lehnt eine nicht angebotene Lösung oder eine abgelaufene Frist ab."
+The return text on the product page and in the cart does not depend on rules: it uses the general Return Period setting.,Der Rückgabehinweis auf der Produktseite und im Warenkorb hängt nicht von Regeln ab: er nutzt die allgemeine Einstellung Rückgabefrist.
+"10. Tracking, return label and feedback","10. Sendungsverfolgung, Rücksendeetikett und Feedback"
+"Tracking numbers: when a request is approved, received or resolved, the customer or the admin adds a carrier (from the list in Settings > Shipping) and a number (letters, digits, spaces and hyphens, at most 64 characters). At most 10 per request. The customer can remove only their own numbers, and only while the request is approved; the admin can remove any. The first number added by the customer is noted in the history as ""shipped"".","Sendungsnummern: Ist eine Anfrage genehmigt, eingegangen oder gelöst, fügt der Kunde oder der Admin einen Versanddienstleister (aus der Liste unter Einstellungen > Versand) und eine Nummer hinzu (Buchstaben, Ziffern, Leerzeichen und Bindestriche, höchstens 64 Zeichen). Höchstens 10 pro Anfrage. Der Kunde kann nur eigene Nummern entfernen und nur solange die Anfrage genehmigt ist; der Admin kann alle entfernen. Die erste vom Kunden hinzugefügte Nummer steht im Verlauf als „versendet“."
+Return label: the admin can upload one PDF per request (a new upload replaces the old one) or delete it; the customer downloads it from the request page.,Rücksendeetikett: Der Admin kann ein PDF pro Anfrage hochladen (ein neuer Upload ersetzt das alte) oder es löschen; der Kunde lädt es von der Seite der Anfrage herunter.
+"Feedback: once a request is resolved the customer can give a rating from 1 to 5 and a comment (at most 1,000 characters), once. It shows on the request page and in the grid column Rating.","Feedback: Ist eine Anfrage gelöst, kann der Kunde einmalig eine Bewertung von 1 bis 5 und einen Kommentar abgeben (höchstens 1.000 Zeichen). Sie erscheint auf der Seite der Anfrage und in der Spalte Bewertung des Rasters."
+"No email is sent for tracking numbers, labels or ratings; they show on the request page and in the history.","Für Sendungsnummern, Etiketten oder Bewertungen wird keine E-Mail gesendet; sie erscheinen auf der Seite der Anfrage und im Verlauf."
+"11. Creating a request from the admin, manager and credit memo","11. Anfrage im Admin erstellen, Zuständiger und Gutschrift"
+"""Create Return"" on the admin order page (ACL ""Create Return Requests from an Order"") opens a form with the order lines. Leave the quantity empty for products that are not returned. The request is created as if the customer had made it, and the customer gets the ""Return created"" email when that setting is on.","„Rückgabe erstellen“ auf der Bestellseite im Admin (Berechtigung „Rückgabeanfragen aus einer Bestellung erstellen“) öffnet ein Formular mit den Bestellpositionen. Menge leer lassen für nicht zurückgegebene Produkte. Die Anfrage wird so erstellt, als hätte der Kunde sie gestellt, und der Kunde erhält die E-Mail „Rückgabe erstellt“, wenn die Einstellung aktiv ist."
+"Override: the admin may create a return after the customer's period has ended. The quantity left is never exceeded. When a line is really past its period the history records, for the team only, an ""administrator override"" with the admin's name and the products.","Ausnahme: Der Admin kann eine Rückgabe auch nach Ablauf der Kundenfrist erstellen. Die verbleibende Menge wird nie überschritten. Liegt eine Position wirklich außerhalb der Frist, vermerkt der Verlauf, nur für das Team, eine „Admin-Ausnahme“ mit dem Namen des Admins und den Produkten."
+"Manager: each request can have a manager, an active admin user, chosen on the request page. The grid has a Manager column and filter; a change is written in the history (internal).","Zuständiger: Jede Anfrage kann einen Zuständigen haben, einen aktiven Admin-Benutzer, gewählt auf der Seite der Anfrage. Das Raster hat eine Spalte und einen Filter Zuständiger; die Änderung steht im Verlauf (intern)."
+"Credit memo: when a request is received or resolved and the order can still be credited, ""Create credit memo"" opens Magento's own credit memo form for the order (it needs the Magento credit memo permission). The quantities are not filled in.","Gutschrift: Ist eine Anfrage eingegangen oder gelöst und die Bestellung noch gutschreibbar, öffnet „Gutschrift erstellen“ das native Magento-Gutschriftformular der Bestellung (erfordert die Magento-Berechtigung für Gutschriften). Die Mengen werden nicht vorausgefüllt."
+12. Captcha and permissions,12. Captcha und Berechtigungen
+"Captcha on the guest lookup: with SMCstylus Google Captcha, add smcrma/guest/lookuppost to its custom URLs (Stores > Configuration > SMCstylus > Google Captcha). It then shows the widget and checks the token itself. Other captchas can listen to the event smcstylus_rma_guest_lookup_before and set blocked on the result.",Captcha bei der Gastsuche: Mit SMCstylus Google Captcha fügen Sie smcrma/guest/lookuppost zu dessen benutzerdefinierten URLs hinzu (Stores > Configuration > SMCstylus > Google Captcha). Es zeigt dann das Widget und prüft das Token selbst. Andere Captchas können auf das Ereignis smcstylus_rma_guest_lookup_before hören und blocked im Ergebnis setzen.
+"New permissions (System > Permissions > User Roles > Role Resources, SMCstylus > Return Requests): Messages and Attachments, Return Rules and Create Return Requests from an Order. Administrators have them automatically; every custom role must be given the ones it needs, or its users will not see the Messages section, the Return Rules menu or the Create Return button.","Neue Berechtigungen (System > Permissions > User Roles > Role Resources, SMCstylus > Return Requests): Nachrichten und Anhänge, Rückgaberegeln und Rückgabeanfragen aus einer Bestellung erstellen. Administratoren haben sie automatisch; jede benutzerdefinierte Rolle muss die benötigten erhalten, sonst sehen ihre Benutzer weder den Bereich Nachrichten noch das Menü Rückgaberegeln noch die Schaltfläche Rückgabe erstellen."
+Message text,Nachrichtentext
+Request messages,Nachrichten zur Anfrage
+Message attachments,Anhänge der Nachricht
+Request manager,Verantwortlicher der Anfrage
+Remove tracking number,Sendungsnummer entfernen
+Return carrier,Versanddienstleister der Rücksendung
+Shop team,Shop-Team
+Rating (1 to 5),Bewertung (1 bis 5)
+Feedback comment (optional),Kommentar zur Bewertung (optional)
+Customer rating,Kundenbewertung
+Rule ID,Regel-ID
+Rule name,Regelname
+Active rule,Aktive Regel
+Inactive rule,Inaktive Regel
+Rule active,Regel aktiviert
+Rule priority,Regelpriorität
+Rule websites,Websites der Regel
+Rule customer groups,Kundengruppen der Regel
+Save Return Rule,Rückgaberegel speichern
+Delete Return Rule,Rückgaberegel löschen
+Back to return rules,Zurück zu den Rückgaberegeln
+Edit return rule,Rückgaberegel bearbeiten
+Qty to return,Rückgabemenge
+Back to the order,Zurück zur Bestellung
+Return carriers,Versanddienstleister für Rücksendungen
+This return rule no longer exists.,Diese Rückgaberegel existiert nicht mehr.
+The order of this return no longer exists.,Die Bestellung dieser Rücksendung existiert nicht mehr.
+Files per Order,Dateien pro Bestellung
+Storage per Order (MB),Speicher pro Bestellung (MB)
+"All requests of one order together, canceled ones included; further files are refused.","Alle Anfragen einer Bestellung zusammen, stornierte eingeschlossen; weitere Dateien werden abgelehnt."
+"Total size of the files of all requests of one order, canceled ones included; further files are refused.","Gesamtgröße der Dateien aller Anfragen einer Bestellung, stornierte eingeschlossen; weitere Dateien werden abgelehnt."
+The returns of this order have reached their limit of %1 files or %2 MB of attachments.,Die Rücksendungen dieser Bestellung haben ihre Grenze von %1 Dateien oder %2 MB an Anhängen erreicht.
+This request has no return label.,Diese Anfrage hat kein Retourenetikett.
+Return label deleted: %1,Retourenetikett gelöscht: %1
+The return label has been deleted.,Das Retourenetikett wurde gelöscht.
+Delete the return label,Retourenetikett löschen

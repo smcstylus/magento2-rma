@@ -1,0 +1,137 @@
+<?php
+/**
+ * SMCstylus_Rma – One order: the withdrawal entry, the return form, the requests already made.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+
+/** @var \SMCstylus\Rma\Block\Storefront $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php
+$order = $block->getOrder();
+$withdrawable = $block->openRows('withdrawal');
+$returnRows = $block->rows('return');
+$returnable = $block->openRows('return');
+$existing = $block->orderRequests();
+$lists = ['reason' => ['reasons', __('Reason')], 'condition' => ['conditions', __('Item condition')], 'resolution' => ['resolutions', __('Resolution')]];
+$policy = $block->policyUrl();
+$listCols = count(array_filter($lists, fn ($l) => $block->options($l[0]) !== []));
+?>
+<div class="smc-rma-order">
+    <p><?= $escaper->escapeHtml(__('Order #%1', $order->getIncrementId())) ?></p>
+
+    <div class="block smc-rma-withdrawal">
+        <div class="block-title"><strong><?= $escaper->escapeHtml(__('Withdrawal from the contract')) ?></strong></div>
+        <div class="block-content">
+            <?php if ($withdrawable): ?>
+                <p><?= $escaper->escapeHtml(__('You can withdraw from the contract without giving a reason. The withdrawal covers these products:')) ?></p>
+                <ul>
+                    <?php foreach ($withdrawable as $row): ?>
+                        <li><?= $escaper->escapeHtml($row->name) ?> (<?= $escaper->escapeHtml($row->sku) ?>) × <?= $escaper->escapeHtml($block->qty($row->qtyAvailable)) ?></li>
+                    <?php endforeach; ?>
+                </ul>
+                <a class="action primary" href="<?= $escaper->escapeUrl($block->withdrawalUrl()) ?>"><span><?= $escaper->escapeHtml(__('Withdraw from contract')) ?></span></a>
+            <?php else: ?>
+                <p><?= $escaper->escapeHtml(__('No product of this order can be withdrawn.')) ?></p>
+            <?php endif; ?>
+            <?php foreach ($block->rows('withdrawal') as $row): ?>
+                <?php if ($row->blockedReason === 'no_withdrawal_right'): ?>
+                    <p class="note"><?= $escaper->escapeHtml($row->name) ?>: <?= $escaper->escapeHtml($block->blockedLabel($row->blockedReason)) ?></p>
+                <?php endif; ?>
+            <?php endforeach; ?>
+        </div>
+    </div>
+
+    <div class="block smc-rma-return">
+        <div class="block-title"><strong><?= $escaper->escapeHtml(__('Return or complaint')) ?></strong></div>
+        <div class="block-content">
+        <?php if ($returnable): ?>
+            <form class="form" method="post" action="<?= $escaper->escapeUrl($block->getUrl('smcrma/request/save')) ?>" data-mage-init='{"validation":{}}'>
+                <?= $block->getBlockHtml('formkey') ?>
+                <input type="hidden" name="order_id" value="<?= $escaper->escapeHtmlAttr($block->orderParam()) ?>">
+                <input type="hidden" name="key" value="<?= $escaper->escapeHtmlAttr($block->newKey()) ?>">
+                <div class="table-wrapper">
+                    <table class="data table smc-rma-items">
+                        <thead><tr>
+                            <th scope="col"><?= $escaper->escapeHtml(__('Product')) ?></th>
+                            <th scope="col"><?= $escaper->escapeHtml(__('Qty')) ?></th>
+                            <?php foreach ($lists as $field => [$kind, $label]): ?>
+                                <?php if ($block->options($kind)): ?><th scope="col"><?= $escaper->escapeHtml($label) ?></th><?php endif; ?>
+                            <?php endforeach; ?>
+                        </tr></thead>
+                        <tbody>
+                        <?php foreach ($returnRows as $row): $id = $row->orderItemId; ?>
+                            <tr>
+                                <td>
+                                    <?php if ($row->blockedReason === null && $row->qtyAvailable > 0): ?>
+                                        <input type="checkbox" id="smc-rma-sel-<?= (int)$id ?>" name="items[<?= (int)$id ?>][selected]" value="1">
+                                        <label for="smc-rma-sel-<?= (int)$id ?>"><?= $escaper->escapeHtml($row->parentName ?: $row->name) ?></label>
+                                    <?php else: ?>
+                                        <?= $escaper->escapeHtml($row->parentName ?: $row->name) ?>
+                                        <br><small><?= $escaper->escapeHtml($block->blockedLabel($row->blockedReason)) ?></small>
+                                    <?php endif; ?>
+                                    <br><small><?= $escaper->escapeHtml($row->sku) ?></small>
+                                </td>
+                                <?php if ($row->blockedReason === null && $row->qtyAvailable > 0): ?>
+                                    <td><input type="number" class="input-text qty" name="items[<?= (int)$id ?>][qty]" value="1" min="0" max="<?= $escaper->escapeHtmlAttr($block->qty($row->qtyAvailable)) ?>" step="any" aria-label="<?= $escaper->escapeHtmlAttr(__('Qty')) ?>">
+                                        / <?= $escaper->escapeHtml($block->qty($row->qtyAvailable)) ?></td>
+                                    <?php foreach ($lists as $field => [$kind, $label]): $opts = $block->options($kind); ?>
+                                        <?php if ($opts): ?>
+                                            <td><select name="items[<?= (int)$id ?>][<?= $escaper->escapeHtmlAttr($field) ?>]" aria-label="<?= $escaper->escapeHtmlAttr($label) ?>">
+                                                <option value=""><?= $escaper->escapeHtml(__('Please select')) ?></option>
+                                                <?php foreach ($opts as $code => $text): ?>
+                                                    <option value="<?= $escaper->escapeHtmlAttr($code) ?>"><?= $escaper->escapeHtml($text) ?></option>
+                                                <?php endforeach; ?>
+                                            </select></td>
+                                        <?php endif; ?>
+                                    <?php endforeach; ?>
+                                <?php else: ?>
+                                    <td colspan="<?= 1 + $listCols ?>">—</td>
+                                <?php endif; ?>
+                            </tr>
+                        <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+                <fieldset class="fieldset">
+                    <div class="field">
+                        <label class="label" for="smc-rma-comment"><span><?= $escaper->escapeHtml(__('Comment')) ?></span></label>
+                        <div class="control"><textarea id="smc-rma-comment" name="comment" rows="4" maxlength="2000"></textarea></div>
+                    </div>
+                    <div class="field choice required">
+                        <input type="checkbox" id="smc-rma-policy" name="policy" value="1" data-validate='{"required":true}'>
+                        <label class="label" for="smc-rma-policy"><span>
+                            <?php if ($policy): ?>
+                                <?= $escaper->escapeHtml(__('I have read the')) ?> <a href="<?= $escaper->escapeUrl($policy) ?>" target="_blank" rel="noopener"><?= $escaper->escapeHtml(__('return policy')) ?></a>
+                            <?php else: ?>
+                                <?= $escaper->escapeHtml(__('I have read the return policy')) ?>
+                            <?php endif; ?>
+                        </span></label>
+                    </div>
+                </fieldset>
+                <div class="actions-toolbar"><div class="primary">
+                    <button type="submit" class="action submit primary"><span><?= $escaper->escapeHtml(__('Submit return request')) ?></span></button>
+                </div></div>
+            </form>
+        <?php else: ?>
+            <p><?= $escaper->escapeHtml(__('No product of this order can be returned.')) ?></p>
+        <?php endif; ?>
+        </div>
+    </div>
+
+    <?php if ($existing): ?>
+        <div class="block smc-rma-existing">
+            <div class="block-title"><strong><?= $escaper->escapeHtml(__('Requests for this order')) ?></strong></div>
+            <div class="block-content"><ul>
+                <?php foreach ($existing as $r): ?>
+                    <li><a href="<?= $escaper->escapeUrl($block->requestUrl($r)) ?>"><?= $escaper->escapeHtml($r->getIncrement()) ?></a>
+                        — <?= $escaper->escapeHtml($block->typeLabel($r->getType())) ?>, <?= $escaper->escapeHtml($block->statusLabel($r->getStatus())) ?></li>
+                <?php endforeach; ?>
+            </ul></div>
+        </div>
+    <?php endif; ?>
+</div>

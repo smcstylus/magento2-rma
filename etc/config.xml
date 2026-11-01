@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Rma – Default Settings.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <smc_rma>
+            <general>
+                <enabled>1</enabled>
+                <footer_links>1</footer_links>
+                <eligible_statuses>complete,delivered,first_reminder,review_request</eligible_statuses>
+                <withdrawal_days>14</withdrawal_days>
+                <return_days>30</return_days>
+                <delivery_fallback_days>3</delivery_fallback_days>
+                <show_on_product>1</show_on_product>
+                <show_in_cart>1</show_in_cart>
+                <policy_page></policy_page>
+            </general>
+            <lists>
+                <reasons><![CDATA[[{"code":"wrong_description","label":"Wrong product description"},{"code":"wrong_delivered","label":"Wrong product delivered"},{"code":"wrong_ordered","label":"Wrong product ordered"},{"code":"not_expected","label":"Product did not meet my expectations"},{"code":"no_longer_needed","label":"No longer needed or wanted"},{"code":"defective","label":"Defective or does not work properly"},{"code":"damaged_shipping","label":"Damaged during shipping"},{"code":"late_delivery","label":"Late delivery of items"}]]]></reasons>
+                <conditions><![CDATA[[{"code":"unopened","label":"Unopened"},{"code":"opened","label":"Opened"},{"code":"damaged","label":"Damaged"}]]]></conditions>
+                <resolutions><![CDATA[[{"code":"exchange","label":"Exchange"},{"code":"return","label":"Return"},{"code":"repair","label":"Repair"}]]]></resolutions>
+            </lists>
+            <statuses>
+                <rows><![CDATA[{"pending":{"label":"","colour":"#fff3cd","notify":0},"approved":{"label":"","colour":"#d6ecf7","notify":1},"received":{"label":"","colour":"#e1dcf5","notify":0},"resolved":{"label":"","colour":"#d4edda","notify":1},"rejected":{"label":"","colour":"#f8d7da","notify":1},"canceled":{"label":"","colour":"#e2e3e5","notify":0}}]]></rows>
+            </statuses>
+            <email>
+                <sender>general</sender>
+                <admin_recipients></admin_recipients>
+                <error_recipients></error_recipients>
+                <return_created>1</return_created>
+                <withdrawal_ack_template>smc_rma_email_withdrawal_ack_template</withdrawal_ack_template>
+                <return_created_template>smc_rma_email_return_created_template</return_created_template>
+                <admin_new_template>smc_rma_email_admin_new_template</admin_new_template>
+                <status_changed_template>smc_rma_email_status_changed_template</status_changed_template>
+                <new_message_customer_template>smc_rma_email_new_message_customer_template</new_message_customer_template>
+                <new_message_admin_template>smc_rma_email_new_message_admin_template</new_message_admin_template>
+            </email>
+            <messages>
+                <max_files>5</max_files>
+                <max_size_mb>5</max_size_mb>
+                <max_request_files>30</max_request_files>
+                <max_request_mb>50</max_request_mb>
+                <max_order_files>100</max_order_files>
+                <max_order_mb>150</max_order_mb>
+                <quick_replies></quick_replies>
+            </messages>
+            <shipping>
+                <carriers><![CDATA[[{"code":"bestway","label":"Livrare la domiciliu"}]]]></carriers>
+            </shipping>
+            <guest>
+                <attempts_per_ip>5</attempts_per_ip>
+                <attempts_window_minutes>15</attempts_window_minutes>
+                <attempts_per_order_day>10</attempts_per_order_day>
+                <view_token_days>180</view_token_days>
+            </guest>
+        </smc_rma>
+    </default>
+</config>

@@ -1,0 +1,42 @@
+<!--
+/**
+ * SMCstylus_Rma – New request, to the configured admin recipients.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+-->
+<!--@subject {{trans "New %type request %increment, order #%order" type=$type_label increment=$increment order=$order_increment}} @-->
+<!--@vars {
+"var type_label":"Withdrawal or Return",
+"var increment":"Request number",
+"var order_increment":"Order number",
+"var customer_name":"Customer name",
+"var customer_email":"Customer email",
+"var items":"Products, one per line",
+"var comment":"Customer comment",
+"var statement":"Withdrawal statement",
+"var admin_url":"Link to the request in the admin"
+} @-->
+{{template config_path="design/email/header_template"}}
+
+<table>
+    <tr>
+        <td>
+            <p>{{trans "A new %type request %increment was created for order #%order." type=$type_label increment=$increment order=$order_increment}}</p>
+            <p><strong>{{trans "Customer:"}}</strong> {{var customer_name|escape}} &lt;{{var customer_email|escape}}&gt;</p>
+            <p><strong>{{trans "Products:"}}</strong><br>{{var items|escape|nl2br}}</p>
+            {{depend comment}}
+            <p><strong>{{trans "Comment:"}}</strong><br>{{var comment|escape|nl2br}}</p>
+            {{/depend}}
+            {{depend statement}}
+            <p><strong>{{trans "Statement:"}}</strong><br>{{var statement|escape|nl2br}}</p>
+            {{/depend}}
+            <p><a href="{{var admin_url|escape}}">{{trans "Open the request"}}</a></p>
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}}

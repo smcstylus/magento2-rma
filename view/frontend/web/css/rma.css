@@ -1,0 +1,17 @@
+/**
+ * SMCstylus_Rma – storefront styles.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+.smc-rma-footer-links{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin:0 auto;padding:12px 16px 20px;max-width:1280px;font-size:13px}
+.smc-rma-statement{white-space:pre-wrap;border:1px solid #ddd;padding:15px;margin-bottom:20px;background:#fafafa}
+.smc-rma-product-info{margin:12px 0;padding:8px 12px;border-left:3px solid #999;background:#f7f7f7;font-size:13px;line-height:1.4}
+.smc-rma-message{border:1px solid #e3e3e3;padding:10px 14px;margin-bottom:10px;background:#fff}
+.smc-rma-message-shop{border-left:3px solid #1979c3;background:#f5f9fc}
+.smc-rma-message-meta{margin:0 0 6px;font-size:13px;color:#555}
+.smc-rma-message p:last-child,.smc-rma-files{margin-bottom:0}
+.smc-rma-message-form{margin-top:16px}
+.smc-rma-inline{display:inline}

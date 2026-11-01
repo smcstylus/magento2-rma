@@ -1,0 +1,211 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Rma – Database Schema.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+
+    <table name="smcstylus_rma_request" resource="default" engine="innodb" comment="SMCstylus RMA - Requests">
+        <column xsi:type="int" name="request_id" unsigned="true" nullable="false" identity="true" comment="Request ID"/>
+        <column xsi:type="varchar" name="increment" length="16" nullable="false" comment="Public number, RMA-000001"/>
+        <column xsi:type="varchar" name="type" length="16" nullable="false" comment="withdrawal or return"/>
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="true" comment="Order, null once the order is deleted"/>
+        <column xsi:type="varchar" name="order_increment" length="50" nullable="true" comment="Order number at request time"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" default="0" comment="Store view"/>
+        <column xsi:type="int" name="customer_id" unsigned="true" nullable="true" comment="Customer, null for guests"/>
+        <column xsi:type="varchar" name="customer_email" length="255" nullable="false" comment="Customer email"/>
+        <column xsi:type="varchar" name="customer_name" length="255" nullable="false" default="" comment="Customer name"/>
+        <column xsi:type="varchar" name="status" length="32" nullable="false" default="pending" comment="Request status"/>
+        <column xsi:type="timestamp" name="delivered_at" nullable="true" comment="Delivery date used for the period (UTC)"/>
+        <column xsi:type="text" name="statement_text" nullable="true" comment="Withdrawal statement as sent"/>
+        <column xsi:type="text" name="customer_comment" nullable="true" comment="Comment from the return form"/>
+        <column xsi:type="timestamp" name="confirmed_at" nullable="true" comment="Customer confirmation (UTC)"/>
+        <column xsi:type="char" name="ip_hash" length="64" nullable="true" comment="SHA-256 of the IP"/>
+        <column xsi:type="text" name="admin_note" nullable="true" comment="Internal note"/>
+        <column xsi:type="int" name="manager_id" unsigned="true" nullable="true" comment="Admin user in charge of the request"/>
+        <column xsi:type="varchar" name="idempotency_key" length="64" nullable="true" comment="Double-submit guard"/>
+        <column xsi:type="varchar" name="label_path" length="64" nullable="true" comment="Return label PDF, path in the private storage"/>
+        <column xsi:type="varchar" name="label_name" length="255" nullable="true" comment="Return label file name as uploaded"/>
+        <column xsi:type="tinyint" name="rating" unsigned="true" nullable="true" comment="Customer rating 1-5"/>
+        <column xsi:type="text" name="rating_comment" nullable="true" comment="Customer feedback, plain text"/>
+        <column xsi:type="timestamp" name="rated_at" nullable="true" comment="Rated (UTC)"/>
+        <column xsi:type="timestamp" name="message_notified_at" nullable="true" comment="Last new-message email to the admins (UTC)"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Created (UTC)"/>
+        <column xsi:type="timestamp" name="updated_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="true" comment="Updated (UTC)"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="request_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="SMCSTYLUS_RMA_REQUEST_INCREMENT">
+            <column name="increment"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="SMCSTYLUS_RMA_REQUEST_ORDER_ID_IDEMPOTENCY_KEY">
+            <column name="order_id"/>
+            <column name="idempotency_key"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="SMCSTYLUS_RMA_REQUEST_ORDER_ID_SALES_ORDER_ENTITY_ID" table="smcstylus_rma_request" column="order_id" referenceTable="sales_order" referenceColumn="entity_id" onDelete="SET NULL"/>
+        <constraint xsi:type="foreign" referenceId="SMCSTYLUS_RMA_REQUEST_MANAGER_ID_ADMIN_USER_USER_ID" table="smcstylus_rma_request" column="manager_id" referenceTable="admin_user" referenceColumn="user_id" onDelete="SET NULL"/>
+        <index referenceId="SMCSTYLUS_RMA_REQUEST_STATUS" indexType="btree">
+            <column name="status"/>
+        </index>
+        <index referenceId="SMCSTYLUS_RMA_REQUEST_CUSTOMER_ID" indexType="btree">
+            <column name="customer_id"/>
+        </index>
+        <index referenceId="SMCSTYLUS_RMA_REQUEST_CUSTOMER_EMAIL" indexType="btree">
+            <column name="customer_email"/>
+        </index>
+    </table>
+
+    <table name="smcstylus_rma_request_item" resource="default" engine="innodb" comment="SMCstylus RMA - Request items">
+        <column xsi:type="int" name="item_id" unsigned="true" nullable="false" identity="true" comment="Item ID"/>
+        <column xsi:type="int" name="request_id" unsigned="true" nullable="false" comment="Request ID"/>
+        <column xsi:type="int" name="order_item_id" unsigned="true" nullable="false" comment="Order item"/>
+        <column xsi:type="varchar" name="sku" length="64" nullable="false" default="" comment="SKU at request time"/>
+        <column xsi:type="varchar" name="name" length="255" nullable="false" default="" comment="Name at request time"/>
+        <column xsi:type="decimal" name="price" scale="4" precision="20" unsigned="false" nullable="false" default="0" comment="Unit price at request time"/>
+        <column xsi:type="decimal" name="qty_requested" scale="4" precision="12" unsigned="false" nullable="false" default="0" comment="Requested qty"/>
+        <column xsi:type="decimal" name="qty_approved" scale="4" precision="12" unsigned="false" nullable="false" default="0" comment="Approved qty"/>
+        <column xsi:type="decimal" name="qty_received" scale="4" precision="12" unsigned="false" nullable="false" default="0" comment="Received qty"/>
+        <column xsi:type="varchar" name="reason" length="64" nullable="true" comment="Reason code"/>
+        <column xsi:type="varchar" name="item_condition" length="64" nullable="true" comment="Condition code"/>
+        <column xsi:type="varchar" name="resolution" length="64" nullable="true" comment="Resolution code"/>
+        <column xsi:type="varchar" name="status" length="32" nullable="false" default="pending" comment="Item status"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="item_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="SMCSTYLUS_RMA_REQUEST_ITEM_REQUEST_ID_SMCSTYLUS_RMA_REQUEST_REQUEST_ID" table="smcstylus_rma_request_item" column="request_id" referenceTable="smcstylus_rma_request" referenceColumn="request_id" onDelete="CASCADE"/>
+        <index referenceId="SMCSTYLUS_RMA_REQUEST_ITEM_ORDER_ITEM_ID" indexType="btree">
+            <column name="order_item_id"/>
+        </index>
+    </table>
+
+    <table name="smcstylus_rma_history" resource="default" engine="innodb" comment="SMCstylus RMA - History">
+        <column xsi:type="int" name="history_id" unsigned="true" nullable="false" identity="true" comment="History ID"/>
+        <column xsi:type="int" name="request_id" unsigned="true" nullable="false" comment="Request ID"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Created (UTC)"/>
+        <column xsi:type="varchar" name="actor_type" length="16" nullable="false" comment="customer, guest, admin or system"/>
+        <column xsi:type="int" name="actor_id" unsigned="true" nullable="true" comment="Customer or admin user"/>
+        <column xsi:type="varchar" name="actor_name" length="255" nullable="false" default="" comment="Actor name"/>
+        <column xsi:type="varchar" name="event" length="64" nullable="false" comment="Event code"/>
+        <column xsi:type="text" name="data" nullable="true" comment="Event data, JSON"/>
+        <column xsi:type="boolean" name="visible_to_customer" nullable="false" default="false" comment="Shown to the customer"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="history_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="SMCSTYLUS_RMA_HISTORY_REQUEST_ID_SMCSTYLUS_RMA_REQUEST_REQUEST_ID" table="smcstylus_rma_history" column="request_id" referenceTable="smcstylus_rma_request" referenceColumn="request_id" onDelete="CASCADE"/>
+        <index referenceId="SMCSTYLUS_RMA_HISTORY_REQUEST_ID_CREATED_AT" indexType="btree">
+            <column name="request_id"/>
+            <column name="created_at"/>
+        </index>
+    </table>
+
+    <table name="smcstylus_rma_view_token" resource="default" engine="innodb" comment="SMCstylus RMA - View tokens">
+        <column xsi:type="int" name="token_id" unsigned="true" nullable="false" identity="true" comment="Token ID"/>
+        <column xsi:type="int" name="request_id" unsigned="true" nullable="false" comment="Request ID"/>
+        <column xsi:type="char" name="token_hash" length="64" nullable="false" comment="SHA-256 of the token"/>
+        <column xsi:type="timestamp" name="expires_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Expires (UTC)"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="token_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="SMCSTYLUS_RMA_VIEW_TOKEN_TOKEN_HASH">
+            <column name="token_hash"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="SMCSTYLUS_RMA_VIEW_TOKEN_REQUEST_ID_SMCSTYLUS_RMA_REQUEST_REQUEST_ID" table="smcstylus_rma_view_token" column="request_id" referenceTable="smcstylus_rma_request" referenceColumn="request_id" onDelete="CASCADE"/>
+    </table>
+
+    <table name="smcstylus_rma_message" resource="default" engine="innodb" comment="SMCstylus RMA - Messages">
+        <column xsi:type="int" name="message_id" unsigned="true" nullable="false" identity="true" comment="Message ID"/>
+        <column xsi:type="int" name="request_id" unsigned="true" nullable="false" comment="Request ID"/>
+        <column xsi:type="varchar" name="author_type" length="16" nullable="false" comment="customer, guest or admin"/>
+        <column xsi:type="int" name="author_id" unsigned="true" nullable="true" comment="Customer or admin user"/>
+        <column xsi:type="varchar" name="author_name" length="255" nullable="false" default="" comment="Author name"/>
+        <column xsi:type="text" name="body" nullable="true" comment="Plain text"/>
+        <column xsi:type="boolean" name="is_internal" nullable="false" default="false" comment="Admins only"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Created (UTC)"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="message_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="SMCSTYLUS_RMA_MESSAGE_REQUEST_ID_SMCSTYLUS_RMA_REQUEST_REQUEST_ID" table="smcstylus_rma_message" column="request_id" referenceTable="smcstylus_rma_request" referenceColumn="request_id" onDelete="CASCADE"/>
+        <index referenceId="SMCSTYLUS_RMA_MESSAGE_REQUEST_ID" indexType="btree">
+            <column name="request_id"/>
+        </index>
+    </table>
+
+    <table name="smcstylus_rma_file" resource="default" engine="innodb" comment="SMCstylus RMA - Message attachments">
+        <column xsi:type="int" name="file_id" unsigned="true" nullable="false" identity="true" comment="File ID"/>
+        <column xsi:type="int" name="message_id" unsigned="true" nullable="false" comment="Message ID"/>
+        <column xsi:type="varchar" name="path" length="64" nullable="false" comment="request_id/32hex.ext under var/smcstylus/rma"/>
+        <column xsi:type="varchar" name="original_name" length="255" nullable="false" default="" comment="Name the uploader gave"/>
+        <column xsi:type="varchar" name="mime" length="64" nullable="false" comment="Verified MIME type"/>
+        <column xsi:type="int" name="size" unsigned="true" nullable="false" default="0" comment="Stored size in bytes"/>
+        <column xsi:type="char" name="sha256" length="64" nullable="false" comment="SHA-256 of the stored file"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="file_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="SMCSTYLUS_RMA_FILE_PATH">
+            <column name="path"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="SMCSTYLUS_RMA_FILE_MESSAGE_ID_SMCSTYLUS_RMA_MESSAGE_MESSAGE_ID" table="smcstylus_rma_file" column="message_id" referenceTable="smcstylus_rma_message" referenceColumn="message_id" onDelete="CASCADE"/>
+    </table>
+
+    <table name="smcstylus_rma_attempt" resource="default" engine="innodb" comment="SMCstylus RMA - Guest lookup attempts">
+        <column xsi:type="int" name="attempt_id" unsigned="true" nullable="false" identity="true" comment="Attempt ID"/>
+        <column xsi:type="varchar" name="attempt_key" length="64" nullable="false" comment="Hash of the IP or of the order number"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Created (UTC)"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="attempt_id"/>
+        </constraint>
+        <index referenceId="SMCSTYLUS_RMA_ATTEMPT_ATTEMPT_KEY_CREATED_AT" indexType="btree">
+            <column name="attempt_key"/>
+            <column name="created_at"/>
+        </index>
+    </table>
+    <table name="smcstylus_rma_tracking" resource="default" engine="innodb" comment="SMCstylus RMA - Return tracking numbers">
+        <column xsi:type="int" name="tracking_id" unsigned="true" nullable="false" identity="true" comment="Tracking ID"/>
+        <column xsi:type="int" name="request_id" unsigned="true" nullable="false" comment="Request ID"/>
+        <column xsi:type="varchar" name="carrier_code" length="64" nullable="false" comment="Carrier code from the settings"/>
+        <column xsi:type="varchar" name="number" length="64" nullable="false" comment="Tracking number"/>
+        <column xsi:type="varchar" name="added_by" length="16" nullable="false" comment="customer, guest or admin"/>
+        <column xsi:type="varchar" name="actor_key" length="66" nullable="true" comment="Who may remove it: c:customer id or g:SHA-256 of a session marker; NULL for admin"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Created (UTC)"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="tracking_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="SMCSTYLUS_RMA_TRACKING_REQUEST_ID_SMCSTYLUS_RMA_REQUEST_REQUEST_ID" table="smcstylus_rma_tracking" column="request_id" referenceTable="smcstylus_rma_request" referenceColumn="request_id" onDelete="CASCADE"/>
+        <index referenceId="SMCSTYLUS_RMA_TRACKING_REQUEST_ID" indexType="btree">
+            <column name="request_id"/>
+        </index>
+    </table>
+    <table name="smcstylus_rma_rule" resource="default" engine="innodb" comment="SMCstylus RMA - Return rules">
+        <column xsi:type="int" name="rule_id" unsigned="true" nullable="false" identity="true" comment="Rule ID"/>
+        <column xsi:type="varchar" name="name" length="255" nullable="false" comment="Name"/>
+        <column xsi:type="smallint" name="is_active" unsigned="true" nullable="false" default="1" comment="Active"/>
+        <column xsi:type="int" name="priority" nullable="false" default="10" comment="Lowest number is checked first"/>
+        <column xsi:type="varchar" name="website_ids" length="255" nullable="false" default="" comment="Websites, comma separated, empty = all"/>
+        <column xsi:type="varchar" name="group_ids" length="255" nullable="false" default="" comment="Customer groups, comma separated, empty = all"/>
+        <column xsi:type="int" name="default_days" unsigned="true" nullable="true" comment="Return days when a resolution has no own value, null = general setting"/>
+        <column xsi:type="text" name="days" nullable="true" comment="JSON {resolution code: days}, 0 = not allowed"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Created (UTC)"/>
+        <column xsi:type="timestamp" name="updated_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="true" comment="Updated (UTC)"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="rule_id"/>
+        </constraint>
+        <index referenceId="SMCSTYLUS_RMA_RULE_IS_ACTIVE_PRIORITY" indexType="btree">
+            <column name="is_active"/>
+            <column name="priority"/>
+        </index>
+    </table>
+    <table name="smcstylus_rma_sequence" resource="default" engine="innodb" comment="SMCstylus RMA - Number sequences">
+        <column xsi:type="varchar" name="name" length="32" nullable="false" comment="Sequence name"/>
+        <column xsi:type="int" name="value" unsigned="true" nullable="false" default="0" comment="Last number given"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="name"/>
+        </constraint>
+    </table>
+</schema>

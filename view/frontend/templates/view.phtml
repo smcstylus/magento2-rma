@@ -1,0 +1,193 @@
+<?php
+/**
+ * SMCstylus_Rma – One request: status, products, customer-visible history, cancel while pending.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ */
+
+/** @var \SMCstylus\Rma\Block\Storefront $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php
+$r = $block->getRma();
+$storeId = (int)$r->getData('store_id');
+$history = $block->history();
+?>
+<div class="smc-rma-view">
+    <p>
+        <strong><?= $escaper->escapeHtml(__('Type')) ?>:</strong> <?= $escaper->escapeHtml($block->typeLabel($r->getType())) ?><br>
+        <strong><?= $escaper->escapeHtml(__('Status')) ?>:</strong> <?= $escaper->escapeHtml($block->statusLabel($r->getStatus())) ?><br>
+        <strong><?= $escaper->escapeHtml(__('Order #')) ?>:</strong> <?= $escaper->escapeHtml((string)$r->getData('order_increment')) ?><br>
+        <strong><?= $escaper->escapeHtml(__('Date')) ?>:</strong> <?= $escaper->escapeHtml($block->formatDate((string)$r->getData('created_at'), \IntlDateFormatter::MEDIUM, true)) ?>
+    </p>
+    <div class="table-wrapper">
+        <table class="data table smc-rma-items">
+            <thead><tr>
+                <th scope="col"><?= $escaper->escapeHtml(__('Product')) ?></th>
+                <th scope="col"><?= $escaper->escapeHtml(__('Qty')) ?></th>
+                <?php if ($r->getType() === 'return'): ?>
+                    <th scope="col"><?= $escaper->escapeHtml(__('Reason')) ?></th>
+                    <th scope="col"><?= $escaper->escapeHtml(__('Item condition')) ?></th>
+                    <th scope="col"><?= $escaper->escapeHtml(__('Resolution')) ?></th>
+                <?php endif; ?>
+            </tr></thead>
+            <tbody>
+            <?php foreach ($r->getItems() as $item): ?>
+                <tr>
+                    <td><?= $escaper->escapeHtml((string)$item->getData('name')) ?><br><small><?= $escaper->escapeHtml((string)$item->getData('sku')) ?></small></td>
+                    <td><?= $escaper->escapeHtml($block->qty($item->getQtyRequested())) ?></td>
+                    <?php if ($r->getType() === 'return'): ?>
+                        <td><?= $escaper->escapeHtml($block->codeLabel('reasons', $item->getData('reason'), $storeId)) ?></td>
+                        <td><?= $escaper->escapeHtml($block->codeLabel('conditions', $item->getData('item_condition'), $storeId)) ?></td>
+                        <td><?= $escaper->escapeHtml($block->codeLabel('resolutions', $item->getData('resolution'), $storeId)) ?></td>
+                    <?php endif; ?>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+    <?php if ($r->getData('customer_comment')): ?>
+        <p><strong><?= $escaper->escapeHtml(__('Your comment')) ?>:</strong><br><?= nl2br($escaper->escapeHtml((string)$r->getData('customer_comment'))) ?></p>
+    <?php endif; ?>
+    <?php if ($r->getData('statement_text')): ?>
+        <p><strong><?= $escaper->escapeHtml(__('Your statement')) ?>:</strong></p>
+        <div class="smc-rma-statement"><?= $escaper->escapeHtml((string)$r->getData('statement_text')) ?></div>
+    <?php endif; ?>
+    <?php if ($history): ?>
+        <div class="block smc-rma-history">
+            <div class="block-title"><strong><?= $escaper->escapeHtml(__('History')) ?></strong></div>
+            <div class="block-content"><ul>
+                <?php foreach ($history as $h): ?>
+                    <li><?= $escaper->escapeHtml($block->formatDate($h['created_at'], \IntlDateFormatter::MEDIUM, true)) ?> — <?= $escaper->escapeHtml($h['event']) ?>
+                        <?php if ($h['comment'] !== ''): ?><br><?= nl2br($escaper->escapeHtml($h['comment'])) ?><?php endif; ?></li>
+                <?php endforeach; ?>
+            </ul></div>
+        </div>
+    <?php endif; ?>
+    <?php if ($block->canAddTracking() || $block->trackingRows() || $block->labelUrl()): ?>
+        <div class="block smc-rma-shipping" id="smc-rma-shipping">
+            <div class="block-title"><strong><?= $escaper->escapeHtml(__('Return shipping')) ?></strong></div>
+            <div class="block-content">
+                <?php if ($labelUrl = $block->labelUrl()): ?>
+                    <p><a class="action primary" href="<?= $escaper->escapeUrl($labelUrl) ?>"><span><?= $escaper->escapeHtml(__('Download the return label')) ?></span></a></p>
+                <?php endif; ?>
+                <?php if ($block->trackingRows()): ?>
+                    <ul>
+                    <?php foreach ($block->trackingRows() as $t): ?>
+                        <li><?= $escaper->escapeHtml($block->carrierLabel($t['carrier_code'])) ?>: <strong><?= $escaper->escapeHtml($t['number']) ?></strong>
+                            <?php if ($block->canRemoveTracking($t)): ?>
+                                <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('smcrma/tracking/remove')) ?>" class="smc-rma-inline">
+                                    <?= $block->getBlockHtml('formkey') ?>
+                                    <input type="hidden" name="id" value="<?= $escaper->escapeHtmlAttr($r->getIncrement()) ?>">
+                                    <input type="hidden" name="tracking" value="<?= (int)$t['tracking_id'] ?>">
+                                    <button type="submit" class="action secondary"><span><?= $escaper->escapeHtml(__('Remove tracking number')) ?></span></button>
+                                </form>
+                            <?php endif; ?></li>
+                    <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
+                <?php if ($block->canAddTracking()): ?>
+                    <form method="post" class="form smc-rma-tracking-form" action="<?= $escaper->escapeUrl($block->getUrl('smcrma/tracking/add')) ?>">
+                        <?= $block->getBlockHtml('formkey') ?>
+                        <input type="hidden" name="id" value="<?= $escaper->escapeHtmlAttr($r->getIncrement()) ?>">
+                        <div class="field">
+                            <label class="label" for="smc-rma-carrier"><span><?= $escaper->escapeHtml(__('Return carrier')) ?></span></label>
+                            <div class="control"><select id="smc-rma-carrier" name="carrier">
+                                <?php foreach ($block->carriers() as $code => $label): ?>
+                                    <option value="<?= $escaper->escapeHtmlAttr($code) ?>"><?= $escaper->escapeHtml($label) ?></option>
+                                <?php endforeach; ?>
+                            </select></div>
+                        </div>
+                        <div class="field">
+                            <label class="label" for="smc-rma-number"><span><?= $escaper->escapeHtml(__('Tracking number')) ?></span></label>
+                            <div class="control"><input type="text" id="smc-rma-number" name="number" maxlength="<?= (int)\SMCstylus\Rma\Model\Shipping::MAX_NUMBER ?>" required></div>
+                        </div>
+                        <div class="actions-toolbar"><div class="primary">
+                            <button type="submit" class="action primary"><span><?= $escaper->escapeHtml(__('Add tracking number')) ?></span></button>
+                        </div></div>
+                    </form>
+                <?php endif; ?>
+            </div>
+        </div>
+    <?php endif; ?>
+    <?php if ($block->canRate()): ?>
+        <div class="block smc-rma-feedback" id="smc-rma-feedback">
+            <div class="block-title"><strong><?= $escaper->escapeHtml(__('How did we do?')) ?></strong></div>
+            <div class="block-content">
+                <form method="post" class="form" action="<?= $escaper->escapeUrl($block->getUrl('smcrma/feedback/post')) ?>">
+                    <?= $block->getBlockHtml('formkey') ?>
+                    <input type="hidden" name="id" value="<?= $escaper->escapeHtmlAttr($r->getIncrement()) ?>">
+                    <div class="field">
+                        <label class="label" for="smc-rma-rating"><span><?= $escaper->escapeHtml(__('Rating (1 to 5)')) ?></span></label>
+                        <div class="control"><select id="smc-rma-rating" name="rating" required>
+                            <option value=""><?= $escaper->escapeHtml(__('-- Choose --')) ?></option>
+                            <?php for ($i = 5; $i >= 1; $i--): ?><option value="<?= $i ?>"><?= $i ?> / 5</option><?php endfor; ?>
+                        </select></div>
+                    </div>
+                    <div class="field">
+                        <label class="label" for="smc-rma-rating-comment"><span><?= $escaper->escapeHtml(__('Feedback comment (optional)')) ?></span></label>
+                        <div class="control"><textarea id="smc-rma-rating-comment" name="comment" rows="3" maxlength="<?= (int)\SMCstylus\Rma\Model\Feedback::MAX_COMMENT ?>"></textarea></div>
+                    </div>
+                    <div class="actions-toolbar"><div class="primary">
+                        <button type="submit" class="action primary"><span><?= $escaper->escapeHtml(__('Send feedback')) ?></span></button>
+                    </div></div>
+                </form>
+            </div>
+        </div>
+    <?php elseif ($r->getData('rating') !== null): ?>
+        <p class="smc-rma-rated"><strong><?= $escaper->escapeHtml(__('Your rating')) ?>:</strong> <?= (int)$r->getData('rating') ?> / 5
+            <?php if ($r->getData('rating_comment')): ?><br><?= nl2br($escaper->escapeHtml((string)$r->getData('rating_comment'))) ?><?php endif; ?></p>
+    <?php endif; ?>
+    <div class="block smc-rma-messages" id="smc-rma-messages">
+        <div class="block-title"><strong><?= $escaper->escapeHtml(__('Request messages')) ?></strong></div>
+        <div class="block-content">
+            <?php foreach ($block->thread() as $m): ?>
+                <div class="smc-rma-message smc-rma-message-<?= $m['author_type'] === 'admin' ? 'shop' : 'customer' ?>">
+                    <p class="smc-rma-message-meta"><strong><?= $escaper->escapeHtml($m['author_type'] === 'admin' ? __('Shop team') : $m['author_name']) ?></strong>
+                        — <?= $escaper->escapeHtml($block->formatDate($m['created_at'], \IntlDateFormatter::MEDIUM, true)) ?></p>
+                    <?php if ($m['body'] !== ''): ?><p><?= nl2br($escaper->escapeHtml($m['body'])) ?></p><?php endif; ?>
+                    <?php if ($m['files']): ?>
+                        <ul class="smc-rma-files">
+                            <?php foreach ($m['files'] as $f): ?>
+                                <li><a href="<?= $escaper->escapeUrl($block->downloadUrl($f['file_id'])) ?>" target="_blank" rel="noopener noreferrer"><?= $escaper->escapeHtml($f['original_name']) ?></a>
+                                    <small>(<?= $escaper->escapeHtml(max(1, (int)ceil($f['size'] / 1024)) . ' KB') ?>)</small></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    <?php endif; ?>
+                </div>
+            <?php endforeach; ?>
+            <?php if ($r->getStatus() === 'canceled'): ?>
+                <p class="smc-rma-message-closed"><?= $escaper->escapeHtml(__('This request was canceled; it accepts no new messages.')) ?></p>
+            <?php else: ?>
+            <form method="post" enctype="multipart/form-data" class="form smc-rma-message-form" action="<?= $escaper->escapeUrl($block->getUrl('smcrma/message/post')) ?>">
+                <?= $block->getBlockHtml('formkey') ?>
+                <input type="hidden" name="id" value="<?= $escaper->escapeHtmlAttr($r->getIncrement()) ?>">
+                <div class="field">
+                    <label class="label" for="smc-rma-body"><span><?= $escaper->escapeHtml(__('Your message')) ?></span></label>
+                    <div class="control"><textarea id="smc-rma-body" name="body" rows="4" maxlength="<?= (int)\SMCstylus\Rma\Model\Messages::MAX_BODY ?>"></textarea></div>
+                </div>
+                <div class="field">
+                    <label class="label" for="smc-rma-files"><span><?= $escaper->escapeHtml(__('Message attachments')) ?></span></label>
+                    <div class="control">
+                        <input type="file" id="smc-rma-files" name="files[]" multiple accept="<?= $escaper->escapeHtmlAttr($block->acceptTypes()) ?>">
+                        <div class="note"><?= $escaper->escapeHtml(__('JPG, PNG or PDF; at most %1 files of %2 MB each.', $block->maxFiles(), $block->maxFileMb())) ?></div>
+                    </div>
+                </div>
+                <div class="actions-toolbar"><div class="primary">
+                    <button type="submit" class="action primary"><span><?= $escaper->escapeHtml(__('Send message')) ?></span></button>
+                </div></div>
+            </form>
+            <?php endif; ?>
+        </div>
+    </div>
+    <?php if ($r->getStatus() === 'pending'): ?>
+        <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('smcrma/account/cancel')) ?>">
+            <?= $block->getBlockHtml('formkey') ?>
+            <input type="hidden" name="id" value="<?= $escaper->escapeHtmlAttr($r->getIncrement()) ?>">
+            <button type="submit" class="action secondary"><span><?= $escaper->escapeHtml(__('Cancel request')) ?></span></button>
+        </form>
+    <?php endif; ?>
+</div>

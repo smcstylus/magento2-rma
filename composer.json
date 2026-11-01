@@ -1,0 +1,81 @@
+{
+    "name": "smcstylus/module-rma",
+    "description": "SMCstylus RMA (Magento 2) – return requests and online withdrawal with admin processing, history and emails.",
+    "type": "magento2-module",
+    "version": "1.1.2",
+    "license": "MIT",
+    "require": {
+        "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0",
+        "magento/framework": "*",
+        "magento/module-sales": "*",
+        "magento/module-customer": "*",
+        "magento/module-catalog": "*",
+        "magento/module-cms": "*",
+        "magento/module-email": "*",
+        "smcstylus/module-main-core": ">=1.20.1"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "SMCstylus\\Rma\\": ""
+        }
+    },
+    "authors": [
+        {
+            "name": "Mihai Calin Simion",
+            "email": "simion.mihai.calin@gmail.com",
+            "homepage": "https://smcstylus.com",
+            "role": "Lead Developer"
+        },
+        {
+            "name": "SMCstylus Dev Team",
+            "homepage": "https://www.smcstylus.com/",
+            "role": "Maintainer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/smcstylus/magento2-rma/issues",
+        "source": "https://github.com/smcstylus/magento2-rma"
+    },
+    "homepage": "https://github.com/smcstylus/magento2-rma",
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "extra": {
+        "map": [
+            [
+                "*",
+                "SMCstylus/Rma"
+            ]
+        ],
+        "smcstylus": {
+            "icon_class": "ri-arrow-go-back-line",
+            "menu_group": "checkout",
+            "urls": {
+                "repository": "https://github.com/smcstylus/magento2-rma",
+                "docs": "https://github.com/smcstylus/magento2-rma#readme",
+                "changelog": "https://github.com/smcstylus/magento2-rma/blob/main/CHANGELOG.md"
+            },
+            "release_date": "2026-11-02",
+            "magento": {
+                "min": "2.4.6",
+                "maxTested": "2.4.6-p15"
+            },
+            "php": {
+                "min": "8.1",
+                "maxTested": "8.1"
+            },
+            "requires": [
+                "SMCstylus_MainCore>=1.20.1"
+            ],
+            "keywords": [
+                "magento2",
+                "rma",
+                "returns",
+                "withdrawal",
+                "smcstylus"
+            ]
+        }
+    }
+}

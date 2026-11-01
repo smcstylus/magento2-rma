@@ -1,0 +1,44 @@
+<?php
+/**
+ * SMCstylus_Rma – Return requests of this order.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ *
+ * @var \SMCstylus\Rma\Block\Adminhtml\Order\Returns $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+if (!$block->canView()) {
+    return;
+}
+$requests = $block->requests();
+?>
+<section class="admin__page-section smc-rma-box" id="smc-rma-order-returns">
+    <div class="admin__page-section-title"><span class="title"><?= $escaper->escapeHtml(__('Returns')) ?></span></div>
+    <?php if (!$requests): ?>
+        <p><?= $escaper->escapeHtml(__('No return requests for this order.')) ?></p>
+    <?php else: ?>
+    <div class="admin__table-wrapper">
+        <table class="data-table admin__table-primary">
+            <thead><tr>
+                <th><?= $escaper->escapeHtml(__('Request')) ?></th>
+                <th><?= $escaper->escapeHtml(__('Type')) ?></th>
+                <th><?= $escaper->escapeHtml(__('Status')) ?></th>
+                <th><?= $escaper->escapeHtml(__('Created')) ?></th>
+            </tr></thead>
+            <tbody>
+            <?php foreach ($requests as $r): ?>
+                <tr>
+                    <td><a href="<?= $escaper->escapeUrl($block->getUrl('smcrma/request/view', ['id' => (int)$r->getRequestId()])) ?>"><?= $escaper->escapeHtml($r->getIncrement()) ?></a></td>
+                    <td><?= $escaper->escapeHtml($r->getType() === 'withdrawal' ? __('Withdrawal') : __('Return')) ?></td>
+                    <td><span class="smc-rma-badge" style="<?= $escaper->escapeHtmlAttr($block->statusStyle($r->getStatus(), (int)$r->getData('store_id'))) ?>"><?= $escaper->escapeHtml($block->statusLabel($r->getStatus(), (int)$r->getData('store_id'))) ?></span></td>
+                    <td><?= $escaper->escapeHtml($block->formatDate($r->getData('created_at'), \IntlDateFormatter::MEDIUM, true)) ?></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+    <?php endif; ?>
+</section>

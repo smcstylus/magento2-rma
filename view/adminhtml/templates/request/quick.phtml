@@ -1,0 +1,18 @@
+<?php
+/**
+ * SMCstylus_Rma – Quick filter links above the requests grid.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-rma
+ *
+ * @var \SMCstylus\Rma\Block\Adminhtml\Request\Quick $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+?>
+<nav class="smc-rma-quick" aria-label="<?= $escaper->escapeHtmlAttr(__('Quick filters')) ?>">
+    <?php foreach ($block->links() as $quick => $label): ?>
+        <a href="<?= $escaper->escapeUrl($block->linkUrl($quick)) ?>"<?= $quick === $block->current() ? ' class="active" aria-current="page"' : '' ?>><?= $escaper->escapeHtml($label) ?></a>
+    <?php endforeach; ?>
+</nav>
