@@ -14,4 +14,15 @@
     <type name="Magento\Checkout\Block\Cart\Item\Renderer">
         <plugin name="smcstylus_rma_item_return_info" type="SMCstylus\Rma\Plugin\Cart\ItemReturnInfo"/>
     </type>
+    <type name="Magento\Framework\App\RouterList">
+        <arguments>
+            <argument name="routerList" xsi:type="array">
+                <item name="smcstylus_rma" xsi:type="array">
+                    <item name="class" xsi:type="string">SMCstylus\Rma\Controller\Router</item>
+                    <item name="disable" xsi:type="boolean">false</item>
+                    <item name="sortOrder" xsi:type="string">25</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
 </config>

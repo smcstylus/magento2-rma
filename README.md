@@ -42,7 +42,7 @@ Since 19 June 2026 every shop that sells online in the EU must offer a withdrawa
 
 - Magento Open Source / Adobe Commerce 2.4.6 or later (tested up to 2.4.6-p15)
 - PHP 8.1 – 8.4 (tested on 8.1)
-- [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) 1.20.1 or later
+- [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) 1.30.5 or later
 - Magento's sales, customer, catalog, CMS and email modules, which ship with Magento
 - No other module is required.
 
@@ -97,6 +97,7 @@ The email is compared without letter case, the postcode without spaces and the l
 ### Storefront
 
 - Header "My Returns", footer "Return Requests" and the legal withdrawal link.
+- Page addresses in the language of each store view (Settings > Storefront URLs), also in the email links; a new language needs only its keys in the settings.
 - Customer account: "My Returns", a "Create Return" button on the order page, a Returns column in My Orders.
 - Product page and cart: "Withdrawal within 14 days of delivery · Return within 30 days" (the same for every visitor, so the page stays cacheable). Account and lookup pages are never cached.
 
@@ -138,6 +139,7 @@ Stores → Configuration → SMCstylus → Return Requests.
 | Delivery Fallback (days after shipment) | 3 |
 | Return information on product page / in cart | Yes / Yes |
 | Return Policy Page (per store view) | none |
+| Storefront URLs: base and one key per page (per store view) | returns · my-returns · new · view · guest · order · request · withdrawal |
 | Reasons, Conditions, Resolutions | 8 / 3 / 3 rows, translated |
 | Statuses: label per store view, colour, email | default labels; emails on Approved, Resolved, Rejected |
 | Notification recipients (team that handles orders) | empty (nothing sent) |
@@ -164,7 +166,7 @@ Left behind: the tables `smcstylus_rma_request`, `smcstylus_rma_request_item`, `
 
 - **SMCstylus → Return Requests** — Return Requests, Settings, Help, About
 - **Stores → Configuration → SMCstylus → Return Requests**
-- Storefront routes: `/smcrma/account/index/`, `/smcrma/guest/lookup/`, `/smcrma/requests/`
+- Storefront pages: `/<base>/<page key>` from Settings > Storefront URLs, in the language of each store view (default `/returns/guest`, `/returns/withdrawal`, …); `/smcrma/...` keeps working
 - Log: `var/log/smcstylus_rma.log`
 - Cron: `smcstylus_rma_cleanup` at 03:17 (old lookup attempts, expired view links)
 

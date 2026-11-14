@@ -530,3 +530,23 @@ This request has no return label.,Această cerere nu are etichetă de retur.
 Return label deleted: %1,Etichetă de retur ștearsă: %1
 The return label has been deleted.,Eticheta de retur a fost ștearsă.
 Delete the return label,Șterge eticheta de retur
+Storefront URLs,Adrese URL în magazin
+"URL keys of the return pages, set for each store view in its language. Lowercase letters, digits and hyphens; an invalid key falls back to the default. The old /smcrma/... addresses keep working.","Cheile URL ale paginilor de retur, setate pe fiecare store view în limba lui. Litere mici, cifre și cratime; o cheie invalidă revine la valoarea implicită. Adresele vechi /smcrma/... merg în continuare."
+Base URL Key,Cheia URL de bază
+"The first part of every return page address, e.g. ""returns"" gives /returns.","Prima parte a adresei fiecărei pagini de retur, ex. „retururi” dă /retururi."
+Customer Returns List,Lista de retururi a clientului
+/<base>/<key>: the returns of a signed-in customer.,/<bază>/<cheie>: retururile clientului autentificat.
+New Return (Customer),Retur nou (client)
+/<base>/<key>: a signed-in customer starts a return.,/<bază>/<cheie>: clientul autentificat începe un retur.
+Return Details (Customer),Detaliile returului (client)
+/<base>/<key>: one return of a signed-in customer.,/<bază>/<cheie>: un retur al clientului autentificat.
+Order Lookup Without Account,Căutarea comenzii fără cont
+/<base>/<key>: guests find their order here.,/<bază>/<cheie>: vizitatorii fără cont își găsesc aici comanda.
+New Return (Guest),Retur nou (fără cont)
+/<base>/<key>: a guest starts a return.,/<bază>/<cheie>: un vizitator fără cont începe un retur.
+Return Details (Guest),Detaliile returului (fără cont)
+/<base>/<key>: the link from the emails.,/<bază>/<cheie>: linkul din emailuri.
+Withdrawal From the Contract,Retragerea din contract
+/<base>/<key>: the legal withdrawal form.,/<bază>/<cheie>: formularul legal de retragere.
+Addresses in the language of the store view,Adrese în limba store view-ului
+"Settings > Storefront URLs holds the URL keys of the return pages for each store view: a base (e.g. ""returns"") and one key per page, so the withdrawal form is /returns/withdrawal in English and can be /retours/retractation in French. Every link the module prints, the {{store url=""smcrma/...""}} links in CMS blocks and the links in the emails get the keys of their store view. A new language needs no code: set the keys on its store view. Form posts and downloads keep /smcrma/..., and the old /smcrma/... page addresses keep working.","Setări > Adrese URL în magazin conține cheile URL ale paginilor de retur pentru fiecare store view: o bază (ex. „retururi”) și câte o cheie pe pagină, astfel că formularul de retragere e /returns/withdrawal în engleză și poate fi /retururi/retragere în română. Toate linkurile afișate de modul, linkurile {{store url=""smcrma/...""}} din blocurile CMS și linkurile din emailuri primesc cheile store view-ului lor. O limbă nouă nu cere cod: setezi cheile pe store view-ul ei. Trimiterile de formulare și descărcările rămân pe /smcrma/..., iar adresele vechi /smcrma/... ale paginilor merg în continuare."

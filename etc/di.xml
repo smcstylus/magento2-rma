@@ -34,6 +34,10 @@
             <argument name="resourceModel" xsi:type="string">SMCstylus\Rma\Model\ResourceModel\Rule</argument>
         </arguments>
     </virtualType>
+    <!-- storefront links to the return pages get the store view's URL keys (emails from admin and cron too) -->
+    <type name="Magento\Framework\Url">
+        <plugin name="smcstylus_rma_localized_url" type="SMCstylus\Rma\Plugin\LocalizedUrl"/>
+    </type>
     <!-- message attachment downloads keep their own strict policy (frontend and admin) -->
     <type name="Magento\Csp\Api\CspRendererInterface">
         <plugin name="smcstylus_rma_skip_site_csp" type="SMCstylus\Rma\Plugin\SkipSiteCsp"/>

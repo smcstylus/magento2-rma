@@ -12,6 +12,7 @@
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       layout="admin-1column"
       xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="smcrma_nav"/>
     <body>
         <referenceContainer name="page.main.actions">
             <block class="Magento\Backend\Block\Template" name="smcrma.rule.new" template="SMCstylus_Rma::rule/new.phtml"/>

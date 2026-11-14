@@ -24,6 +24,16 @@
                 <show_in_cart>1</show_in_cart>
                 <policy_page></policy_page>
             </general>
+            <urls>
+                <base>returns</base>
+                <account>my-returns</account>
+                <account_create>new</account_create>
+                <account_view>view</account_view>
+                <guest>guest</guest>
+                <guest_create>order</guest_create>
+                <request>request</request>
+                <withdrawal>withdrawal</withdrawal>
+            </urls>
             <lists>
                 <reasons><![CDATA[[{"code":"wrong_description","label":"Wrong product description"},{"code":"wrong_delivered","label":"Wrong product delivered"},{"code":"wrong_ordered","label":"Wrong product ordered"},{"code":"not_expected","label":"Product did not meet my expectations"},{"code":"no_longer_needed","label":"No longer needed or wanted"},{"code":"defective","label":"Defective or does not work properly"},{"code":"damaged_shipping","label":"Damaged during shipping"},{"code":"late_delivery","label":"Late delivery of items"}]]]></reasons>
                 <conditions><![CDATA[[{"code":"unopened","label":"Unopened"},{"code":"opened","label":"Opened"},{"code":"damaged","label":"Damaged"}]]]></conditions>

@@ -121,6 +121,8 @@ class Index extends AbstractHelp
                         . '<li><a href="{{store url="smcrma/requests"}}">Return Requests</a></li>'],
                     ['type' => 'p', 'text' => (string)__('The legal link alone can also be printed with this directive, translated, and nothing when the module is disabled for the store view:')],
                     ['type' => 'code', 'text' => '{{block class="SMCstylus\\Rma\\Block\\WithdrawalLink"}}'],
+                    ['type' => 'h3', 'text' => (string)__('Addresses in the language of the store view')],
+                    ['type' => 'p', 'text' => (string)__('Settings > Storefront URLs holds the URL keys of the return pages for each store view: a base (e.g. "returns") and one key per page, so the withdrawal form is /returns/withdrawal in English and can be /retours/retractation in French. Every link the module prints, the {{store url="smcrma/..."}} links in CMS blocks and the links in the emails get the keys of their store view. A new language needs no code: set the keys on its store view. Form posts and downloads keep /smcrma/..., and the old /smcrma/... page addresses keep working.')],
                 ],
             ],
             [

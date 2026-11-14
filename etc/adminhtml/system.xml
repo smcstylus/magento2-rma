@@ -63,6 +63,50 @@
                     <comment>The CMS page linked from the return forms and emails, chosen for each store view.</comment>
                 </field>
             </group>
+            <group id="urls" translate="label comment" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Storefront URLs</label>
+                <comment>URL keys of the return pages, set for each store view in its language. Lowercase letters, digits and hyphens; an invalid key falls back to the default. The old /smcrma/... addresses keep working.</comment>
+                <field id="base" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Base URL Key</label>
+                    <comment>The first part of every return page address, e.g. "returns" gives /returns.</comment>
+                    <validate>required-entry validate-identifier</validate>
+                </field>
+                <field id="account" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Customer Returns List</label>
+                    <comment>/&lt;base&gt;/&lt;key&gt;: the returns of a signed-in customer.</comment>
+                    <validate>required-entry validate-identifier</validate>
+                </field>
+                <field id="account_create" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>New Return (Customer)</label>
+                    <comment>/&lt;base&gt;/&lt;key&gt;: a signed-in customer starts a return.</comment>
+                    <validate>required-entry validate-identifier</validate>
+                </field>
+                <field id="account_view" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Return Details (Customer)</label>
+                    <comment>/&lt;base&gt;/&lt;key&gt;: one return of a signed-in customer.</comment>
+                    <validate>required-entry validate-identifier</validate>
+                </field>
+                <field id="guest" translate="label comment" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Order Lookup Without Account</label>
+                    <comment>/&lt;base&gt;/&lt;key&gt;: guests find their order here.</comment>
+                    <validate>required-entry validate-identifier</validate>
+                </field>
+                <field id="guest_create" translate="label comment" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>New Return (Guest)</label>
+                    <comment>/&lt;base&gt;/&lt;key&gt;: a guest starts a return.</comment>
+                    <validate>required-entry validate-identifier</validate>
+                </field>
+                <field id="request" translate="label comment" type="text" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Return Details (Guest)</label>
+                    <comment>/&lt;base&gt;/&lt;key&gt;: the link from the emails.</comment>
+                    <validate>required-entry validate-identifier</validate>
+                </field>
+                <field id="withdrawal" translate="label comment" type="text" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Withdrawal From the Contract</label>
+                    <comment>/&lt;base&gt;/&lt;key&gt;: the legal withdrawal form.</comment>
+                    <validate>required-entry validate-identifier</validate>
+                </field>
+            </group>
             <group id="lists" translate="label comment" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>Reasons, Conditions and Resolutions</label>
                 <comment>The code is stored in each request and never changes; the label is what the customer sees. Labels are translated when they match a shipped phrase.</comment>

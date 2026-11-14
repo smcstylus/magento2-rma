@@ -530,3 +530,23 @@ This request has no return label.,Questa richiesta non ha un'etichetta di reso.
 Return label deleted: %1,Etichetta di reso eliminata: %1
 The return label has been deleted.,L'etichetta di reso è stata eliminata.
 Delete the return label,Elimina l'etichetta di reso
+Storefront URLs,URL del negozio
+"URL keys of the return pages, set for each store view in its language. Lowercase letters, digits and hyphens; an invalid key falls back to the default. The old /smcrma/... addresses keep working.","Chiavi URL delle pagine dei resi, impostate per ogni vista negozio nella sua lingua. Lettere minuscole, cifre e trattini; una chiave non valida torna al valore predefinito. I vecchi indirizzi /smcrma/... continuano a funzionare."
+Base URL Key,Chiave URL di base
+"The first part of every return page address, e.g. ""returns"" gives /returns.","La prima parte dell'indirizzo di ogni pagina dei resi, ad es. «resi» dà /resi."
+Customer Returns List,Elenco dei resi del cliente
+/<base>/<key>: the returns of a signed-in customer.,/<base>/<chiave>: i resi del cliente connesso.
+New Return (Customer),Nuovo reso (cliente)
+/<base>/<key>: a signed-in customer starts a return.,/<base>/<chiave>: il cliente connesso avvia un reso.
+Return Details (Customer),Dettagli del reso (cliente)
+/<base>/<key>: one return of a signed-in customer.,/<base>/<chiave>: un reso del cliente connesso.
+Order Lookup Without Account,Ricerca ordine senza account
+/<base>/<key>: guests find their order here.,/<base>/<chiave>: gli ospiti trovano qui il loro ordine.
+New Return (Guest),Nuovo reso (ospite)
+/<base>/<key>: a guest starts a return.,/<base>/<chiave>: un ospite avvia un reso.
+Return Details (Guest),Dettagli del reso (ospite)
+/<base>/<key>: the link from the emails.,/<base>/<chiave>: il link delle email.
+Withdrawal From the Contract,Recesso dal contratto
+/<base>/<key>: the legal withdrawal form.,/<base>/<chiave>: il modulo legale di recesso.
+Addresses in the language of the store view,Indirizzi nella lingua della vista negozio
+"Settings > Storefront URLs holds the URL keys of the return pages for each store view: a base (e.g. ""returns"") and one key per page, so the withdrawal form is /returns/withdrawal in English and can be /retours/retractation in French. Every link the module prints, the {{store url=""smcrma/...""}} links in CMS blocks and the links in the emails get the keys of their store view. A new language needs no code: set the keys on its store view. Form posts and downloads keep /smcrma/..., and the old /smcrma/... page addresses keep working.","Impostazioni > URL del negozio contiene le chiavi URL delle pagine dei resi per ogni vista negozio: una base (ad es. «resi») e una chiave per pagina, così il modulo di recesso è /returns/withdrawal in inglese e può essere /resi/recesso in italiano. Tutti i link stampati dal modulo, i link {{store url=""smcrma/...""}} nei blocchi CMS e i link nelle email ricevono le chiavi della loro vista negozio. Una nuova lingua non richiede codice: imposta le chiavi sulla sua vista negozio. Gli invii dei moduli e i download restano su /smcrma/..., e i vecchi indirizzi /smcrma/... delle pagine continuano a funzionare."

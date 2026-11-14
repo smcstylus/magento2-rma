@@ -4,6 +4,18 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.2.1] - 2026-11-14
+
+### Fixed
+
+- Requires SMCstylus_MainCore 1.30.5 or later. Since 1.2.0 every admin page of the module (Return Requests, Return Rules, Settings, Help, About) has a tab bar with the entries of its menu, shown only for the pages the admin role may open; it is a MainCore block, so with an older MainCore those pages failed to load.
+
+## [1.2.0] - 2026-11-14
+
+### Added
+
+- Settings > Storefront URLs (store view): the return pages get addresses in the language of the store view, a base plus one key per page (default `/returns`, `/returns/guest`, `/returns/withdrawal`, …). Every link the module prints, `{{store url="smcrma/..."}}` links in CMS content and the email links use the keys of their store view; a new language needs only its keys. Form posts and downloads keep `/smcrma/...`, and the old `/smcrma/...` page addresses keep working.
+
 ## [1.1.3] - 2026-11-02
 
 ### Fixed

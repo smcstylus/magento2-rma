@@ -530,3 +530,23 @@ This request has no return label.,This request has no return label.
 Return label deleted: %1,Return label deleted: %1
 The return label has been deleted.,The return label has been deleted.
 Delete the return label,Delete the return label
+Storefront URLs,Storefront URLs
+"URL keys of the return pages, set for each store view in its language. Lowercase letters, digits and hyphens; an invalid key falls back to the default. The old /smcrma/... addresses keep working.","URL keys of the return pages, set for each store view in its language. Lowercase letters, digits and hyphens; an invalid key falls back to the default. The old /smcrma/... addresses keep working."
+Base URL Key,Base URL Key
+"The first part of every return page address, e.g. ""returns"" gives /returns.","The first part of every return page address, e.g. ""returns"" gives /returns."
+Customer Returns List,Customer Returns List
+/<base>/<key>: the returns of a signed-in customer.,/<base>/<key>: the returns of a signed-in customer.
+New Return (Customer),New Return (Customer)
+/<base>/<key>: a signed-in customer starts a return.,/<base>/<key>: a signed-in customer starts a return.
+Return Details (Customer),Return Details (Customer)
+/<base>/<key>: one return of a signed-in customer.,/<base>/<key>: one return of a signed-in customer.
+Order Lookup Without Account,Order Lookup Without Account
+/<base>/<key>: guests find their order here.,/<base>/<key>: guests find their order here.
+New Return (Guest),New Return (Guest)
+/<base>/<key>: a guest starts a return.,/<base>/<key>: a guest starts a return.
+Return Details (Guest),Return Details (Guest)
+/<base>/<key>: the link from the emails.,/<base>/<key>: the link from the emails.
+Withdrawal From the Contract,Withdrawal From the Contract
+/<base>/<key>: the legal withdrawal form.,/<base>/<key>: the legal withdrawal form.
+Addresses in the language of the store view,Addresses in the language of the store view
+"Settings > Storefront URLs holds the URL keys of the return pages for each store view: a base (e.g. ""returns"") and one key per page, so the withdrawal form is /returns/withdrawal in English and can be /retours/retractation in French. Every link the module prints, the {{store url=""smcrma/...""}} links in CMS blocks and the links in the emails get the keys of their store view. A new language needs no code: set the keys on its store view. Form posts and downloads keep /smcrma/..., and the old /smcrma/... page addresses keep working.","Settings > Storefront URLs holds the URL keys of the return pages for each store view: a base (e.g. ""returns"") and one key per page, so the withdrawal form is /returns/withdrawal in English and can be /retours/retractation in French. Every link the module prints, the {{store url=""smcrma/...""}} links in CMS blocks and the links in the emails get the keys of their store view. A new language needs no code: set the keys on its store view. Form posts and downloads keep /smcrma/..., and the old /smcrma/... page addresses keep working."
