@@ -56,6 +56,7 @@
             </tbody>
         </table>
     </div>
+    <?= $block->getChildHtml('requests_pager') ?>
 <?php else: ?>
     <div class="message info empty"><span><?= $escaper->escapeHtml(__('You have no return requests.')) ?></span></div>
 <?php endif; ?>

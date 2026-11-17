@@ -1,3 +1,16 @@
 .DS_Store
 Thumbs.db
 *.log
+.env*
+auth.json
+env.php
+*.pem
+*.key
+*.sql
+*.sql.gz
+node_modules/
+vendor/
+var/
+generated/
+__pycache__/
+*.pyc

@@ -80,6 +80,8 @@ class Storefront extends Template
     /** @var array<string,EligibleItem[]> */
     private array $rows = [];
 
+    private ?array $customerRequestItems = null;
+
     public function __construct(
         Context $context,
         Access $access,
@@ -145,13 +147,21 @@ class Storefront extends Template
      */
     public function customerRequests(): array
     {
+        if ($this->customerRequestItems !== null) {
+            return $this->customerRequestItems;
+        }
         $customerId = $this->access->customerId();
         if ($customerId === null) {
             return [];
         }
 
-        return array_values($this->requestCollection->create()->addFieldToFilter('customer_id', $customerId)
-            ->setOrder('request_id', 'DESC')->setPageSize(200)->getItems());
+        $collection = $this->requestCollection->create()->addFieldToFilter('customer_id', $customerId)
+            ->setOrder('request_id', 'DESC');
+        $pager = $this->getLayout()->createBlock(\Magento\Theme\Block\Html\Pager::class)
+            ->setAvailableLimit([10 => 10, 20 => 20, 50 => 50])->setShowPerPage(true)
+            ->setCollection($collection);
+        $this->setChild('requests_pager', $pager);
+        return $this->customerRequestItems = array_values($collection->getItems());
     }
 
     /**
