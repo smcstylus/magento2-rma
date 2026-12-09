@@ -2,7 +2,7 @@
     "name": "smcstylus/module-rma",
     "description": "SMCstylus RMA (Magento 2) – return requests and online withdrawal with admin processing, history and emails.",
     "type": "magento2-module",
-    "version": "1.3.0",
+    "version": "1.3.1",
     "license": "MIT",
     "require": {
         "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0",
@@ -24,15 +24,10 @@
     },
     "authors": [
         {
-            "name": "Mihai Calin Simion",
-            "email": "simion.mihai.calin@gmail.com",
-            "homepage": "https://smcstylus.com",
-            "role": "Lead Developer"
-        },
-        {
-            "name": "SMCstylus Dev Team",
-            "homepage": "https://www.smcstylus.com/",
-            "role": "Maintainer"
+            "name": "Mihai-Călin SIMION",
+            "email": "smcstylus@gmail.com",
+            "homepage": "https://www.smcstylus.com",
+            "role": "Developer"
         }
     ],
     "support": {
@@ -57,7 +52,7 @@
                 "docs": "https://github.com/smcstylus/magento2-rma#readme",
                 "changelog": "https://github.com/smcstylus/magento2-rma/blob/main/CHANGELOG.md"
             },
-            "release_date": "2026-11-17",
+            "release_date": "2026-12-09",
             "magento": {
                 "min": "2.4.6",
                 "maxTested": "2.4.6-p15"
