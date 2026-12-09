@@ -175,6 +175,7 @@ Left behind: the tables `smcstylus_rma_request`, `smcstylus_rma_request_item`, `
 - Repository: <https://github.com/smcstylus/magento2-rma>
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Issues: <https://github.com/smcstylus/magento2-rma/issues>
+- Packagist: <https://packagist.org/packages/smcstylus/module-rma>
 
 ## License
 
